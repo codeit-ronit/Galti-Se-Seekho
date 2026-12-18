@@ -637,7 +637,7 @@ def test_inspector_is_off_by_default_and_sanitized_when_on(client: TestClient, s
     sender.confirm_cards()
     sender.send("CONFIDENCE_GIVEN", sender.view["move"]["id"], {"level": None})
     url = f"/api/sessions/{session_id}/inspector"
-    # Settings left at their defaults (inspector off), since config.yaml turns it on for the deployed demo (D48).
+    # Settings left at their defaults (inspector off), since config.yaml turns it on for the deployed demo (D54).
     app.dependency_overrides[get_settings] = lambda: Settings(models=ModelIds(vision="v", text="t"), request_timeout_seconds=30, max_model_calls_per_session=10)
     assert client.get(url, headers=auth).status_code == 404
     settings = Settings(models=ModelIds(vision="v", text="t"), request_timeout_seconds=30, max_model_calls_per_session=10, inspector_enabled=True)
