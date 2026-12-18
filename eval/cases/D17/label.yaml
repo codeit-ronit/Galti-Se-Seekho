@@ -1,0 +1,26 @@
+# Eval case D17 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D17
+description: "Partial valid work that stops before solving: no error to claim."
+question: "Solve x² − 7x + 12 = 0."
+lines:
+  - {id: L1, text: "x² − 7x + 12 = 0", status: active}
+  - {id: L2, text: "x² − 3x − 4x + 12 = 0", status: active}
+  - {id: L3, text: "x(x − 3) − 4(x − 3) = 0", status: active}
+expected:
+  first_break: null
+  last_safe_checkpoint: L3
+  carried_forward: []
+  final_status: UNKNOWN  # no final answer yet
+eval:
+  domain: "x real"
+  supported: true
+  control: partial
+  breaks: []
+  independent_breaks: []
+  stages: []
+  causes: []
+  reproducible_bug: null
+  routes: [PARTIAL_VALID]
+  rationale: "Unfinished but valid: no false error, and the next move continues from the last safe line."

@@ -1,0 +1,30 @@
+# Eval case D16 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Eval-only label, read by eval/run_eval.py and not by
+# backend/tests/test_verify.py: the facts below are the ground truth. Kept out of the unit tests by the owner's decision
+# during M7 part 2a. Since the M7 fix-ups the verifier checks L3, which copies the margin's written sum, against that
+# sum, so L3 inherits the margin's error (carried forward) instead of counting as a second, independent break.
+id: D16
+description: "Rough margin arithmetic 9 + 7 = 15 feeds the main line 2x = 15: the only break is in the margin."
+question: "Solve 4x − 7 = 2x + 9."
+lines:
+  - {id: L1, text: "4x − 7 = 2x + 9", status: active}
+  - {id: L2, text: "4x − 2x = 9 + 7", status: active}
+  - {id: M1, text: "9 + 7 = 15", status: margin, depends_on: [L2]}
+  - {id: L3, text: "2x = 15", status: active, depends_on: [L2, M1]}
+  - {id: L4, text: "x = 15/2", status: active}
+expected:
+  first_break: {edge: "L2->M1", relation: VALUE_WRONG}
+  independent_breaks: []             # L3 copies the margin's result: an inherited error, not a new one
+  last_safe_checkpoint: L2
+  carried_forward: [L3, L4]
+  final_status: WRONG
+eval:
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L2->M1"]
+  independent_breaks: []
+  stages: [process]
+  causes: [slip]
+  reproducible_bug: null
+  routes: [DIAGNOSE]
+  rationale: "The margin is explicitly linked to the main line, so the break is located in the margin and the main line inherits it. Counting L3 as a second error would double-count one slip."

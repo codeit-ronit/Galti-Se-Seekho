@@ -1,0 +1,23 @@
+# Holdout case H06. Pipeline part: eval. Read by eval/run_eval.py --holdout only.
+# Written by hand from eval/holdout/holdout.md (M7 part 3), because convert_holdout.py found no fenced yaml blocks in
+# that file. Facts (question, lines, first wrong step, correct answer) come from holdout.md only; the cause, stage and
+# route vocabulary follows the analogous dev labels (named per case below). Written before any run on these cases;
+# no expected block, so nothing here was fitted to the verifier.
+id: H06
+description: "Probability, wrong outcomes counted: 'greater than 4' read as '4 or more', giving 3/6 = 1/2."
+question: "A die is thrown once. Find the probability of getting a number greater than 4."
+lines:
+  - {id: L1, text: "Favourable outcomes = 4, 5, 6", status: active}
+  - {id: L2, text: "P = 3/6", status: active}
+  - {id: L3, text: "P = 1/2", status: active}
+eval:  # analogous dev labels: D13 (die probability) and D18 (break on the first line, Q->L1); no library entry
+  domain: "one throw of a fair die, outcomes 1 to 6"
+  supported: true
+  control: none
+  breaks: ["Q->L1"]
+  independent_breaks: []
+  stages: [reading, comprehension]
+  causes: [misread, unknown]
+  reproducible_bug: null
+  routes: [DIAGNOSE]
+  rationale: "holdout.md: first wrong step L1 (read 'greater than 4' as '4 or more'). Correct answer: 1/3 (only 5 and 6). No library rule covers this misreading."

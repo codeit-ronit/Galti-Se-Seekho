@@ -1,0 +1,1751 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 4,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "CONFIDENCE_GIVEN",
+   "move_id": "m1-confidence",
+   "payload": {
+    "level": null
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 5,
+   "phase": "PROBE",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-probe",
+    "type": "PROBE",
+    "target_node": "n2",
+    "text": "Which value of x makes x − 3 equal to 0?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "plus_3",
+      "label": "x = 3"
+     },
+     {
+      "id": "minus_3",
+      "label": "x = −3"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     },
+     {
+      "id": "something_else",
+      "label": "Something else"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m2-probe",
+   "payload": {
+    "option": "something_else",
+    "text": "I knew the signs; I just wrote the brackets the wrong way round when copying."
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 6,
+   "phase": "REPAIR",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m3-run_your_rule",
+    "type": "RUN_YOUR_RULE",
+    "target_node": "n2",
+    "text": "Try your rule on (x − 2)(x − 3) = 0: read off the roots your way. Put one back in. Does it make the left side 0?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "gives_zero",
+      "label": "Yes, it gives 0"
+     },
+     {
+      "id": "not_zero",
+      "label": "No, it does not give 0"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "Thanks, that helps. Let's check your idea step by step.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying."
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m3-run_your_rule",
+   "payload": {
+    "option": "not_zero"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 7,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 2,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Now write your working again from your last safe step, one line at a time.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "So the step that changed things is reading the roots off the factors: a root makes its factor zero, so its sign is the opposite of the one in the bracket.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying."
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "(x − 4)(x + 2) = 0"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 8,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 3,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "(x − 4)(x + 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Now write your working again from your last safe step, one line at a time.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "So the step that changed things is reading the roots off the factors: a root makes its factor zero, so its sign is the opposite of the one in the bracket.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying.",
+   "(x − 4)(x + 2) = 0"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x = 4 or x = −2"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 9,
+   "phase": "EXPLAIN",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "(x − 4)(x + 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 4 or x = −2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m5-explain_why",
+    "type": "EXPLAIN_WHY",
+    "target_node": null,
+    "text": "In your own words: what changed between your first working and your new one, and why?",
+    "input": "text",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying.",
+   "(x − 4)(x + 2) = 0",
+   "x = 4 or x = −2"
+  ]
+ },
+ {
+  "event": {
+   "type": "EXPLANATION_GIVEN",
+   "move_id": "m5-explain_why",
+   "payload": {
+    "text": "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2)."
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 10,
+   "phase": "TWIN",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "(x − 4)(x + 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 4 or x = −2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m6-twin",
+    "type": "TWIN",
+    "target_node": null,
+    "text": "One more, on your own. Show your working.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": {
+     "id": "twin-2aaab076802e",
+     "kind": "diagnostic",
+     "diagnostic": true,
+     "question_text": "Solve x² − 11x + 18 = 0 by factorisation.",
+     "steps": []
+    },
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying.",
+   "(x − 4)(x + 2) = 0",
+   "x = 4 or x = −2",
+   "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2)."
+  ]
+ },
+ {
+  "event": {
+   "type": "TWIN_ANSWERED",
+   "move_id": "m6-twin",
+   "payload": {
+    "lines": [
+     "x**2 - 11*x + 18 = 0",
+     "x = 2 or x = 9"
+    ]
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "P6aEeyCLVGVKJJcP_k5uYQ",
+   "version": 11,
+   "phase": "CARD",
+   "question": {
+    "text": "Solve x² − 2x − 8 = 0."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² − 2x − 8 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "(x + 4)(x − 2) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = −4 or x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "(x − 4)(x + 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 4 or x = −2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m7-card",
+    "type": "CARD",
+    "target_node": null,
+    "text": "Here is what changed in your thinking.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying.",
+   "(x − 4)(x + 2) = 0",
+   "x = 4 or x = −2",
+   "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2).",
+   "x**2 - 11*x + 18 = 0",
+   "x = 2 or x = 9"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "SOLVED_INDEPENDENTLY",
+   "outcome_label": "Solved on your own",
+   "summary": {
+    "break_point": {
+     "node_id": "n2",
+     "title": "Factorise",
+     "lines": [
+      "(x + 4)(x − 2) = 0"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [
+     "x² − 2x − 8 = 0"
+    ],
+    "repaired": [
+     "(x − 4)(x + 2) = 0",
+     "x = 4 or x = −2"
+    ],
+    "assistance": "Some hints",
+    "transfer": "New problem solved on your own",
+    "open_issues": [],
+    "explanation": "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2).",
+    "explanation_note": null,
+    "avoid_tip": "Solve each factor on its own, then put each value back into the question to check it."
+   },
+   "diff": {
+    "original": [
+     "x² − 2x − 8 = 0",
+     "(x + 4)(x − 2) = 0",
+     "x = −4 or x = 2"
+    ],
+    "revised": [
+     "(x − 4)(x + 2) = 0",
+     "x = 4 or x = −2"
+    ],
+    "turning_point": "n2",
+    "last_safe": "n1"
+   },
+   "practice": {
+    "id": "twin-823304a00575",
+    "kind": "practice",
+    "question_text": "Solve x² − 5x + 6 = 0 by factorisation."
+   },
+   "revealed_answer": null,
+   "practice_set": [
+    {
+     "id": "twin-194620db4f83",
+     "kind": "practice",
+     "question_text": "Solve x² − 8x + 7 = 0 by factorisation."
+    },
+    {
+     "id": "twin-9131f69c5607",
+     "kind": "practice",
+     "question_text": "Solve x² + 5x + 4 = 0 by factorisation."
+    }
+   ]
+  },
+  "evidence": [
+   "Solve x² − 2x − 8 = 0.",
+   "x² − 2x − 8 = 0",
+   "(x + 4)(x − 2) = 0",
+   "x = −4 or x = 2",
+   "I knew the signs; I just wrote the brackets the wrong way round when copying.",
+   "(x − 4)(x + 2) = 0",
+   "x = 4 or x = −2",
+   "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2).",
+   "x**2 - 11*x + 18 = 0",
+   "x = 2 or x = 9"
+  ]
+ }
+]

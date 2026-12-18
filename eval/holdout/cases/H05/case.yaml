@@ -1,0 +1,24 @@
+# Holdout case H05. Pipeline part: eval. Read by eval/run_eval.py --holdout only.
+# Written by hand from eval/holdout/holdout.md (M7 part 3), because convert_holdout.py found no fenced yaml blocks in
+# that file. Facts (question, lines, first wrong step, correct answer) come from holdout.md only; the cause, stage and
+# route vocabulary follows the analogous dev labels (named per case below). Written before any run on these cases;
+# no expected block, so nothing here was fitted to the verifier.
+id: H05
+description: "AP nth term using a + nd: the 15th term of 4, 7, 10, … given as 49."
+question: "Find the 15th term of the AP 4, 7, 10, …"
+lines:
+  - {id: L1, text: "a = 4, d = 3", status: active}
+  - {id: L2, text: "a₁₅ = a + nd", status: active}
+  - {id: L3, text: "a₁₅ = 4 + 15 × 3", status: active}
+  - {id: L4, text: "a₁₅ = 49", status: active}
+eval:  # analogous dev label: D10
+  domain: "n a positive integer"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [transformation]
+  causes: [AP_NTH_A_PLUS_ND]
+  reproducible_bug: AP_NTH_A_PLUS_ND
+  routes: [DIAGNOSE]
+  rationale: "holdout.md: first wrong step L2 (formula should be a + (n − 1)d). Correct answer: 46."

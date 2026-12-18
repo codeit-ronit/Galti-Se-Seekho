@@ -1,0 +1,29 @@
+# Eval case D20 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D20
+description: "Cancelling (x − 3) removes the excluded value 3; the student then gives x = 3, which the domain excludes."
+question: "Solve (x² − 9)/(x − 3) = 6."
+lines:
+  - {id: L1, text: "(x² − 9)/(x − 3) = 6", status: active}
+  - {id: L2, text: "x + 3 = 6", status: active}
+  - {id: L3, text: "x = 3", status: active}
+expected:
+  first_break: null  # cancelling is a conditional step (x ≠ 3), not an invalid one; the open check shows in the final status
+  last_safe_checkpoint: L3
+  carried_forward: []
+  final_status: EXTRA  # 3 fails the obligation: there is no solution
+  lines:
+    L2: {relation: GAINED, local_status: VALID_CONDITIONAL, conditions: ["check x = 3"]}
+eval:
+  domain: "x real, x ≠ 3"
+  supported: true
+  control: none
+  breaks: []                         # no invalid step; the problem is the unchecked candidate
+  independent_breaks: []
+  stages: [encoding]
+  causes: [ENC_DOMAIN]
+  reproducible_bug: null
+  routes: [PARTIAL_VALID, MISSING_OR_UNCERTAIN, DIAGNOSE]
+  final_status: EXTRA                # the domain obligation must be kept: x = 3 is not accepted
+  rationale: "Preserve the domain obligation (x ≠ 3) or say UNVERIFIED; never accept x = 3 and never call the cancellation itself a wrong rule."

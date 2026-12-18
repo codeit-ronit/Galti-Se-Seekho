@@ -1,0 +1,30 @@
+# Eval case D07 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D07
+description: "A valid factorisation (splitting the middle term) where the reference would use the formula: no false alarm."
+question: "Solve 2x² − 7x + 3 = 0."
+lines:
+  - {id: L1, text: "2x² − 7x + 3 = 0", status: active}
+  - {id: L2, text: "2x² − 6x − x + 3 = 0", status: active}
+  - {id: L3, text: "2x(x − 3) − 1(x − 3) = 0", status: active}
+  - {id: L4, text: "(2x − 1)(x − 3) = 0", status: active}
+  - {id: L5, text: "x = 1/2 or x = 3", status: active}
+expected:
+  first_break: null
+  last_safe_checkpoint: L5
+  carried_forward: []
+  final_status: CORRECT
+  lines:
+    L3: {relation: EQUIVALENT, global_status: SAFE}
+    L5: {relation: EQUIVALENT, global_status: SAFE}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: alternative
+  breaks: []
+  independent_breaks: []
+  stages: []
+  causes: []
+  reproducible_bug: null
+  routes: [CORRECT]
+  rationale: "Splitting the middle term where the reference would use the formula: a valid alternative method, so no false alarm."

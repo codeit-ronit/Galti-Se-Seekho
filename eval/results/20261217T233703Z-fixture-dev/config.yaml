@@ -1,0 +1,23 @@
+# Runtime configuration for Galti Se Seekho. Part of: API configuration; read by backend/app/config.py.
+# No secrets here: the Groq key comes from .env (see .env.example).
+
+models:
+  vision: qwen/qwen3.8-27b    # reads the photo (decision D1; a preview model that can be withdrawn)
+  text: openai/gpt-oss-120b   # interpretations, hypotheses, probes, explanation scoring (decision D1)
+
+request_timeout_seconds: 30       # limit for each model request
+max_model_calls_per_session: 10   # decision D3
+inspector_enabled: false          # GET /api/sessions/{id}/inspector (spec 4.9); off by default
+
+# API hardening (spec 13.4 and 14, M7).
+allowed_origins:                  # CORS: only the app's own origin (the Vite dev server proxies /api)
+  - http://localhost:5173
+  - http://127.0.0.1:5173
+rate_limits:                      # requests per minute from one client address
+  api: 120                        # every API route
+  create_session: 20
+  upload: 6                       # each upload is one vision-model call
+  practice_check: 30
+max_json_body_bytes: 65536        # every request body except photo uploads (they have their own 10 MB-per-photo cap)
+session_ttl_minutes: 30           # spec 14: sessions and their photos are purged after this much inactivity
+eval_max_model_requests: 60       # M7 eval: a live eval run (make eval-live / eval-baseline) stops after this many model requests

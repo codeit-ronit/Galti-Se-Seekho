@@ -1,0 +1,24 @@
+# Behaviour script B01 (IMPLEMENTATION.md 12.1, 15.3): the D01 page; the student independently catches the nonzero
+# condition. Pipeline part: eval. Played by eval/driver.py through the API; no persona flag reaches the app.
+id: B01
+title: "D01, independently catches the nonzero condition"
+required: "FAST/quick resolution, no worked support, unseen twin."
+case: D01
+cards: confirm
+confidence: null
+probes:
+  - {option: has_value, text: "Zero; I forgot to check it."}
+replays:
+  - ["x(x − 6) = 0", "x = 0 or x = 6"]
+explanations: ["Dividing assumes x isn't zero. Factoring keeps that case."]
+twin: solve
+expect:
+  end_phase: CARD
+  outcome_in: [SOLVED_INDEPENDENTLY]
+  trace_lacks: [WORKED_TWIN, FADED_TWIN]
+  trace_has: [TWIN]
+  max_substantive_turns: 8
+  ledger_has: [INDEPENDENT_REPAIR]
+  twin_status: CORRECT
+  twin_diagnostic: true
+  regime_seen: [FAST]

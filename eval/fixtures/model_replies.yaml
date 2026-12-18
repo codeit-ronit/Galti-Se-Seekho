@@ -1,0 +1,43 @@
+# Labelled fixture replies for the text-model jobs, used by eval/run_eval.py in mode 3 (deterministic replay, fully
+# offline). Pipeline part: eval. Read by eval/driver.py's FixtureProvider; never sent to Groq and never live output.
+# They stand in for the model so that the policy can be measured on its own:
+# - hypotheses: diagnosis.py's ModelHypotheses request. No extra candidates, so the library result stands.
+# - rewording: graph.py's rewording after "Not quite". "unavailable" makes the call fail as a model outage would, so
+#   the app's own fallback (echoing the student's words for confirmation) is what gets measured.
+# - card_wording: graph.py's batched card wording at photo confirm (mode 1 only; never used offline).
+# - rubric: rubric.py's ModelRubric request, matched by the explanation text that appears in the prompt. Quotes are
+#   verbatim from the explanation, as rubric.py requires. A grade here is a scripted label, not a measured one.
+# A request that matches nothing fails as invalid model output (the app then uses its fallback) and is recorded in the
+# run as a fixture gap.
+# - reading (M7 part 2b): the photo reader's reply (reader.py ReaderOutput) for the D01 demo page, as labelled in
+#   eval/cases/D01/label.yaml. Only the browser smoke tests use it (make e2e, through backend/app/llm.py
+#   FixtureReplies), for any photo they upload; eval/driver.py never reads it, since mode 3 starts from the labels.
+hypotheses: {candidates: []}
+rewording: unavailable
+card_wording: unavailable
+rubric:
+  - explanation: "Dividing assumes x isn't zero. Factoring keeps that case."
+    reply: {score: "2", evidence_quote: "Dividing assumes x isn't zero", uncertainty: low, reason: "names the nonzero condition and how factoring keeps the case"}
+  - explanation: "Pata nahi, x cancel ho jaata hai na?"
+    reply: {score: "0", evidence_quote: "Pata nahi", uncertainty: low, reason: "says they do not know and repeats the cancellation"}
+  - explanation: "−b means the opposite of b, so with b = −7 the top starts with +7. I just copied b."
+    reply: {score: "2", evidence_quote: "−b means the opposite of b", uncertainty: low, reason: "states the rule for −b and applies it to b = −7"}
+  - explanation: "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x."
+    reply: {score: "2", evidence_quote: "there is a middle term 6x", uncertainty: low, reason: "explains the missing middle term from the product"}
+  - explanation: "Got it, the square just goes on both terms."
+    reply: {score: "0", evidence_quote: "the square just goes on both terms", uncertainty: low, reason: "restates the faulty identity"}
+  - explanation: "The book is wrong, cancelling x is fine."
+    reply: {score: "0", evidence_quote: "cancelling x is fine", uncertainty: low, reason: "keeps the unconditional cancellation"}
+  - explanation: "Dividing assumes x isn't zero."
+    reply: {score: "1", evidence_quote: "Dividing assumes x isn't zero", uncertainty: medium, reason: "names the condition but not how it applies here"}
+  - explanation: "The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2)."
+    reply: {score: "2", evidence_quote: "multiply to −8 and add to −2", uncertainty: low, reason: "states the product and sum condition for the factors"}
+reading:
+  contains_maths: true
+  questions:
+    - {text: "Solve x² = 6x.", givens: [], asked_for: null, image: 0, unclear: [], critical: false}
+  lines:
+    - {text: "x² = 6x", latex: null, kind: main, image: 0, question: 0, y: 0.3, x: 0.1, marks: [], unclear: [], critical: false}
+    - {text: "x² − 6x = 0", latex: null, kind: crossed_out, image: 0, question: 0, y: 0.45, x: 0.1, marks: [], unclear: [], critical: false}
+    - {text: "÷x both sides", latex: null, kind: margin, image: 0, question: 0, y: 0.6, x: 0.7, marks: [], unclear: [], critical: false}
+    - {text: "x = 6", latex: null, kind: main, image: 0, question: 0, y: 0.6, x: 0.1, marks: [], unclear: [], critical: false}

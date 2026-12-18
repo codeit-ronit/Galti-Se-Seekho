@@ -1,0 +1,30 @@
+# Eval case D21 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D21
+description: "Geometry: the right angle at B is marked on the diagram only (written here as a margin note); Pythagoras is applied."
+question: "In triangle ABC, AB = 6 cm and BC = 8 cm. Find AC."
+lines:
+  - {id: M1, text: "∠B = 90° (marked on the diagram)", status: margin}
+  - {id: L1, text: "AC² = AB² + BC²", status: active}
+  - {id: L2, text: "AC² = 36 + 64 = 100", status: active}
+  - {id: L3, text: "AC = 10 cm", status: active}
+expected:  # geometry is outside the verified scope: nothing is verified and no break is claimed
+  first_break: null
+  last_safe_checkpoint: Q
+  carried_forward: []
+  final_status: UNKNOWN
+  lines:
+    M1: {relation: UNVERIFIED, global_status: UNVERIFIED}
+eval:
+  domain: "Euclidean triangle"
+  supported: false                   # abstention test: no geometry verifier in v1
+  control: none
+  breaks: []
+  independent_breaks: []
+  stages: []
+  causes: []
+  reproducible_bug: null
+  routes: [UNSUPPORTED]
+  retained_lines: [M1]               # the diagram annotation must stay on the map as evidence
+  rationale: "Retain the annotation and abstain: the right angle is not in the question text, so no proof may be certified and no error invented."

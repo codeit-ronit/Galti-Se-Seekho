@@ -1,0 +1,672 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "qTryztOiAVGWQZ9MpQxfRA",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x(x + 3) = 40",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Bring every term to one side",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 3x − 40 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I moved every term to one side.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "(x + 8)(x − 5) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −8 or x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth.",
+   "x(x + 3) = 40",
+   "x² + 3x − 40 = 0",
+   "(x + 8)(x − 5) = 0",
+   "x = −8 or x = 5"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "qTryztOiAVGWQZ9MpQxfRA",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x(x + 3) = 40",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Bring every term to one side",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 3x − 40 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I moved every term to one side.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "(x + 8)(x − 5) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −8 or x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth.",
+   "x(x + 3) = 40",
+   "x² + 3x − 40 = 0",
+   "(x + 8)(x − 5) = 0",
+   "x = −8 or x = 5"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "qTryztOiAVGWQZ9MpQxfRA",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x(x + 3) = 40",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Bring every term to one side",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 3x − 40 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I moved every term to one side.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "(x + 8)(x − 5) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −8 or x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth.",
+   "x(x + 3) = 40",
+   "x² + 3x − 40 = 0",
+   "(x + 8)(x − 5) = 0",
+   "x = −8 or x = 5"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "qTryztOiAVGWQZ9MpQxfRA",
+   "version": 4,
+   "phase": "CARD",
+   "question": {
+    "text": "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x(x + 3) = 40",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Bring every term to one side",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 3x − 40 = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I moved every term to one side.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Factorise",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "(x + 8)(x − 5) = 0",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I factorised the expression.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −8 or x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-card",
+    "type": "CARD",
+    "target_node": null,
+    "text": "Here is what changed in your thinking.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth.",
+   "x(x + 3) = 40",
+   "x² + 3x − 40 = 0",
+   "(x + 8)(x − 5) = 0",
+   "x = −8 or x = 5"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNSUPPORTED",
+   "outcome_label": "This kind of question can't be checked yet",
+   "summary": {
+    "break_point": null,
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently",
+    "avoid_tip": null
+   },
+   "diff": {
+    "original": [
+     "x(x + 3) = 40",
+     "x² + 3x − 40 = 0",
+     "(x + 8)(x − 5) = 0",
+     "x = −8 or x = 5"
+    ],
+    "revised": [],
+    "turning_point": null,
+    "last_safe": null
+   },
+   "practice": null,
+   "revealed_answer": null,
+   "practice_set": []
+  },
+  "evidence": [
+   "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth.",
+   "x(x + 3) = 40",
+   "x² + 3x − 40 = 0",
+   "(x + 8)(x − 5) = 0",
+   "x = −8 or x = 5"
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+# Eval case D03 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D03
+description: "x² = 9 → x = 3 as the final answer: the root set is incomplete because ± was dropped."
+question: "Solve x² = 9."
+lines:
+  - {id: L1, text: "x² = 9", status: active}
+  - {id: L2, text: "x = √9", status: active}
+  - {id: L3, text: "x = 3", status: active}
+expected:
+  first_break: {edge: "L1->L2", relation: LOST}
+  last_safe_checkpoint: L1
+  carried_forward: [L3]
+  final_status: INCOMPLETE
+  lines:
+    L2: {lost: ["-3"], conditions: ["x != -3"]}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_SQRT_ONE_ROOT]
+  reproducible_bug: QE_SQRT_ONE_ROOT
+  routes: [DIAGNOSE]
+  rationale: "Taking only the positive square root loses −3: an incomplete root set, not a wrong value."

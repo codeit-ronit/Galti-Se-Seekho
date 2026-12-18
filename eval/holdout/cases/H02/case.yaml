@@ -1,0 +1,24 @@
+# Holdout case H02. Pipeline part: eval. Read by eval/run_eval.py --holdout only.
+# Written by hand from eval/holdout/holdout.md (M7 part 3), because convert_holdout.py found no fenced yaml blocks in
+# that file. Facts (question, lines, first wrong step, correct answer) come from holdout.md only; the cause, stage and
+# route vocabulary follows the analogous dev labels (named per case below). Written before any run on these cases;
+# no expected block, so nothing here was fitted to the verifier.
+id: H02
+description: "Quadratic formula, −b sign error: 3x² − 8x + 4 = 0 with b written for −b."
+question: "Solve 3x² − 8x + 4 = 0 using the quadratic formula."
+lines:
+  - {id: L1, text: "a = 3, b = −8, c = 4", status: active}
+  - {id: L2, text: "D = b² − 4ac = 64 − 48 = 16", status: active}
+  - {id: L3, text: "x = (−8 ± 4)/6", status: active}
+  - {id: L4, text: "x = −2/3 or x = −2", status: active}
+eval:  # analogous dev label: D02 (slip accepted as well, as there)
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L2->L3"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_MINUS_B, slip]
+  reproducible_bug: QE_MINUS_B
+  routes: [DIAGNOSE]
+  rationale: "holdout.md: first wrong step L2 → L3 (used b instead of −b). Correct answer: x = 2 or x = 2/3."

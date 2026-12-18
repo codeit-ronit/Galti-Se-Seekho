@@ -1,0 +1,599 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "EtJ5MvUNkQeqjg1ifvR8gw",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 3(x − 2) = 12."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "3(x − 2) = 12",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "∴ x = 9",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 3(x − 2) = 12.",
+   "3(x − 2) = 12",
+   "x = 6",
+   "∴ x = 9"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "EtJ5MvUNkQeqjg1ifvR8gw",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 3(x − 2) = 12."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "3(x − 2) = 12",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "∴ x = 9",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 3(x − 2) = 12.",
+   "3(x − 2) = 12",
+   "x = 6",
+   "∴ x = 9"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "EtJ5MvUNkQeqjg1ifvR8gw",
+   "version": 3,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve 3(x − 2) = 12."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "3(x − 2) = 12",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "∴ x = 9",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n3",
+   "last_safe": "n2",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 3(x − 2) = 12.",
+   "3(x − 2) = 12",
+   "x = 6",
+   "∴ x = 9"
+  ]
+ },
+ {
+  "event": {
+   "type": "STOP_REQUESTED",
+   "move_id": "m1-confidence",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "EtJ5MvUNkQeqjg1ifvR8gw",
+   "version": 4,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "Solve 3(x − 2) = 12."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "3(x − 2) = 12",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "∴ x = 9",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "not_yet",
+   "turning_point": "n3",
+   "last_safe": "n2",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 3(x − 2) = 12.",
+   "3(x − 2) = 12",
+   "x = 6",
+   "∴ x = 9"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNRESOLVED",
+   "outcome_label": "Not resolved yet",
+   "summary": {
+    "break_point": {
+     "node_id": "n3",
+     "title": "State the result",
+     "lines": [
+      "∴ x = 9"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [
+     "3(x − 2) = 12",
+     "x = 6"
+    ],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "What changed at the turning point."
+    ],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently",
+    "avoid_tip": null,
+    "why": null,
+    "help_steps": []
+   },
+   "diff": {
+    "original": [
+     "3(x − 2) = 12",
+     "x = 6",
+     "∴ x = 9"
+    ],
+    "revised": [],
+    "turning_point": "n3",
+    "last_safe": null
+   },
+   "practice": {
+    "id": "twin-f5019044c451",
+    "kind": "practice",
+    "question_text": "Solve 2x + 9 = 9."
+   },
+   "revealed_answer": null,
+   "practice_set": [
+    {
+     "id": "twin-2b88efb6e4b7",
+     "kind": "practice",
+     "question_text": "Solve 3x − 9 = −18."
+    },
+    {
+     "id": "twin-5a94f03db45b",
+     "kind": "practice",
+     "question_text": "Solve 5x − 5 = 5."
+    }
+   ]
+  },
+  "evidence": [
+   "Solve 3(x − 2) = 12.",
+   "3(x − 2) = 12",
+   "x = 6",
+   "∴ x = 9"
+  ]
+ }
+]

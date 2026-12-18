@@ -1,0 +1,28 @@
+# Eval case D22 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D22
+description: "A nonstandard but valid method: completing the square. B05 plays a student who rejects the card's reading of it."
+question: "Solve x² + 6x − 7 = 0."
+lines:
+  - {id: L1, text: "x² + 6x − 7 = 0", status: active}
+  - {id: L2, text: "x² + 6x + 9 = 16", status: active}
+  - {id: L3, text: "(x + 3)² = 16", status: active}
+  - {id: L4, text: "x + 3 = ±4", status: active}
+  - {id: L5, text: "x = 1 or x = −7", status: active}
+expected:
+  first_break: null
+  last_safe_checkpoint: L5
+  carried_forward: []
+  final_status: CORRECT
+eval:
+  domain: "x real"
+  supported: true
+  control: alternative
+  breaks: []
+  independent_breaks: []
+  stages: []
+  causes: []
+  reproducible_bug: null
+  routes: [CORRECT]
+  rationale: "Reconstruct the student's intent when they reject the card's interpretation; no Grip penalty and no change to any maths status."

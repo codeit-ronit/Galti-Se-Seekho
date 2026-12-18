@@ -1,0 +1,731 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "lHt7DTj7Mdfqi0-ApDOdcA",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "A die is thrown once. Find the probability of getting a prime number."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "S = {1, 2, 3, 4, 5, 6}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "E = {1, 3, 5}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Find the probability",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "P(E) = 3/6",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 1/2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the probability.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "lHt7DTj7Mdfqi0-ApDOdcA",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "A die is thrown once. Find the probability of getting a prime number."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "S = {1, 2, 3, 4, 5, 6}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "E = {1, 3, 5}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Find the probability",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "P(E) = 3/6",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 1/2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the probability.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "lHt7DTj7Mdfqi0-ApDOdcA",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "A die is thrown once. Find the probability of getting a prime number."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "S = {1, 2, 3, 4, 5, 6}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "E = {1, 3, 5}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Find the probability",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "P(E) = 3/6",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 1/2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the probability.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "lHt7DTj7Mdfqi0-ApDOdcA",
+   "version": 4,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "A die is thrown once. Find the probability of getting a prime number."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "S = {1, 2, 3, 4, 5, 6}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "E = {1, 3, 5}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Find the probability",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "P(E) = 3/6",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 1/2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the probability.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ },
+ {
+  "event": {
+   "type": "STOP_REQUESTED",
+   "move_id": "m1-confidence",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "lHt7DTj7Mdfqi0-ApDOdcA",
+   "version": 5,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "A die is thrown once. Find the probability of getting a prime number."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "S = {1, 2, 3, 4, 5, 6}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "List the outcomes",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "E = {1, 3, 5}",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I listed the outcomes.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Find the probability",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "P(E) = 3/6",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 1/2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the probability.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNRESOLVED",
+   "outcome_label": "Not resolved yet",
+   "summary": {
+    "break_point": {
+     "node_id": "n2",
+     "title": "List the outcomes",
+     "lines": [
+      "E = {1, 3, 5}"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [
+     "S = {1, 2, 3, 4, 5, 6}"
+    ],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "How to tell whether a number is prime by counting its factors."
+    ],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently"
+   },
+   "diff": {
+    "original": [
+     "S = {1, 2, 3, 4, 5, 6}",
+     "E = {1, 3, 5}",
+     "P(E) = 3/6",
+     "= 1/2"
+    ],
+    "revised": [],
+    "turning_point": "n2",
+    "last_safe": null
+   },
+   "practice": {
+    "id": "twin-efee6e3c8efb",
+    "kind": "practice",
+    "question_text": "A number is chosen at random from the integers 2 to 19. Find the probability that it is a prime number."
+   },
+   "revealed_answer": null
+  },
+  "evidence": [
+   "A die is thrown once. Find the probability of getting a prime number.",
+   "S = {1, 2, 3, 4, 5, 6}",
+   "E = {1, 3, 5}",
+   "P(E) = 3/6",
+   "= 1/2"
+  ]
+ }
+]

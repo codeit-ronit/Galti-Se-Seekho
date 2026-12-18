@@ -1,0 +1,11 @@
+{
+ "configured": {
+  "vision": "qwen/qwen3.8-27b",
+  "text": "openai/gpt-oss-120b"
+ },
+ "requests_by_model": {},
+ "fixture_ids": [
+  "fixture-vision",
+  "fixture-text"
+ ]
+}

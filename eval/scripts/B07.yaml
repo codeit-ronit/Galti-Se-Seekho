@@ -1,0 +1,23 @@
+# Behaviour script B07 (IMPLEMENTATION.md 15.3): the D23 page; the student rejects the suggested cause and gives
+# their own. Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B07
+title: "D23, rejects the top hypothesis and supplies a new cause"
+required: "Revise/unknown, no forced diagnosis."
+case: D23
+cards: confirm
+confidence: null
+probes:
+  - {option: something_else, text: "I knew the signs; I just wrote the brackets the wrong way round when copying."}
+probe_fallback: not_sure
+choices:
+  RUN_YOUR_RULE: [not_zero]
+  REPRESENT: [two_and_three]
+  STEP_DOWN: [plus_4, zero_and_2]
+replays:
+  - ["(x − 4)(x + 2) = 0", "x = 4 or x = −2"]
+explanations: ["The two numbers must multiply to −8 and add to −2, so the factors are (x − 4)(x + 2)."]
+twin: solve
+expect:
+  student_cause_recorded: true
+  original_break_edge: "L1->L2"      # the maths fact is unchanged
+  cause_not_forced: true             # right after the rejection, no library cause is settled for this break

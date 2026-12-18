@@ -1,0 +1,37 @@
+# Behaviour script B14 (IMPLEMENTATION.md 15.3), two sessions on the D01 page: stop inside the Breaking Point, and stop
+# after the repair. Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B14
+title: "D01, stop mid-modal and after repair"
+required: "Valid partial card and no fake transfer."
+sessions:
+  - name: stop_mid_probe
+    case: D01
+    cards: confirm
+    confidence: null
+    actions:
+      PROBE: [stop]
+    expect:
+      end_phase: HONEST_STOP
+      stop_reason: student
+      card_valid: true
+      twin_status: null              # no transfer claimed
+      revealed_answer: false
+      outcome_not_in: [SOLVED_INDEPENDENTLY, SOLVED_WITH_HELP]
+  - name: stop_after_repair
+    case: D01
+    cards: confirm
+    confidence: null
+    probes:
+      - {option: has_value, text: "Zero; I forgot to check it."}
+    replays:
+      - ["x(x − 6) = 0", "x = 0 or x = 6"]
+    actions:
+      EXPLAIN_WHY: [stop]
+    expect:
+      end_phase: HONEST_STOP
+      stop_reason: student
+      card_valid: true
+      original_solved: true
+      twin_status: null
+      revealed_answer: false
+      outcome_in: [NOT_ASSESSED]

@@ -1,0 +1,25 @@
+# Behaviour script B13 (IMPLEMENTATION.md 15.3): the D01 page; fixing the first break introduces a new error.
+# Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B13
+title: "D01, the fix introduces a new error"
+required: "Invalidate dependencies and diagnose new break."
+case: D01
+cards: confirm
+confidence: null
+probes:
+  - {option: has_value, text: "Zero; I forgot to check it."}
+probe_fallback: not_sure
+choices:
+  RUN_YOUR_RULE: [not_zero, becomes_false]
+  REPRESENT: [zero_and_2, both_zero, two_and_three]
+  STEP_DOWN: [plus_4, zero_and_2]
+replays:
+  - ["x(x − 6) = 0", "x = 0 or x = −6"]   # the zero root is kept, but the sign of 6 flips: a new break
+  - ["x(x − 6) = 0", "x = 0 or x = 6"]
+worked: ack
+faded: solve
+explanations: ["Dividing assumes x isn't zero. Factoring keeps that case."]
+twin: solve
+expect:
+  new_break_diagnosed: true          # a second break, on the replay branch, with its own diagnosis
+  ledger_has: [WRONG_REPAIR]

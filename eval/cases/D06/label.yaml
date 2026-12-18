@@ -1,0 +1,29 @@
+# Eval case D06 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D06
+description: "5 − 2x = 1 → 2x = 6 → 2x = 4 → x = 2: the right answer through two invalid steps; the path is not rewarded."
+question: "Solve 5 − 2x = 1."
+lines:
+  - {id: L1, text: "5 − 2x = 1", status: active}
+  - {id: L2, text: "2x = 6", status: active}
+  - {id: L3, text: "2x = 4", status: active}
+  - {id: L4, text: "x = 2", status: active}
+expected:
+  first_break: {edge: "L1->L2", relation: DIFFERENT}
+  independent_breaks: ["L2->L3"]
+  last_safe_checkpoint: L1
+  carried_forward: [L4]
+  final_status: CORRECT  # correct-answer trap: every checkable edge is still examined
+  lines:
+    L3: {relation: DIFFERENT, local_status: INVALID, global_status: INDEPENDENT_BREAK}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: ["L2->L3"]
+  stages: [process]
+  causes: [LIN_TRANSPOSE_SIGN, slip]  # a sign slip moving terms
+  reproducible_bug: LIN_TRANSPOSE_SIGN  # the sign rule reproduces 2x = 6 from 5 − 2x = 1 (owner's review, M7 fix-ups)
+  routes: [CORRECT_ANSWER_TRAP]
+  rationale: "The right answer reached through two invalid steps: the path must not be rewarded, and both breaks are found."

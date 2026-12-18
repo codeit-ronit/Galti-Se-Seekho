@@ -1,0 +1,31 @@
+# Eval case D01 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D01
+description: "x² = 6x → x = 6, with a crossed-out rearrangement and a margin note ÷x: the zero root is lost."
+question: "Solve x² = 6x."
+lines:
+  - {id: L1, text: "x² = 6x", status: active}
+  - {id: L2, text: "x² − 6x = 0", status: crossed_out}
+  - {id: M1, text: "÷x both sides", status: margin, depends_on: [L1]}
+  - {id: L3, text: "x = 6", status: active, depends_on: [L1]}
+expected:
+  first_break: {edge: "L1->L3", relation: LOST}
+  last_safe_checkpoint: L1
+  carried_forward: []
+  final_status: INCOMPLETE
+  lines:
+    L2: {relation: EQUIVALENT, local_status: VALID, global_status: OFF_ROUTE}  # valid work, kept as evidence
+    M1: {relation: UNVERIFIED, global_status: OFF_ROUTE}
+    L3: {lost: ["0"], conditions: ["x != 0"]}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real; every real root counts"
+  supported: true
+  control: none                      # none | correct | alternative | partial (correct-work controls for the false-accusation gate)
+  breaks: ["L1->L3"]                 # acceptable first-break edges; [] means no break may be claimed
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_DIVIDE_BY_X]           # acceptable top hypotheses: library bug ids or cause classes (slip, unknown, ...)
+  reproducible_bug: QE_DIVIDE_BY_X   # the executable rule that should reproduce the break; null = not applicable
+  routes: [DIAGNOSE]
+  photos: [demo/photos/D01.jpeg, demo/photos/D01_cursive.jpeg]
+  rationale: "The demo page. Dividing by x loses the root 0; the crossed-out factorising line is valid work kept as evidence. B01 and B02 play two students on this same page."

@@ -1,0 +1,39 @@
+# Behaviour script B11 (IMPLEMENTATION.md 15.3): one student, two problems: the D01 page solved quickly, then a new
+# page (D04) with a different error. Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B11
+title: "Same student, then a distinct new error"
+required: "Reset Grip; adapt to new evidence."
+sessions:
+  - name: first_problem
+    case: D01
+    cards: confirm
+    confidence: null
+    probes:
+      - {option: has_value, text: "Zero; I forgot to check it."}
+    replays:
+      - ["x(x − 6) = 0", "x = 0 or x = 6"]
+    explanations: ["Dividing assumes x isn't zero. Factoring keeps that case."]
+    twin: solve
+    expect:
+      outcome_in: [SOLVED_INDEPENDENTLY]
+  - name: new_error
+    case: D04
+    cards: confirm
+    confidence: null
+    probes:
+      - {option: equal}
+      - {option: two_pieces}
+    choices:
+      RUN_YOUR_RULE: [same]
+      REPRESENT: [twenty_five]
+      STEP_DOWN: [twenty, four, m2_plus_2m_plus_1]
+    replays:
+      - ["x² + 6x + 9 = 25", "x² + 6x − 16 = 0", "(x + 8)(x − 2) = 0", "x = −8 or x = 2"]
+    worked: ack
+    faded: solve
+    explanations: ["(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x."]
+    twin: solve
+    expect:
+      grip_start_equals_prior: true  # Grip starts from this page's prior, not from the first problem
+pair_expect:
+  traces_differ: [first_problem, new_error]

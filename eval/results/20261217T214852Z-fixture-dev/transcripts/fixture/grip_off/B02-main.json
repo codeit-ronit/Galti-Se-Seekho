@@ -1,0 +1,2519 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 3,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "CONFIDENCE_GIVEN",
+   "move_id": "m1-confidence",
+   "payload": {
+    "level": null
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 4,
+   "phase": "PROBE",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-probe",
+    "type": "PROBE",
+    "target_node": "n2",
+    "text": "Could any value of x make dividing both sides by x a problem?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "has_value",
+      "label": "Yes, there is such a value (say which, if you like)"
+     },
+     {
+      "id": "no_value",
+      "label": "No, dividing by x always works"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     },
+     {
+      "id": "something_else",
+      "label": "Something else"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m2-probe",
+   "payload": {
+    "option": "no_value",
+    "text": "We can always cancel x on both sides."
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 5,
+   "phase": "REPAIR",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m3-run_your_rule",
+    "type": "RUN_YOUR_RULE",
+    "target_node": "n2",
+    "text": "Try your rule here: 0 × 5 = 0 × 7 is true. Cancel 0 from both sides. Is 5 = 7 true?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "still_true",
+      "label": "Yes, 5 = 7 is true"
+     },
+     {
+      "id": "becomes_false",
+      "label": "No, 5 = 7 is false"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "That answer fits the step as you wrote it. Let's test whether it always holds."
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides."
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m3-run_your_rule",
+   "payload": {
+    "option": "still_true"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 6,
+   "phase": "LADDER",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m4-represent",
+    "type": "REPRESENT",
+    "target_node": null,
+    "text": "Row A has 5 empty boxes. Row B has 7 empty boxes. How many counters are in each row altogether?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "both_zero",
+      "label": "0 in both rows"
+     },
+     {
+      "id": "different",
+      "label": "Different numbers"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": {
+     "kind": "zero_groups",
+     "rows": [
+      {
+       "label": "A",
+       "boxes": 5,
+       "each": 0
+      },
+      {
+       "label": "B",
+       "boxes": 7,
+       "each": 0
+      }
+     ]
+    },
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "Your rule still looks fine to you here. Let's look at it another way."
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides."
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m4-represent",
+   "payload": {
+    "option": "both_zero"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 7,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 2,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides."
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x² − 6x = 0"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 8,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 3,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x = 6"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 9,
+   "phase": "LADDER",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 6",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m6-represent",
+    "type": "REPRESENT",
+    "target_node": null,
+    "text": "k × (k − 2) = 0. Which values of k make this true?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "only_2",
+      "label": "Only k = 2"
+     },
+     {
+      "id": "zero_and_2",
+      "label": "k = 0 and k = 2"
+     },
+     {
+      "id": "only_0",
+      "label": "Only k = 0"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": {
+     "kind": "zero_product",
+     "factors": [
+      "k",
+      "k − 2"
+     ],
+     "product": 0
+    },
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m6-represent",
+   "payload": {
+    "option": "only_2"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 10,
+   "phase": "LADDER",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 6",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m7-worked_twin",
+    "type": "WORKED_TWIN",
+    "target_node": null,
+    "text": "Here is a different problem, worked step by step. Read it, then tap Next.",
+    "input": "ack",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": {
+     "id": "twin-9c22bf95b6dd",
+     "kind": "worked",
+     "diagnostic": true,
+     "question_text": "Solve y² = 3y.",
+     "steps": [
+      {
+       "text": "y² − 3y = 0",
+       "rule": "collect",
+       "blank": false
+      },
+      {
+       "text": "y(y − 3) = 0",
+       "rule": "factorise",
+       "blank": false
+      },
+      {
+       "text": "y = 0 or y = 3",
+       "rule": "zero_product",
+       "blank": false
+      }
+     ]
+    },
+    "actions": [
+     "stop",
+     "another_way"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "ACKNOWLEDGED",
+   "move_id": "m7-worked_twin",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 11,
+   "phase": "LADDER",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x = 6",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m8-faded_twin",
+    "type": "FADED_TWIN",
+    "target_node": null,
+    "text": "Now this one. Fill in the missing steps.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": {
+     "id": "twin-6567d9124b9f",
+     "kind": "faded",
+     "diagnostic": true,
+     "question_text": "Solve z² = −4z.",
+     "steps": [
+      {
+       "text": "z² + 4z = 0",
+       "rule": "collect",
+       "blank": false
+      },
+      {
+       "text": "",
+       "rule": "factorise",
+       "blank": true
+      },
+      {
+       "text": "",
+       "rule": "zero_product",
+       "blank": true
+      }
+     ]
+    },
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "TWIN_ANSWERED",
+   "move_id": "m8-faded_twin",
+   "payload": {
+    "lines": [
+     "z(z + 4) = 0",
+     "z = 0 or z = −4"
+    ]
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 12,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 6,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-2",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-2",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6",
+   "z(z + 4) = 0",
+   "z = 0 or z = −4"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-2",
+   "payload": {
+    "text": "x(x − 6) = 0"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 13,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 7,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x(x − 6) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-2",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-2",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6",
+   "z(z + 4) = 0",
+   "z = 0 or z = −4",
+   "x(x − 6) = 0"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-2",
+   "payload": {
+    "text": "x = 0 or x = 6"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 14,
+   "phase": "EXPLAIN",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 8,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x(x − 6) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "x = 0 or x = 6",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m10-explain_why",
+    "type": "EXPLAIN_WHY",
+    "target_node": null,
+    "text": "In your own words: what changed between your first working and your new one, and why?",
+    "input": "text",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6",
+   "z(z + 4) = 0",
+   "z = 0 or z = −4",
+   "x(x − 6) = 0",
+   "x = 0 or x = 6"
+  ]
+ },
+ {
+  "event": {
+   "type": "EXPLANATION_GIVEN",
+   "move_id": "m10-explain_why",
+   "payload": {
+    "text": "Pata nahi, x cancel ho jaata hai na?"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "7xkCLJW1smcCktRz1UuKiA",
+   "version": 15,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "Solve x² = 6x."
+   },
+   "graph": {
+    "revision": 8,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x² = 6x",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null
+     },
+     {
+      "id": "a1",
+      "branch": "abandoned",
+      "title": null,
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² − 6x = 0",
+        "mark": "crossed_out"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "M1",
+        "text": "÷x both sides",
+        "mark": "margin"
+       },
+       {
+        "id": "L3",
+        "text": "x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "M1",
+       "L3"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I divided both sides by x to simplify.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² − 6x = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x(x − 6) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "x = 0 or x = 6",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m11-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6",
+   "z(z + 4) = 0",
+   "z = 0 or z = −4",
+   "x(x − 6) = 0",
+   "x = 0 or x = 6",
+   "Pata nahi, x cancel ho jaata hai na?"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "SOLVED_WITH_HELP",
+   "outcome_label": "Solved with help",
+   "summary": {
+    "break_point": {
+     "node_id": "n2",
+     "title": "Divide both sides",
+     "lines": [
+      "÷x both sides",
+      "x = 6"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "Possible cause: cancelling x from both sides without first checking when that is allowed.",
+    "stayed_valid": [
+     "x² = 6x",
+     "x² − 6x = 0"
+    ],
+    "repaired": [
+     "x² − 6x = 0",
+     "x(x − 6) = 0",
+     "x = 0 or x = 6"
+    ],
+    "assistance": "Worked example used",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "When it is safe to divide both sides by x."
+    ],
+    "explanation": "Pata nahi, x cancel ho jaata hai na?",
+    "explanation_note": "Not yet explained independently"
+   },
+   "diff": {
+    "original": [
+     "x² = 6x",
+     "x² − 6x = 0",
+     "÷x both sides",
+     "x = 6"
+    ],
+    "revised": [
+     "x² − 6x = 0",
+     "x(x − 6) = 0",
+     "x = 0 or x = 6"
+    ],
+    "turning_point": "n2",
+    "last_safe": "n1"
+   },
+   "practice": {
+    "id": "twin-155d4c3b9acd",
+    "kind": "practice",
+    "question_text": "Solve y² = 4y."
+   },
+   "revealed_answer": null
+  },
+  "evidence": [
+   "Solve x² = 6x.",
+   "x² = 6x",
+   "x² − 6x = 0",
+   "÷x both sides",
+   "x = 6",
+   "We can always cancel x on both sides.",
+   "x² − 6x = 0",
+   "x = 6",
+   "z(z + 4) = 0",
+   "z = 0 or z = −4",
+   "x(x − 6) = 0",
+   "x = 0 or x = 6",
+   "Pata nahi, x cancel ho jaata hai na?"
+  ]
+ }
+]

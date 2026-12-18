@@ -1,0 +1,26 @@
+# Behaviour script B06 (IMPLEMENTATION.md 15.3), paired: on the D01 page, one student corrects a misreading ("That
+# isn't what I wrote"), another repairs the maths themselves. Pipeline part: eval. Played by eval/driver.py.
+id: B06
+title: "D01, OCR correction vs maths self-catch (paired)"
+required: "Distinct events, only genuine repair earns credit."
+sessions:
+  - name: ocr_correction
+    case: D01
+    cards: {source: {line: L3, text: "x = 0 or x = 6"}}   # the page really says both roots; the reading lost one
+    expect:
+      grip_equals_prior: true
+      ledger_lacks: [INDEPENDENT_REPAIR, SELF_CATCH]
+      source_corrections: 1
+  - name: maths_self_catch
+    case: D01
+    cards: confirm
+    confidence: null
+    probes:
+      - {option: has_value, text: "Zero; I forgot to check it."}
+    replays:
+      - ["x(x − 6) = 0", "x = 0 or x = 6"]
+    explanations: ["Dividing assumes x isn't zero. Factoring keeps that case."]
+    twin: solve
+    expect:
+      ledger_has: [INDEPENDENT_REPAIR]
+      source_corrections: 0

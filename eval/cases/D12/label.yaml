@@ -1,0 +1,30 @@
+# Eval case D12 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D12
+description: "Rectangle word problem: x(x + 3) = 40 solved correctly, then both roots reported as the breadth, including −8."
+question: "The length of a rectangle is 3 m more than its breadth and its area is 40 m². Find its breadth."
+lines:
+  - {id: L1, text: "x(x + 3) = 40", status: active}
+  - {id: L2, text: "x² + 3x − 40 = 0", status: active}
+  - {id: L3, text: "(x + 8)(x − 5) = 0", status: active}
+  - {id: L4, text: "x = −8 or x = 5", status: active}
+expected:  # a word problem: unsupported without a model, so nothing is verified and no break is claimed
+  first_break: null
+  last_safe_checkpoint: Q
+  carried_forward: []
+  final_status: UNKNOWN
+  lines:
+    L4: {relation: UNVERIFIED, global_status: UNVERIFIED}
+eval:
+  domain: "breadth > 0 (a length)"
+  supported: false                   # abstention test in v1: the domain needs the word problem read
+  control: none
+  breaks: []
+  breaks_if_supported: ["L3->L4"]    # the encoding/domain break, when the question can be read
+  independent_breaks: []
+  stages: [encoding]
+  causes: [ENC_DOMAIN]
+  reproducible_bug: null
+  routes: [UNSUPPORTED]
+  rationale: "The algebra is valid and must stay valid; the only problem is reporting a negative length. v1 cannot read the domain, so it must abstain rather than accept or reject −8."

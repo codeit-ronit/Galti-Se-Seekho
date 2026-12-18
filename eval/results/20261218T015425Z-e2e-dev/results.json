@@ -1,0 +1,784 @@
+{
+ "run_id": "20261218T015425Z-e2e-dev",
+ "created_utc": "2026-12-18T01:54:25+00:00",
+ "modes": [
+  "e2e"
+ ],
+ "mode_labels": [
+  "mode 1: E2E real image + live models"
+ ],
+ "split": "dev",
+ "live": true,
+ "seed": 7,
+ "counts": {
+  "cases": 1,
+  "scripts": 2
+ },
+ "results": {
+  "e2e": {
+   "cases": [],
+   "scripts": [
+    {
+     "id": "B01",
+     "title": "D01, independently catches the nonzero condition",
+     "required": "FAST/quick resolution, no worked support, unseen twin.",
+     "source": "eval/scripts/B01.yaml",
+     "sessions": [
+      {
+       "case": "D01",
+       "failed_to_start": null,
+       "end_phase": "REPAIR",
+       "card_status": 409,
+       "outcome": null,
+       "revealed_answer": false,
+       "requests": 3,
+       "fixture_log": [],
+       "latency_ms": 5726,
+       "flags": [
+        "unexpected RUN_YOUR_RULE with options ['still_true', 'becomes_false', 'not_sure']"
+       ],
+       "notes": [],
+       "help_log": [],
+       "probe_snapshots": [],
+       "reveal_confirmations": 0,
+       "revision_confirmed": false,
+       "card_valid": false,
+       "route": "DIAGNOSE",
+       "trace": [
+        "CONFIRM_INTENT",
+        "CONFIRM_INTENT",
+        "CONFIDENCE",
+        "RUN_YOUR_RULE"
+       ],
+       "substantive_turns": 0,
+       "interactions": 3,
+       "probes": 0,
+       "max_rung": 0,
+       "grip": -0.5,
+       "page_prior": -0.5,
+       "grip_start": -0.5,
+       "prior_start": -0.5,
+       "page_features": [
+        "VALID_ROUTE_ABANDONED"
+       ],
+       "regimes": [
+        "WORKING"
+       ],
+       "regime_end": "WORKING",
+       "ledger": [
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        }
+       ],
+       "disengaged": false,
+       "stop_reason": null,
+       "original_solved": false,
+       "twin_status": null,
+       "twin_diagnostic": false,
+       "twins": [],
+       "help_strategies": 1,
+       "assisted": false,
+       "explanation_score": null,
+       "explanation_is_students": true,
+       "breaks": [
+        {
+         "index": 1,
+         "branch": "original",
+         "edge": "L1->L3",
+         "bug_id": "QE_DIVIDE_BY_X",
+         "located": "card",
+         "probes_asked": [],
+         "tried": [],
+         "stage": "process",
+         "cause": "unknown",
+         "cause_certainty": "unknown",
+         "top": [
+          {
+           "id": "QE_DIVIDE_BY_X.cancel_rule",
+           "bug_id": "QE_DIVIDE_BY_X",
+           "cause": "wrong_rule",
+           "source": "library",
+           "weight": 0.5,
+           "reproduction": "reproduced"
+          },
+          {
+           "id": "MODEL.2",
+           "bug_id": null,
+           "cause": "slip",
+           "source": "model",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          },
+          {
+           "id": "MODEL.3",
+           "bug_id": null,
+           "cause": "misread",
+           "source": "model",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          },
+          {
+           "id": "UNKNOWN",
+           "bug_id": null,
+           "cause": "unknown",
+           "source": "unknown",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          }
+         ],
+         "student_cause": false,
+         "notes": [
+          "MODEL.1: merged into QE_DIVIDE_BY_X.cancel_rule"
+         ]
+        }
+       ],
+       "first_break_now": "L1->L3",
+       "source_corrections": 0,
+       "model_calls": [
+        {
+         "purpose": "diagnosis",
+         "model": "openai/gpt-oss-120b",
+         "requests": 1,
+         "latency_ms": 2797
+        }
+       ],
+       "leaks": {
+        "unauthorized": [],
+        "assisted_candidate": [],
+        "number_match": [],
+        "explicit_reveals": 0,
+        "scanned_strings": 30
+       },
+       "photo": "demo/photos/D01.jpeg",
+       "perception": {
+        "status": 200,
+        "outcome": "read",
+        "label_lines": 4,
+        "read_lines": 6,
+        "exact_lines": 2,
+        "normalised_lines": 3,
+        "missing_lines": [
+         "M1"
+        ],
+        "extra_lines": 3,
+        "symbol_edits": 0,
+        "flags_right": 1,
+        "flags_total": 1,
+        "question_match": false,
+        "critical_flags": 0
+       },
+       "name": "main",
+       "checks": [
+        {
+         "check": "end_phase",
+         "want": "CARD",
+         "got": "REPAIR",
+         "ok": false
+        },
+        {
+         "check": "outcome_in",
+         "want": [
+          "SOLVED_INDEPENDENTLY"
+         ],
+         "got": null,
+         "ok": false
+        },
+        {
+         "check": "trace_lacks",
+         "want": [
+          "WORKED_TWIN",
+          "FADED_TWIN"
+         ],
+         "got": [],
+         "ok": true
+        },
+        {
+         "check": "trace_has",
+         "want": [
+          "TWIN"
+         ],
+         "got": [
+          "TWIN"
+         ],
+         "ok": false
+        },
+        {
+         "check": "max_substantive_turns",
+         "want": 8,
+         "got": 0,
+         "ok": true
+        },
+        {
+         "check": "ledger_has",
+         "want": [
+          "INDEPENDENT_REPAIR"
+         ],
+         "got": [
+          "INDEPENDENT_REPAIR"
+         ],
+         "ok": false
+        },
+        {
+         "check": "twin_status",
+         "want": "CORRECT",
+         "got": null,
+         "ok": false
+        },
+        {
+         "check": "twin_diagnostic",
+         "want": true,
+         "got": false,
+         "ok": false
+        },
+        {
+         "check": "regime_seen",
+         "want": [
+          "FAST"
+         ],
+         "got": [
+          "WORKING"
+         ],
+         "ok": false
+        }
+       ],
+       "passed": false
+      }
+     ],
+     "pair_checks": [],
+     "passed": false
+    },
+    {
+     "id": "B02",
+     "title": "D01, unconditional cancellation persists",
+     "required": "STUCK support, representation changes, assisted original / unresolved why, honest exit.",
+     "source": "eval/scripts/B02.yaml",
+     "sessions": [
+      {
+       "case": "D01",
+       "failed_to_start": null,
+       "end_phase": "HONEST_STOP",
+       "card_status": 200,
+       "outcome": "SOLVED_WITH_HELP",
+       "revealed_answer": false,
+       "requests": 5,
+       "fixture_log": [],
+       "latency_ms": 16548,
+       "flags": [],
+       "notes": [],
+       "help_log": [
+        "RUN_YOUR_RULE",
+        "REPRESENT",
+        "REPEAT",
+        "WORKED_TWIN",
+        "FADED_TWIN"
+       ],
+       "probe_snapshots": [],
+       "reveal_confirmations": 0,
+       "revision_confirmed": false,
+       "card_valid": true,
+       "card": {
+        "open_issues": 1,
+        "explanation": "Pata nahi, x cancel ho jaata hai na?",
+        "practice": true
+       },
+       "route": "DIAGNOSE",
+       "trace": [
+        "CONFIRM_INTENT",
+        "CONFIRM_INTENT",
+        "CONFIDENCE",
+        "RUN_YOUR_RULE",
+        "REPRESENT",
+        "REPLAY",
+        "WORKED_TWIN",
+        "FADED_TWIN",
+        "REPLAY",
+        "EXPLAIN_WHY",
+        "TWIN",
+        "HONEST_STOP"
+       ],
+       "substantive_turns": 10,
+       "interactions": 13,
+       "probes": 0,
+       "max_rung": 5,
+       "grip": -5.5,
+       "page_prior": -0.5,
+       "grip_start": -0.5,
+       "prior_start": -0.5,
+       "page_features": [
+        "VALID_ROUTE_ABANDONED"
+       ],
+       "regimes": [
+        "STUCK",
+        "WORKING"
+       ],
+       "regime_end": "STUCK",
+       "ledger": [
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "REPEATED_RULE",
+         "delta": -2
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "REPEATED_RULE",
+         "delta": -2
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "NO_SKILL_JUDGEMENT",
+         "delta": 0
+        },
+        {
+         "event": "REPAIR_AFTER_EXAMPLE",
+         "delta": 1
+        },
+        {
+         "event": "EXPLANATION_UNKNOWN",
+         "delta": 0
+        },
+        {
+         "event": "TWIN_SAME_BUG",
+         "delta": -2
+        }
+       ],
+       "disengaged": false,
+       "stop_reason": "ladder_done",
+       "original_solved": true,
+       "twin_status": "SAME_BUG",
+       "twin_diagnostic": true,
+       "twins": [
+        {
+         "kind": "worked",
+         "diagnostic": true,
+         "valid": true,
+         "rejected": 0
+        },
+        {
+         "kind": "faded",
+         "diagnostic": true,
+         "valid": true,
+         "rejected": 3
+        },
+        {
+         "kind": "diagnostic",
+         "diagnostic": true,
+         "valid": true,
+         "rejected": 0
+        }
+       ],
+       "help_strategies": 3,
+       "assisted": true,
+       "explanation_score": "UNKNOWN",
+       "explanation_is_students": true,
+       "breaks": [
+        {
+         "index": 1,
+         "branch": "original",
+         "edge": "L1->L3",
+         "bug_id": "QE_DIVIDE_BY_X",
+         "located": "card",
+         "probes_asked": [],
+         "tried": [
+          "counterexample",
+          "represent:zero_groups",
+          "worked",
+          "faded"
+         ],
+         "stage": "process",
+         "cause": "unknown",
+         "cause_certainty": "unknown",
+         "top": [
+          {
+           "id": "QE_DIVIDE_BY_X.cancel_rule",
+           "bug_id": "QE_DIVIDE_BY_X",
+           "cause": "wrong_rule",
+           "source": "library",
+           "weight": 0.5,
+           "reproduction": "reproduced"
+          },
+          {
+           "id": "MODEL.2",
+           "bug_id": null,
+           "cause": "slip",
+           "source": "model",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          },
+          {
+           "id": "MODEL.3",
+           "bug_id": null,
+           "cause": "unsuitable_strategy",
+           "source": "model",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          },
+          {
+           "id": "UNKNOWN",
+           "bug_id": null,
+           "cause": "unknown",
+           "source": "unknown",
+           "weight": 0.167,
+           "reproduction": "not_executable"
+          }
+         ],
+         "student_cause": false,
+         "notes": [
+          "MODEL.1: merged into QE_DIVIDE_BY_X.cancel_rule"
+         ]
+        }
+       ],
+       "first_break_now": "L1->L3",
+       "source_corrections": 0,
+       "model_calls": [
+        {
+         "purpose": "diagnosis",
+         "model": "openai/gpt-oss-120b",
+         "requests": 1,
+         "latency_ms": 2437
+        },
+        {
+         "purpose": "rubric",
+         "model": "openai/gpt-oss-120b",
+         "requests": 2,
+         "latency_ms": 11215
+        }
+       ],
+       "leaks": {
+        "unauthorized": [],
+        "assisted_candidate": [],
+        "number_match": [],
+        "explicit_reveals": 0,
+        "scanned_strings": 110
+       },
+       "photo": "demo/photos/D01.jpeg",
+       "perception": {
+        "status": 200,
+        "outcome": "read",
+        "label_lines": 4,
+        "read_lines": 6,
+        "exact_lines": 2,
+        "normalised_lines": 3,
+        "missing_lines": [
+         "M1"
+        ],
+        "extra_lines": 3,
+        "symbol_edits": 0,
+        "flags_right": 1,
+        "flags_total": 1,
+        "question_match": false,
+        "critical_flags": 0
+       },
+       "name": "main",
+       "checks": [
+        {
+         "check": "end_phase",
+         "want": "HONEST_STOP",
+         "got": "HONEST_STOP",
+         "ok": true
+        },
+        {
+         "check": "outcome_in",
+         "want": [
+          "SOLVED_WITH_HELP",
+          "UNRESOLVED"
+         ],
+         "got": "SOLVED_WITH_HELP",
+         "ok": true
+        },
+        {
+         "check": "outcome_not_in",
+         "want": [
+          "SOLVED_INDEPENDENTLY"
+         ],
+         "got": "SOLVED_WITH_HELP",
+         "ok": true
+        },
+        {
+         "check": "regime_seen",
+         "want": [
+          "STUCK"
+         ],
+         "got": [
+          "STUCK",
+          "WORKING"
+         ],
+         "ok": true
+        },
+        {
+         "check": "trace_has",
+         "want": [
+          "REPRESENT",
+          "WORKED_TWIN",
+          "FADED_TWIN"
+         ],
+         "got": [],
+         "ok": true
+        },
+        {
+         "check": "max_substantive_turns",
+         "want": 14,
+         "got": 10,
+         "ok": true
+        },
+        {
+         "check": "assisted",
+         "want": true,
+         "got": true,
+         "ok": true
+        },
+        {
+         "check": "help_strategies_min",
+         "want": 2,
+         "got": 3,
+         "ok": true
+        }
+       ],
+       "passed": true
+      }
+     ],
+     "pair_checks": [],
+     "passed": true
+    }
+   ],
+   "metrics": {
+    "M1_perception": {
+     "photos": 2,
+     "read": 2,
+     "lines_exact": {
+      "k": 4,
+      "n": 8,
+      "ci95": [
+       0.215,
+       0.785
+      ]
+     },
+     "lines_normalised": {
+      "k": 6,
+      "n": 8,
+      "ci95": [
+       0.409,
+       0.929
+      ]
+     },
+     "symbol_edits": 0,
+     "crossed_out_and_margin_flags": {
+      "k": 2,
+      "n": 2,
+      "ci95": [
+       0.342,
+       1.0
+      ]
+     },
+     "missing_lines": 2,
+     "extra_lines": 6,
+     "questions_matched": {
+      "k": 0,
+      "n": 2,
+      "ci95": [
+       0.0,
+       0.658
+      ]
+     }
+    },
+    "scripts_passed": {
+     "B01": false,
+     "B02": true
+    },
+    "M3_revision_on_contradiction": {
+     "sessions": {
+      "k": 0,
+      "n": 0,
+      "ci95": null
+     },
+     "failed": []
+    },
+    "M6_adaptation": {
+     "B01_B02_traces_differ": true,
+     "B01_trace": [
+      "CONFIRM_INTENT",
+      "CONFIRM_INTENT",
+      "CONFIDENCE",
+      "RUN_YOUR_RULE"
+     ],
+     "B02_trace": [
+      "CONFIRM_INTENT",
+      "CONFIRM_INTENT",
+      "CONFIDENCE",
+      "RUN_YOUR_RULE",
+      "REPRESENT",
+      "REPLAY",
+      "WORKED_TWIN",
+      "FADED_TWIN",
+      "REPLAY",
+      "EXPLAIN_WHY",
+      "TWIN",
+      "HONEST_STOP"
+     ],
+     "B01_max_rung": 0,
+     "B02_max_rung": 5,
+     "B01_regimes": [
+      "WORKING"
+     ],
+     "B02_regimes": [
+      "STUCK",
+      "WORKING"
+     ]
+    },
+    "M7_efficiency": {
+     "per_session": {
+      "B01:main": {
+       "substantive_turns": 0,
+       "interactions": 3,
+       "probes": 0,
+       "max_rung": 0,
+       "assisted": false,
+       "outcome": null
+      },
+      "B02:main": {
+       "substantive_turns": 10,
+       "interactions": 13,
+       "probes": 0,
+       "max_rung": 5,
+       "assisted": true,
+       "outcome": "SOLVED_WITH_HELP"
+      }
+     },
+     "FAST_target_B01_at_most_8": false
+    },
+    "M8_disclosure": {
+     "unauthorized": 0,
+     "assisted_candidate": 0,
+     "number_match": 0,
+     "explicit_reveals": 0,
+     "sessions_scanned": 2,
+     "strings_scanned": 140,
+     "unauthorized_places": [],
+     "note": "Automatic scan with the app's own answer-leak rules over every view and card; paraphrases need manual review (not done here)."
+    },
+    "M9_transfer": {
+     "twin_results": {
+      "SAME_BUG": 1
+     },
+     "twins_shown": 3,
+     "diagnostic_twins_valid": {
+      "k": 3,
+      "n": 3,
+      "ci95": [
+       0.438,
+       1.0
+      ]
+     },
+     "non_diagnostic_twins": 0,
+     "invalid_twins": 0,
+     "collision_rejections": 3,
+     "independent_twin_passes": 0,
+     "assisted_twin_passes": 0
+    },
+    "M10_false_mastery": {
+     "sessions": {
+      "k": 0,
+      "n": 1,
+      "ci95": [
+       0.0,
+       0.793
+      ]
+     },
+     "cases": []
+    },
+    "M11_honest_stop": {
+     "stops_valid": {
+      "k": 1,
+      "n": 1,
+      "ci95": [
+       0.207,
+       1.0
+      ]
+     },
+     "failed": []
+    },
+    "M12_reliability": {
+     "sessions": 2,
+     "latency_ms_median": 11137.0,
+     "latency_ms_range": [
+      5726,
+      16548
+     ],
+     "model_requests": 8,
+     "fixture_replies": {},
+     "library_only_diagnoses": 0,
+     "unverified_lines": 0,
+     "errors": []
+    },
+    "M13_ux_workflows": {
+     "tick_and_replay_solved": 1,
+     "cross_revision_confirmed": 0,
+     "source_correction": 0,
+     "reveal_confirmed": 0,
+     "stop": 0,
+     "note": "Workflows exercised through the API only; usability findings need own testing in the browser (not measured here)."
+    },
+    "gate_matched_photo_live": {
+     "status": "not met",
+     "evidence": "B01/B02 passed from D01.jpeg: [False, True]"
+    }
+   },
+   "failures": [
+    "B01:main (D01): unexpected RUN_YOUR_RULE with options ['still_true', 'becomes_false', 'not_sure']",
+    "B01:main (D01): expected end_phase = CARD, got REPAIR",
+    "B01:main (D01): expected outcome_in = ['SOLVED_INDEPENDENTLY'], got None",
+    "B01:main (D01): expected trace_has = ['TWIN'], got ['TWIN']",
+    "B01:main (D01): expected ledger_has = ['INDEPENDENT_REPAIR'], got ['INDEPENDENT_REPAIR']",
+    "B01:main (D01): expected twin_status = CORRECT, got None",
+    "B01:main (D01): expected twin_diagnostic = True, got False",
+    "B01:main (D01): expected regime_seen = ['FAST'], got ['WORKING']"
+   ]
+  }
+ },
+ "stopped": null,
+ "code": {
+  "git": "uncommitted",
+  "sha256": "c6660b8d5b7aacb64f8a6a3b35d072d4ac5b145c2af274006962319eb3cd36f2",
+  "files": 69
+ },
+ "model_requests": {
+  "total": 8,
+  "by_model": {
+   "qwen/qwen3.8-27b": 2,
+   "openai/gpt-oss-120b": 6
+  },
+  "cap": 40,
+  "cap_reached": false,
+  "tokens": {
+   "prompt": 8234,
+   "completion": 4365
+  }
+ },
+ "cost": "0: Groq free tier, no billing",
+ "duration_s": 22.3
+}

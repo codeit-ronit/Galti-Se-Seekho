@@ -1,0 +1,8 @@
+{
+ "backend/app/prompts/hypotheses.md": "6b52d789e362fbc7198400872eeedf58142da22d0d6ab24698a17a4c1c2d2f5b",
+ "backend/app/prompts/intent.md": "13aefde30bb0d11485d5762d9467636f326859747a83270afedeaaf5f2b2b15a",
+ "backend/app/prompts/reader.md": "360b2461924404a6d3880b3ae7a272669cb22d95cde2eb5e3d9b8d390ba31366",
+ "backend/app/prompts/rubric.md": "caf218b72eff564b888da394249a47d084662c7a09149f3611e79197209e70c1",
+ "eval/baseline.py:PROMPT": "1efbfa6a80b2b0e8905034906c3e0184c2e27a9980d3dc7d2aec721bbe746aaf",
+ "eval/fixtures/model_replies.yaml": "d7e735ad12a787968db3ae85bc93585bcc71c62ff120f2789d433dbfbe6acdee"
+}

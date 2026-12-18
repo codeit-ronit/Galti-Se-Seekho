@@ -1,0 +1,276 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "kCnl8jlTcVfdeZ_A9fYO2Q",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 2x + 3 = 11."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 2x + 3 = 11.",
+   "x = 5"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "kCnl8jlTcVfdeZ_A9fYO2Q",
+   "version": 2,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve 2x + 3 = 11."
+   },
+   "graph": {
+    "revision": 2,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": null
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": null,
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "cannot_check",
+   "turning_point": "n1",
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 2x + 3 = 11.",
+   "x = 5"
+  ]
+ },
+ {
+  "event": {
+   "type": "STOP_REQUESTED",
+   "move_id": "replay-1",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "kCnl8jlTcVfdeZ_A9fYO2Q",
+   "version": 3,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "Solve 2x + 3 = 11."
+   },
+   "graph": {
+    "revision": 2,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "x = 5",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "cannot_check",
+   "turning_point": "n1",
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "Solve 2x + 3 = 11.",
+   "x = 5"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNRESOLVED",
+   "outcome_label": "Not resolved yet",
+   "summary": {
+    "break_point": {
+     "node_id": "n1",
+     "title": "State the result",
+     "lines": [
+      "x = 5"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "What changed at the turning point."
+    ],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently",
+    "avoid_tip": null,
+    "why": null,
+    "help_steps": []
+   },
+   "diff": {
+    "original": [
+     "x = 5"
+    ],
+    "revised": [],
+    "turning_point": "n1",
+    "last_safe": null
+   },
+   "practice": {
+    "id": "twin-96e5a5573be6",
+    "kind": "practice",
+    "question_text": "Solve 3x + 8 = 5."
+   },
+   "revealed_answer": null,
+   "practice_set": [
+    {
+     "id": "twin-9bd240d88596",
+     "kind": "practice",
+     "question_text": "Solve 3x + 7 = −8."
+    },
+    {
+     "id": "twin-38e750d2bf26",
+     "kind": "practice",
+     "question_text": "Solve 5x − 3 = −18."
+    }
+   ]
+  },
+  "evidence": [
+   "Solve 2x + 3 = 11.",
+   "x = 5"
+  ]
+ }
+]

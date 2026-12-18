@@ -1,0 +1,19 @@
+# Behaviour script B08 (IMPLEMENTATION.md 15.3): the D01 page; three explicit skips in a row, then stop.
+# Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B08
+title: "D01, three explicit skips"
+required: "Choice/stop; no unjustified misconception."
+case: D01
+cards: confirm
+confidence: null
+actions:
+  "*": [skip, skip, skip]
+offer_choice: [stop]
+expect:
+  trace_has: [OFFER_CHOICE]
+  end_phase: HONEST_STOP
+  stop_reason: student
+  disengaged: true
+  regime_not_seen: [STUCK]
+  grip_equals_prior: true
+  cause_unknown: true

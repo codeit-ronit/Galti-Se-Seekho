@@ -1,0 +1,24 @@
+# Holdout case H03. Pipeline part: eval. Read by eval/run_eval.py --holdout only.
+# Written by hand from eval/holdout/holdout.md (M7 part 3), because convert_holdout.py found no fenced yaml blocks in
+# that file. Facts (question, lines, first wrong step, correct answer) come from holdout.md only; the cause, stage and
+# route vocabulary follows the analogous dev labels (named per case below). Written before any run on these cases;
+# no expected block, so nothing here was fitted to the verifier.
+id: H03
+description: "Square of a difference: (x − 2)² = 9 → x² + 4 = 9, the middle term missed."
+question: "Solve (x − 2)² = 9."
+lines:
+  - {id: L1, text: "(x − 2)² = 9", status: active}
+  - {id: L2, text: "x² + 4 = 9", status: active}
+  - {id: L3, text: "x² = 5", status: active}
+  - {id: L4, text: "x = ±√5", status: active}
+eval:  # analogous dev label: D04 (POLY_SQUARE_SUM: (a + b)² expanded as a² + b², here with b = −2)
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [POLY_SQUARE_SUM]
+  reproducible_bug: POLY_SQUARE_SUM
+  routes: [DIAGNOSE]
+  rationale: "holdout.md: first wrong step L1 → L2 (squared each term, missed the middle term). Correct answer: x = 5 or x = −1."

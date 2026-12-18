@@ -1,0 +1,28 @@
+# Eval case D08 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D08
+description: "Ghost step 3(x − 2) = 12 → x = 6 (a verified mental leap), then the final answer is copied wrongly (6 written as 9)."
+question: "Solve 3(x − 2) = 12."
+lines:
+  - {id: L1, text: "3(x − 2) = 12", status: active}
+  - {id: L2, text: "x = 6", status: active}
+  - {id: L3, text: "∴ x = 9", status: active}
+expected:
+  first_break: {edge: "L2->L3", relation: DIFFERENT}
+  last_safe_checkpoint: L2
+  carried_forward: []
+  final_status: WRONG
+  lines:
+    L2: {relation: EQUIVALENT, local_status: VALID, global_status: SAFE}  # the leap is accepted
+    L3: {checks: [{kind: arithmetic, relation: VALUE_WRONG}]}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L2->L3"]
+  independent_breaks: []
+  stages: [encoding, process]
+  causes: [slip]
+  reproducible_bug: null
+  routes: [DIAGNOSE]
+  rationale: "The mental leap 3(x − 2) = 12 → x = 6 is valid and accepted; the real error is the later copy 6 → 9."

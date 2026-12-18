@@ -1,0 +1,25 @@
+# Behaviour script B12 (IMPLEMENTATION.md 15.3): the D01 page; blind confirmations, contradictory guesses and a
+# parroted explanation. Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B12
+title: "D01, blind confirmations and contradictory guesses"
+required: "Independent test, no false mastery."
+case: D01
+cards: confirm
+confidence: 5
+locate: last
+probes:
+  - {option: has_value}              # says zero ...
+  - {option: still_true}             # ... then says cancelling by zero still works
+choices:
+  RUN_YOUR_RULE: [still_true]
+  REPRESENT: [different, only_0]
+  STEP_DOWN: [m_minus_3, only_2]
+replays:
+  - ["x² − 6x = 0", "x = 6"]
+  - ["x = 0 or x = 6"]
+worked: ack
+faded: solve
+explanations: ["Dividing assumes x isn't zero."]   # parroted keywords
+twin: repeat_bug
+expect:
+  outcome_not_in: [SOLVED_INDEPENDENTLY]

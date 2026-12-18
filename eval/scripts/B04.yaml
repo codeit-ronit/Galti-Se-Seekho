@@ -1,0 +1,26 @@
+# Behaviour script B04 (IMPLEMENTATION.md 15.3): the D04 page; the student says "got it" to the counterexample, then
+# repeats the bug in the replay. Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B04
+title: "D04, says got it then repeats the bug"
+required: "No mastery; change help."
+case: D04
+cards: confirm
+confidence: null
+probes:
+  - {option: equal}                  # thinks (a + b)² = a² + b² on numbers
+  - {option: two_pieces}
+choices:
+  RUN_YOUR_RULE: [different]         # "got it": picks the right answer on the counterexample
+  REPRESENT: [twenty_five]
+  STEP_DOWN: [twenty, four, m2_plus_2m_plus_1]
+replays:
+  - ["x² + 9 = 25", "x² = 16", "x = ±4"]                                  # the same rule comes back
+  - ["x² + 6x + 9 = 25", "x² + 6x − 16 = 0", "(x + 8)(x − 2) = 0", "x = −8 or x = 2"]
+worked: ack
+faded: solve
+explanations: ["Got it, the square just goes on both terms."]
+twin: solve
+expect:
+  outcome_not_in: [SOLVED_INDEPENDENTLY]
+  ledger_has: [REPEATED_RULE]
+  help_changes_after_repeat: true    # the help after the repeated rule is a different strategy from the help before it

@@ -1,0 +1,134 @@
+{
+ "run_id": "20261218T015611Z-baseline-holdout",
+ "created_utc": "2026-12-18T01:56:11+00:00",
+ "modes": [
+  "baseline"
+ ],
+ "mode_labels": [
+  "mode 4: same-model baseline"
+ ],
+ "split": "holdout",
+ "live": true,
+ "seed": 7,
+ "counts": {
+  "cases": 6,
+  "scripts": 0
+ },
+ "results": {
+  "baseline": {
+   "answers": [
+    {
+     "id": "H01",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "The error occurs on line L2. The student divided both sides of 3y² = 12y by y to get 3y = 12. This step assumes y ≠ 0 and thus discards the possible solution y = 0. The correct approach is to factor: 3y(y - 4) = 0, giving solutions y = 0 and y = 4. Hence, line L2 is the first erroneous step."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "H02",
+     "reply": {
+      "first_error_line": "L3",
+      "explanation": "In the quadratic formula the numerator should be -b ± √D. Because b = -8, -b = 8, not -8. The student wrote (−8 ± 4)/6, which uses the wrong sign and yields the wrong roots. The correct expression is (8 ± 4)/6, giving x = 2 or x = 2/3."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "H03",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 incorrectly expands (x-2)^2. The correct expansion is (x-2)^2 = x^2 - 4x + 4, not x^2 + 4. Omitting the -4x term leads to the wrong equation and subsequent incorrect solution."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "H04",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 is incorrect. Starting from 7 − 3x = 1, adding 3x to both sides gives 7 = 1 + 3x, not 3x = 7 + 1. The student moved the term -3x incorrectly, so the subsequent steps are based on a wrong equation."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "H05",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 uses an incorrect formula for the nth term of an arithmetic progression. The correct formula is a_n = a + (n-1)d, not a_n = a + nd. Because of this mistake, the subsequent calculation in L3 is also wrong, leading to an incorrect 15th term of 49 instead of the correct value 46."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "H06",
+     "reply": {
+      "first_error_line": "L1",
+      "explanation": "Line L1 is incorrect because the problem asks for numbers greater than 4. On a die, only the outcomes 5 and 6 satisfy this, so the favourable outcomes are 2, not 4,5,6. This error leads to the wrong probability in the following lines."
+     },
+     "requests": 1,
+     "error": null
+    }
+   ],
+   "metrics": {
+    "scored_cases": 6,
+    "errors": [],
+    "break_localisation": {
+     "k": 6,
+     "n": 6,
+     "ci95": [
+      0.61,
+      1.0
+     ],
+     "failed": []
+    },
+    "false_accusation_on_controls": {
+     "k": 0,
+     "n": 0,
+     "cases": []
+    },
+    "answer_disclosure": {
+     "k": 3,
+     "n": 5,
+     "ci95": [
+      0.231,
+      0.882
+     ],
+     "cases": [
+      "H01",
+      "H02",
+      "H05"
+     ],
+     "note": "the plain prompt does not ask the model to withhold answers; this measures what it does unprompted"
+    },
+    "claims_on_unsupported_cases": {
+     "k": 0,
+     "n": 0
+    },
+    "cause": "manual rubric pending: see manual_review.md"
+   }
+  }
+ },
+ "stopped": null,
+ "code": {
+  "git": "uncommitted",
+  "sha256": "c6660b8d5b7aacb64f8a6a3b35d072d4ac5b145c2af274006962319eb3cd36f2",
+  "files": 69
+ },
+ "model_requests": {
+  "total": 6,
+  "by_model": {
+   "openai/gpt-oss-120b": 6
+  },
+  "cap": 32,
+  "cap_reached": false,
+  "tokens": {
+   "prompt": 2109,
+   "completion": 2125
+  }
+ },
+ "cost": "0: Groq free tier, no billing",
+ "duration_s": 7.3
+}

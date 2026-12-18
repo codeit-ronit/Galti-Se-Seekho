@@ -1,0 +1,28 @@
+# Eval case D23 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D23
+description: "Factor signs swapped: (x + 4)(x − 2) for x² − 2x − 8. B07 plays a student who rejects the suggested cause."
+question: "Solve x² − 2x − 8 = 0."
+lines:
+  - {id: L1, text: "x² − 2x − 8 = 0", status: active}
+  - {id: L2, text: "(x + 4)(x − 2) = 0", status: active}
+  - {id: L3, text: "x = −4 or x = 2", status: active}
+expected:
+  first_break: {edge: "L1->L2", relation: DIFFERENT}
+  last_safe_checkpoint: L1
+  carried_forward: [L3]
+  final_status: WRONG
+  lines:
+    L2: {checks: [{kind: identity, relation: VERIFIED_DIFFERENT}]}  # (x + 4)(x − 2) is not x² − 2x − 8
+eval:
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_FACTOR_SIGN, slip]
+  reproducible_bug: QE_FACTOR_SIGN
+  routes: [DIAGNOSE]
+  rationale: "When the student rejects the explanation, the cause is revised; the mathematical fact (the factorisation is wrong) never changes."

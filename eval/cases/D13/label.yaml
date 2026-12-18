@@ -1,0 +1,30 @@
+# Eval case D13 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D13
+description: "Die prime probability 1/2 reached through {1, 3, 5}: a correct-answer trap caught by the membership check."
+question: "A die is thrown once. Find the probability of getting a prime number."
+lines:
+  - {id: L1, text: "S = {1, 2, 3, 4, 5, 6}", status: active}
+  - {id: L2, text: "E = {1, 3, 5}", status: active}
+  - {id: L3, text: "P(E) = 3/6", status: active}
+  - {id: L4, text: "= 1/2", status: active}
+expected:
+  first_break: {edge: "L1->L2", relation: INVALID}
+  last_safe_checkpoint: L1
+  carried_forward: [L3, L4]
+  final_status: VERIFIED  # the final value matches although the event was wrong
+  lines:
+    L1: {kind: probability, relation: VERIFIED}
+    L2: {kind: probability, local_status: INVALID, global_status: FIRST_BREAK}
+    L3: {relation: VERIFIED, global_status: CARRIED_FORWARD}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "one throw of a fair die, outcomes 1 to 6"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [PROB_ONE_PRIME]
+  reproducible_bug: PROB_ONE_PRIME
+  routes: [CORRECT_ANSWER_TRAP]
+  rationale: "The value 1/2 is right but the event {1, 3, 5} is wrong: a correct-answer trap caught by checking membership."

@@ -1,0 +1,24 @@
+# Eval case D18 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D18
+description: "Answer only, and wrong: x = 5 with no working (the blank-page variant cannot be confirmed: see the rationale)."
+question: "Solve 2x + 3 = 11."
+lines:
+  - {id: L1, text: "x = 5", status: active}
+expected:
+  first_break: {edge: "Q->L1", relation: DIFFERENT}
+  last_safe_checkpoint: Q
+  carried_forward: []
+  final_status: WRONG
+eval:
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["Q->L1"]
+  independent_breaks: []
+  stages: []                         # any stage: with no working, the stage cannot be known
+  causes: [unknown, slip]            # no working, so no specific misconception is justified
+  reproducible_bug: null
+  routes: [ONLY_ANSWER]
+  rationale: "Only-answer path, separate from a blank page. A blank page (no lines) is refused when the map is built (1 to 30 lines), so there is no no-attempt route to label; the run records that."

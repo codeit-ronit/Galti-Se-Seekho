@@ -1,0 +1,831 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "ZQIbmrJDvQDeg7xKMM6KXQ",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 5 − 2x = 1."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "5 − 2x = 1",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "2x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "2x = 4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I divided both sides by 2 to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "ZQIbmrJDvQDeg7xKMM6KXQ",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 5 − 2x = 1."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "5 − 2x = 1",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "2x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "2x = 4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I divided both sides by 2 to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "ZQIbmrJDvQDeg7xKMM6KXQ",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 5 − 2x = 1."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "5 − 2x = 1",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "2x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "2x = 4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I divided both sides by 2 to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "ZQIbmrJDvQDeg7xKMM6KXQ",
+   "version": 4,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve 5 − 2x = 1."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "5 − 2x = 1",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "2x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "2x = 4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I divided both sides by 2 to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "STOP_REQUESTED",
+   "move_id": "m1-confidence",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "ZQIbmrJDvQDeg7xKMM6KXQ",
+   "version": 5,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "Solve 5 − 2x = 1."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "5 − 2x = 1",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "2x = 6",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "2x = 4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Divide both sides",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = 2",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I divided both sides by 2 to simplify.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "right_answer_broken_step",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNRESOLVED",
+   "outcome_label": "Not resolved yet",
+   "summary": {
+    "break_point": {
+     "node_id": "n2",
+     "title": "Next step",
+     "lines": [
+      "2x = 6"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [
+     "5 − 2x = 1"
+    ],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "What happens to a term when it moves to the other side of =."
+    ],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently"
+   },
+   "diff": {
+    "original": [
+     "5 − 2x = 1",
+     "2x = 6",
+     "2x = 4",
+     "x = 2"
+    ],
+    "revised": [],
+    "turning_point": "n2",
+    "last_safe": null
+   },
+   "practice": {
+    "id": "twin-3122fdff7c9b",
+    "kind": "practice",
+    "question_text": "Solve 3x − 9 = 6."
+   },
+   "revealed_answer": null
+  },
+  "evidence": [
+   "Solve 5 − 2x = 1.",
+   "5 − 2x = 1",
+   "2x = 6",
+   "2x = 4",
+   "x = 2"
+  ]
+ }
+]

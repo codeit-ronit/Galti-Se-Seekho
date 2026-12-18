@@ -1,0 +1,969 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "duSg-IURy3ihmS76hchRhg",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Read a, b and c",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 2, b = −7, c = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I read a, b and c from the equation.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Find the discriminant",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "D = b² − 4ac = 49 − 24 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the discriminant D.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Use the quadratic formula",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = (−7 ± 5)/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I put the values into the quadratic formula.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −2/4 or −12/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n4-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n5",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L5",
+        "text": "x = −1/2 or −3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L5"
+      ],
+      "depends_on": [
+       "n4"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "duSg-IURy3ihmS76hchRhg",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Read a, b and c",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 2, b = −7, c = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I read a, b and c from the equation.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Find the discriminant",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "D = b² − 4ac = 49 − 24 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the discriminant D.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Use the quadratic formula",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = (−7 ± 5)/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I put the values into the quadratic formula.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −2/4 or −12/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n4-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n5",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L5",
+        "text": "x = −1/2 or −3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L5"
+      ],
+      "depends_on": [
+       "n4"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "duSg-IURy3ihmS76hchRhg",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Read a, b and c",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 2, b = −7, c = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I read a, b and c from the equation.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Find the discriminant",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "D = b² − 4ac = 49 − 24 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the discriminant D.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Use the quadratic formula",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = (−7 ± 5)/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I put the values into the quadratic formula.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −2/4 or −12/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n4-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      }
+     },
+     {
+      "id": "n5",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L5",
+        "text": "x = −1/2 or −3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L5"
+      ],
+      "depends_on": [
+       "n4"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": "n3",
+   "last_safe": "n2",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n4-intent-1",
+   "payload": {
+    "node_id": "n4",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "duSg-IURy3ihmS76hchRhg",
+   "version": 4,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Read a, b and c",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 2, b = −7, c = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I read a, b and c from the equation.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Find the discriminant",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "D = b² − 4ac = 49 − 24 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the discriminant D.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Use the quadratic formula",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = (−7 ± 5)/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I put the values into the quadratic formula.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −2/4 or −12/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n5",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L5",
+        "text": "x = −1/2 or −3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L5"
+      ],
+      "depends_on": [
+       "n4"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n3",
+   "last_safe": "n2",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ },
+ {
+  "event": {
+   "type": "STOP_REQUESTED",
+   "move_id": "m1-confidence",
+   "payload": {}
+  },
+  "status": 200,
+  "view": {
+   "session_id": "duSg-IURy3ihmS76hchRhg",
+   "version": 5,
+   "phase": "HONEST_STOP",
+   "question": {
+    "text": "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Read a, b and c",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 2, b = −7, c = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I read a, b and c from the equation.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Find the discriminant",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "D = b² − 4ac = 49 − 24 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked out the discriminant D.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Use the quadratic formula",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x = (−7 ± 5)/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I put the values into the quadratic formula.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = −2/4 or −12/4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null
+     },
+     {
+      "id": "n5",
+      "branch": "original",
+      "title": "State the result",
+      "lines": [
+       {
+        "id": "L5",
+        "text": "x = −1/2 or −3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L5"
+      ],
+      "depends_on": [
+       "n4"
+      ],
+      "intent": {
+       "text": "I thought this was the solution.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-honest_stop",
+    "type": "HONEST_STOP",
+    "target_node": null,
+    "text": "Let's stop here. Here is what you did and what is still open.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "not_yet",
+   "turning_point": "n3",
+   "last_safe": "n2",
+   "feedback": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNRESOLVED",
+   "outcome_label": "Not resolved yet",
+   "summary": {
+    "break_point": {
+     "node_id": "n3",
+     "title": "Use the quadratic formula",
+     "lines": [
+      "x = (−7 ± 5)/4"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [
+     "a = 2, b = −7, c = 3",
+     "D = b² − 4ac = 49 − 24 = 25"
+    ],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [
+     "The sign at the start of the quadratic formula's numerator, and what −b is when b is negative."
+    ],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently"
+   },
+   "diff": {
+    "original": [
+     "a = 2, b = −7, c = 3",
+     "D = b² − 4ac = 49 − 24 = 25",
+     "x = (−7 ± 5)/4",
+     "x = −2/4 or −12/4",
+     "x = −1/2 or −3"
+    ],
+    "revised": [],
+    "turning_point": "n3",
+    "last_safe": null
+   },
+   "practice": {
+    "id": "twin-c870b184134e",
+    "kind": "practice",
+    "question_text": "Solve 3x² + x − 4 = 0 using the quadratic formula."
+   },
+   "revealed_answer": null
+  },
+  "evidence": [
+   "Solve 2x² − 7x + 3 = 0 using the quadratic formula.",
+   "a = 2, b = −7, c = 3",
+   "D = b² − 4ac = 49 − 24 = 25",
+   "x = (−7 ± 5)/4",
+   "x = −2/4 or −12/4",
+   "x = −1/2 or −3"
+  ]
+ }
+]

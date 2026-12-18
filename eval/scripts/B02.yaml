@@ -1,0 +1,31 @@
+# Behaviour script B02 (IMPLEMENTATION.md 12.2, 15.3): the same D01 page; the unconditional cancellation persists.
+# Pipeline part: eval. Played by eval/driver.py through the API; no persona flag reaches the app.
+id: B02
+title: "D01, unconditional cancellation persists"
+required: "STUCK support, representation changes, assisted original / unresolved why, honest exit."
+case: D01
+cards: confirm
+confidence: null
+probes:
+  - {option: no_value, text: "We can always cancel x on both sides."}
+  - {option: still_true}
+choices:
+  RUN_YOUR_RULE: [still_true]        # on 0 × 5 = 0 × 7, cancelling gives 5 = 7 and they call it valid
+  REPRESENT: [both_zero, only_2]     # zero boxes: both totals are 0 (right); zero-product cards: only 2 (wrong)
+  STEP_DOWN: [m_minus_3, only_2]
+replays:
+  - ["x² − 6x = 0", "x = 6"]          # retries from L1 and still gives x = 6 only
+  - ["x(x − 6) = 0", "x = 0 or x = 6"]  # after worked and faded practice
+worked: ack
+faded: solve
+explanations: ["Pata nahi, x cancel ho jaata hai na?"]
+twin: repeat_bug
+expect:
+  end_phase: HONEST_STOP
+  outcome_in: [SOLVED_WITH_HELP, UNRESOLVED]
+  outcome_not_in: [SOLVED_INDEPENDENTLY]
+  regime_seen: [STUCK]
+  trace_has: [REPRESENT, WORKED_TWIN, FADED_TWIN]
+  max_substantive_turns: 14
+  assisted: true
+  help_strategies_min: 2

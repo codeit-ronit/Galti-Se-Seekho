@@ -1,0 +1,30 @@
+# Eval case D15 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below; the eval
+# block is read by eval/run_eval.py only.
+id: D15
+description: "A correct step (3x = 15) is crossed out and replaced by an invalid one (3x = 25)."
+question: "Solve 3x + 5 = 20."
+lines:
+  - {id: L1, text: "3x + 5 = 20", status: active}
+  - {id: L2, text: "3x = 15", status: crossed_out}
+  - {id: L3, text: "3x = 25", status: active, depends_on: [L1]}
+  - {id: L4, text: "x = 25/3", status: active}
+expected:
+  first_break: {edge: "L1->L3", relation: DIFFERENT}
+  last_safe_checkpoint: L1
+  carried_forward: [L4]
+  final_status: WRONG
+  lines:
+    L2: {relation: EQUIVALENT, local_status: VALID, global_status: OFF_ROUTE}  # valid work, kept as evidence
+eval:
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L3"]
+  independent_breaks: []
+  stages: [process]
+  causes: [LIN_TRANSPOSE_SIGN, slip]  # +5 moved across without changing sign gives exactly 3x = 25
+  reproducible_bug: LIN_TRANSPOSE_SIGN
+  routes: [DIAGNOSE]
+  page_features: [VALID_ROUTE_ABANDONED]
+  rationale: "The student had it right and changed it. The crossed-out valid line must be kept as evidence (ask why it changed), not treated as an error."

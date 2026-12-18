@@ -1,0 +1,3004 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 4,
+   "phase": "DISCOVER",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-confidence",
+    "type": "CONFIDENCE",
+    "target_node": null,
+    "text": "How sure do you feel about this step? Tap 1 to 5, or skip.",
+    "input": "confidence",
+    "options": [
+     {
+      "id": "1",
+      "label": "1"
+     },
+     {
+      "id": "2",
+      "label": "2"
+     },
+     {
+      "id": "3",
+      "label": "3"
+     },
+     {
+      "id": "4",
+      "label": "4"
+     },
+     {
+      "id": "5",
+      "label": "5"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "CONFIDENCE_GIVEN",
+   "move_id": "m1-confidence",
+   "payload": {
+    "level": null
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 5,
+   "phase": "PROBE",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m2-probe",
+    "type": "PROBE",
+    "target_node": "n2",
+    "text": "Work out (2 + 3)² and 2² + 3². Are they equal?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "equal",
+      "label": "Yes, equal"
+     },
+     {
+      "id": "not_equal",
+      "label": "No, not equal"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     },
+     {
+      "id": "something_else",
+      "label": "Something else"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m2-probe",
+   "payload": {
+    "option": "equal"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 6,
+   "phase": "PROBE",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m3-probe",
+    "type": "PROBE",
+    "target_node": "n2",
+    "text": "A square has side x + 3. Cut each side into x and 3. How many pieces does the square fall into?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "four_pieces",
+      "label": "4 pieces"
+     },
+     {
+      "id": "two_pieces",
+      "label": "2 pieces"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     },
+     {
+      "id": "something_else",
+      "label": "Something else"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "That answer fits the step as you wrote it. Let's test whether it always holds.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m3-probe",
+   "payload": {
+    "option": "two_pieces"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 7,
+   "phase": "REPAIR",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m4-run_your_rule",
+    "type": "RUN_YOUR_RULE",
+    "target_node": "n2",
+    "text": "Try your rule on (2 + 3)² and work it out. Then add first and square the result. Do you get the same number?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "same",
+      "label": "Yes, the same"
+     },
+     {
+      "id": "different",
+      "label": "No, different numbers"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "That answer fits the step as you wrote it. Let's test whether it always holds.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m4-run_your_rule",
+   "payload": {
+    "option": "same"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 8,
+   "phase": "LADDER",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m5-represent",
+    "type": "REPRESENT",
+    "target_node": null,
+    "text": "A square has side 2 + 3. Cutting along the 2 and the 3 gives a 2 × 2 square, a 3 × 3 square and two 2 × 3 rectangles. What is its whole area?",
+    "input": "choice",
+    "options": [
+     {
+      "id": "twenty_five",
+      "label": "25"
+     },
+     {
+      "id": "thirteen",
+      "label": "13"
+     },
+     {
+      "id": "not_sure",
+      "label": "Not sure"
+     }
+    ],
+    "nodes": [],
+    "visual": {
+     "kind": "area_square",
+     "side": [
+      2,
+      3
+     ],
+     "cells": [
+      [
+       "2 × 2",
+       "2 × 3"
+      ],
+      [
+       "2 × 3",
+       "3 × 3"
+      ]
+     ]
+    },
+    "twin": null,
+    "actions": [
+     "skip",
+     "stop",
+     "another_way",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": "Your rule still looks fine to you here. Let's look at it another way.",
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "OPTION_CHOSEN",
+   "move_id": "m5-represent",
+   "payload": {
+    "option": "twenty_five"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 9,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 2,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x² + 6x + 9 = 25"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 10,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 3,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x² + 6x − 16 = 0"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 11,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 4,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x² + 6x − 16 = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "(x + 8)(x − 2) = 0"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 12,
+   "phase": "REPLAY",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 5,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x² + 6x − 16 = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "(x + 8)(x − 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1"
+   },
+   "move": {
+    "id": "replay-1",
+    "type": "REPLAY",
+    "target_node": "n1",
+    "text": "Start again from your last safe step. Write your next line.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "stop",
+     "reveal"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0",
+   "(x + 8)(x − 2) = 0"
+  ]
+ },
+ {
+  "event": {
+   "type": "REPLAY_LINE_ADDED",
+   "move_id": "replay-1",
+   "payload": {
+    "text": "x = −8 or x = 2"
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 13,
+   "phase": "EXPLAIN",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 6,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x² + 6x − 16 = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "(x + 8)(x − 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r4",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T4",
+        "text": "x = −8 or x = 2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T4"
+      ],
+      "depends_on": [
+       "r3"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m7-explain_why",
+    "type": "EXPLAIN_WHY",
+    "target_node": null,
+    "text": "In your own words: what changed between your first working and your new one, and why?",
+    "input": "text",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0",
+   "(x + 8)(x − 2) = 0",
+   "x = −8 or x = 2"
+  ]
+ },
+ {
+  "event": {
+   "type": "EXPLANATION_GIVEN",
+   "move_id": "m7-explain_why",
+   "payload": {
+    "text": "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x."
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 14,
+   "phase": "TWIN",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 6,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x² + 6x − 16 = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "(x + 8)(x − 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r4",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T4",
+        "text": "x = −8 or x = 2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T4"
+      ],
+      "depends_on": [
+       "r3"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m8-twin",
+    "type": "TWIN",
+    "target_node": null,
+    "text": "One more, on your own. Show your working.",
+    "input": "lines",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": {
+     "id": "twin-397038619032",
+     "kind": "diagnostic",
+     "diagnostic": true,
+     "question_text": "Solve (x + 1)² = 25.",
+     "steps": []
+    },
+    "actions": [
+     "dont_know",
+     "skip",
+     "stop"
+    ]
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0",
+   "(x + 8)(x − 2) = 0",
+   "x = −8 or x = 2",
+   "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x."
+  ]
+ },
+ {
+  "event": {
+   "type": "TWIN_ANSWERED",
+   "move_id": "m8-twin",
+   "payload": {
+    "lines": [
+     "x**2 + 2*x - 24 = 0",
+     "x = -6 or x = 4"
+    ]
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "_FiHQd3Bp5WbQxx9q_4etg",
+   "version": 15,
+   "phase": "CARD",
+   "question": {
+    "text": "Solve (x + 3)² = 25."
+   },
+   "graph": {
+    "revision": 6,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Understand the question",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "(x + 3)² = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I want every value that works.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "last_safe",
+      "ask": null,
+      "holds": true
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "x² + 9 = 25",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "turning_point",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Next step",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "x² = 16",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked this out from the line before.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n4",
+      "branch": "original",
+      "title": "Take the square root",
+      "lines": [
+       {
+        "id": "L4",
+        "text": "x = ±4",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L4"
+      ],
+      "depends_on": [
+       "n3"
+      ],
+      "intent": {
+       "text": "I took the square root of both sides.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": "based_on_earlier",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r1",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T1",
+        "text": "x² + 6x + 9 = 25",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T1"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r2",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T2",
+        "text": "x² + 6x − 16 = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T2"
+      ],
+      "depends_on": [
+       "r1"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r3",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T3",
+        "text": "(x + 8)(x − 2) = 0",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T3"
+      ],
+      "depends_on": [
+       "r2"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "r4",
+      "branch": "replay",
+      "title": null,
+      "lines": [
+       {
+        "id": "T4",
+        "text": "x = −8 or x = 2",
+        "mark": "typed"
+       }
+      ],
+      "source_ids": [
+       "T4"
+      ],
+      "depends_on": [
+       "r3"
+      ],
+      "intent": null,
+      "status": "verified",
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m9-card",
+    "type": "CARD",
+    "target_node": null,
+    "text": "Here is what changed in your thinking.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "not_yet",
+   "turning_point": "n2",
+   "last_safe": "n1",
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": true
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0",
+   "(x + 8)(x − 2) = 0",
+   "x = −8 or x = 2",
+   "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x.",
+   "x**2 + 2*x - 24 = 0",
+   "x = -6 or x = 4"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "SOLVED_INDEPENDENTLY",
+   "outcome_label": "Solved on your own",
+   "summary": {
+    "break_point": {
+     "node_id": "n2",
+     "title": "Next step",
+     "lines": [
+      "x² + 9 = 25"
+     ],
+     "stage": "Working through the steps"
+    },
+    "cause": "Possible cause: squaring each term of a sum separately.",
+    "stayed_valid": [
+     "(x + 3)² = 25"
+    ],
+    "repaired": [
+     "x² + 6x + 9 = 25",
+     "x² + 6x − 16 = 0",
+     "(x + 8)(x − 2) = 0",
+     "x = −8 or x = 2"
+    ],
+    "assistance": "Some hints",
+    "transfer": "New problem solved on your own",
+    "open_issues": [],
+    "explanation": "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x.",
+    "explanation_note": null,
+    "avoid_tip": "Write a square of a sum as two brackets, like (a + b)(a + b), and multiply every pair."
+   },
+   "diff": {
+    "original": [
+     "(x + 3)² = 25",
+     "x² + 9 = 25",
+     "x² = 16",
+     "x = ±4"
+    ],
+    "revised": [
+     "x² + 6x + 9 = 25",
+     "x² + 6x − 16 = 0",
+     "(x + 8)(x − 2) = 0",
+     "x = −8 or x = 2"
+    ],
+    "turning_point": "n2",
+    "last_safe": "n1"
+   },
+   "practice": {
+    "id": "twin-f11f5407eb6a",
+    "kind": "practice",
+    "question_text": "Solve (x + 2)² = 16."
+   },
+   "revealed_answer": null,
+   "practice_set": [
+    {
+     "id": "twin-9023e9e0ca49",
+     "kind": "practice",
+     "question_text": "Solve (x + 4)² = 16."
+    },
+    {
+     "id": "twin-c0008cfaca69",
+     "kind": "practice",
+     "question_text": "Solve (x + 6)² = 49."
+    }
+   ]
+  },
+  "evidence": [
+   "Solve (x + 3)² = 25.",
+   "(x + 3)² = 25",
+   "x² + 9 = 25",
+   "x² = 16",
+   "x = ±4",
+   "x² + 6x + 9 = 25",
+   "x² + 6x − 16 = 0",
+   "(x + 8)(x − 2) = 0",
+   "x = −8 or x = 2",
+   "(x + 3)² means (x + 3)(x + 3), so there is a middle term 6x.",
+   "x**2 + 2*x - 24 = 0",
+   "x = -6 or x = 4"
+  ]
+ }
+]

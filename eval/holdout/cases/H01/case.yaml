@@ -1,0 +1,23 @@
+# Holdout case H01. Pipeline part: eval. Read by eval/run_eval.py --holdout only.
+# Written by hand from eval/holdout/holdout.md (M7 part 3), because convert_holdout.py found no fenced yaml blocks in
+# that file. Facts (question, lines, first wrong step, correct answer) come from holdout.md only; the cause, stage and
+# route vocabulary follows the analogous dev labels (named per case below). Written before any run on these cases;
+# no expected block, so nothing here was fitted to the verifier.
+id: H01
+description: "Cancelling a variable (lost root): 3y² = 12y → 3y = 12 → y = 4."
+question: "Solve 3y² = 12y."
+lines:
+  - {id: L1, text: "3y² = 12y", status: active}
+  - {id: L2, text: "3y = 12", status: active}
+  - {id: L3, text: "y = 4", status: active}
+eval:  # analogous dev label: D01
+  domain: "y real; every real root counts"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_DIVIDE_BY_X]
+  reproducible_bug: QE_DIVIDE_BY_X
+  routes: [DIAGNOSE]
+  rationale: "holdout.md: first wrong step L1 → L2 (divided by y and lost y = 0). Correct answer: y = 0 or y = 4. Unseen variable name and coefficients."

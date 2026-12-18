@@ -1,0 +1,594 @@
+[
+ {
+  "event": "CONFIRM",
+  "status": 200,
+  "view": {
+   "session_id": "-7Ypwoa7NOmVHEMthWx17w",
+   "version": 1,
+   "phase": "MAP",
+   "question": {
+    "text": "The first term of an AP is 5 and its common difference is 3. Find its 12th term."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 3, d = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n1-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Use the nth-term formula",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "a₁₂ = a + 11d",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I used the formula for the nth term.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "a₁₂ = 3 + 11 × 3",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 36",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "The first term of an AP is 5 and its common difference is 3. Find its 12th term.",
+   "a = 3, d = 3",
+   "a₁₂ = a + 11d",
+   "a₁₂ = 3 + 11 × 3",
+   "= 36"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n1-intent-1",
+   "payload": {
+    "node_id": "n1",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "-7Ypwoa7NOmVHEMthWx17w",
+   "version": 2,
+   "phase": "MAP",
+   "question": {
+    "text": "The first term of an AP is 5 and its common difference is 3. Find its 12th term."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 3, d = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Use the nth-term formula",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "a₁₂ = a + 11d",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I used the formula for the nth term.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n2-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "a₁₂ = 3 + 11 × 3",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 36",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "The first term of an AP is 5 and its common difference is 3. Find its 12th term.",
+   "a = 3, d = 3",
+   "a₁₂ = a + 11d",
+   "a₁₂ = 3 + 11 × 3",
+   "= 36"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n2-intent-1",
+   "payload": {
+    "node_id": "n2",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "-7Ypwoa7NOmVHEMthWx17w",
+   "version": 3,
+   "phase": "MAP",
+   "question": {
+    "text": "The first term of an AP is 5 and its common difference is 3. Find its 12th term."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 3, d = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Use the nth-term formula",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "a₁₂ = a + 11d",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I used the formula for the nth term.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "a₁₂ = 3 + 11 × 3",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 36",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "pending",
+       "proposal": null,
+       "revision": 1
+      },
+      "status": null,
+      "ask": {
+       "move_id": "n3-intent-1",
+       "type": "CONFIRM_INTENT",
+       "actions": [
+        "confirm",
+        "not_quite",
+        "unsure"
+       ]
+      },
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "The first term of an AP is 5 and its common difference is 3. Find its 12th term.",
+   "a = 3, d = 3",
+   "a₁₂ = a + 11d",
+   "a₁₂ = 3 + 11 × 3",
+   "= 36"
+  ]
+ },
+ {
+  "event": {
+   "type": "INTENT_CONFIRMED",
+   "move_id": "n3-intent-1",
+   "payload": {
+    "node_id": "n3",
+    "intent_revision": 1
+   }
+  },
+  "status": 200,
+  "view": {
+   "session_id": "-7Ypwoa7NOmVHEMthWx17w",
+   "version": 4,
+   "phase": "CARD",
+   "question": {
+    "text": "The first term of an AP is 5 and its common difference is 3. Find its 12th term."
+   },
+   "graph": {
+    "revision": 1,
+    "nodes": [
+     {
+      "id": "n1",
+      "branch": "original",
+      "title": "Write down what is given",
+      "lines": [
+       {
+        "id": "L1",
+        "text": "a = 3, d = 3",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L1"
+      ],
+      "depends_on": [],
+      "intent": {
+       "text": "I wrote down the values I need from the question.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n2",
+      "branch": "original",
+      "title": "Use the nth-term formula",
+      "lines": [
+       {
+        "id": "L2",
+        "text": "a₁₂ = a + 11d",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L2"
+      ],
+      "depends_on": [
+       "n1"
+      ],
+      "intent": {
+       "text": "I used the formula for the nth term.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     },
+     {
+      "id": "n3",
+      "branch": "original",
+      "title": "Work out the values",
+      "lines": [
+       {
+        "id": "L3",
+        "text": "a₁₂ = 3 + 11 × 3",
+        "mark": "main"
+       },
+       {
+        "id": "L4",
+        "text": "= 36",
+        "mark": "main"
+       }
+      ],
+      "source_ids": [
+       "L3",
+       "L4"
+      ],
+      "depends_on": [
+       "n2"
+      ],
+      "intent": {
+       "text": "I worked out the values.",
+       "status": "confirmed",
+       "proposal": null,
+       "revision": 2
+      },
+      "status": null,
+      "ask": null,
+      "holds": false
+     }
+    ]
+   },
+   "pending_move": null,
+   "move": {
+    "id": "m1-card",
+    "type": "CARD",
+    "target_node": null,
+    "text": "Here is what changed in your thinking.",
+    "input": "none",
+    "options": [],
+    "nodes": [],
+    "visual": null,
+    "twin": null,
+    "actions": []
+   },
+   "verdict": "cannot_check",
+   "turning_point": null,
+   "last_safe": null,
+   "feedback": null,
+   "wrong_line": null,
+   "replay_solved": false,
+   "unfinished_line": null
+  },
+  "evidence": [
+   "The first term of an AP is 5 and its common difference is 3. Find its 12th term.",
+   "a = 3, d = 3",
+   "a₁₂ = a + 11d",
+   "a₁₂ = 3 + 11 × 3",
+   "= 36"
+  ]
+ },
+ {
+  "event": "GET_CARD",
+  "status": 200,
+  "view": {
+   "outcome": "UNSUPPORTED",
+   "outcome_label": "This kind of question can't be checked yet",
+   "summary": {
+    "break_point": null,
+    "cause": "The cause is not clear yet.",
+    "stayed_valid": [],
+    "repaired": [],
+    "assistance": "No help needed",
+    "transfer": "Not assessed",
+    "open_issues": [],
+    "explanation": null,
+    "explanation_note": "Not yet explained independently",
+    "avoid_tip": null,
+    "why": null,
+    "help_steps": []
+   },
+   "diff": {
+    "original": [
+     "a = 3, d = 3",
+     "a₁₂ = a + 11d",
+     "a₁₂ = 3 + 11 × 3",
+     "= 36"
+    ],
+    "revised": [],
+    "turning_point": null,
+    "last_safe": null
+   },
+   "practice": null,
+   "revealed_answer": null,
+   "practice_set": []
+  },
+  "evidence": [
+   "The first term of an AP is 5 and its common difference is 3. Find its 12th term.",
+   "a = 3, d = 3",
+   "a₁₂ = a + 11d",
+   "a₁₂ = 3 + 11 × 3",
+   "= 36"
+  ]
+ }
+]

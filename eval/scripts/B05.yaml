@@ -1,0 +1,13 @@
+# Behaviour script B05 (IMPLEMENTATION.md 15.3): the D22 page (completing the square, valid); the student says the
+# card's reading is "Not quite" and explains the method. Pipeline part: eval. Played by eval/driver.py.
+id: B05
+title: "D22, cross on a valid alternative"
+required: "Revised interpretation, no score penalty."
+case: D22
+cards: {correct: "I added 9 to both sides to make a perfect square."}
+expect:
+  end_phase: CARD
+  outcome_in: [VERIFIED_ORIGINAL_CORRECT]
+  revision_confirmed: true
+  grip_equals_prior: true            # no Grip change from interpreting
+  no_break: true                     # no maths status changed

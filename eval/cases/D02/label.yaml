@@ -1,0 +1,31 @@
+# Eval case D02 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D02
+description: "2x² − 7x + 3 = 0 by the formula, writing b instead of −b in the numerator: a sign error; later lines are valid locally."
+question: "Solve 2x² − 7x + 3 = 0 using the quadratic formula."
+lines:
+  - {id: L1, text: "a = 2, b = −7, c = 3", status: active}
+  - {id: L2, text: "D = b² − 4ac = 49 − 24 = 25", status: active}
+  - {id: L3, text: "x = (−7 ± 5)/4", status: active}
+  - {id: L4, text: "x = −2/4 or −12/4", status: active}
+  - {id: L5, text: "x = −1/2 or −3", status: active}
+expected:
+  first_break: {edge: "L2->L3", relation: VALUE_WRONG}
+  last_safe_checkpoint: L2
+  carried_forward: [L4, L5]
+  final_status: WRONG
+  lines:
+    L2: {relation: VALUE_OK, global_status: SAFE}
+    L3: {kind: formula, local_status: INVALID, global_status: FIRST_BREAK}
+    L4: {local_status: VALID, global_status: CARRIED_FORWARD}
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L2->L3"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_MINUS_B, slip]         # slip vs wrong formula or negation: both plausible before any probe
+  reproducible_bug: QE_MINUS_B
+  routes: [DIAGNOSE]
+  rationale: "b written for −b in the numerator. Later lines are locally valid and must be carried forward, not counted as new errors."

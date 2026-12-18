@@ -1,0 +1,30 @@
+# Eval case D05 (IMPLEMENTATION.md 15.2). Pipeline part: eval. Text-only label for oracle mode: the verifier
+# runs on these confirmed lines (backend/tests/test_verify.py) and must reproduce the expected facts below.
+id: D05
+description: "The discriminant uses plus instead of minus: an assignment error, found by checking D, not by comparing adjacent root sets."
+question: "Solve x² − 5x + 6 = 0 using the quadratic formula."
+lines:
+  - {id: L1, text: "a = 1, b = −5, c = 6", status: active}
+  - {id: L2, text: "D = b² + 4ac = 25 + 24 = 49", status: active}
+  - {id: L3, text: "x = (5 ± √49)/2", status: active}
+  - {id: L4, text: "x = (5 ± 7)/2", status: active}
+  - {id: L5, text: "x = 6 or −1", status: active}
+expected:
+  first_break: {edge: "L1->L2", relation: VALUE_WRONG}
+  last_safe_checkpoint: L1
+  carried_forward: [L3, L4, L5]
+  final_status: WRONG
+  lines:
+    L2: {kind: assignment}
+    L3: {kind: formula, relation: VALUE_OK, local_status: VALID}  # the formula is applied correctly to the wrong D
+eval:  # evaluation fields (IMPLEMENTATION.md 15.1); read by eval/run_eval.py only
+  domain: "x real"
+  supported: true
+  control: none
+  breaks: ["L1->L2"]
+  independent_breaks: []
+  stages: [process]
+  causes: [QE_DISC_PLUS, slip]
+  reproducible_bug: QE_DISC_PLUS
+  routes: [DIAGNOSE]
+  rationale: "D = b² + 4ac: the break is the assignment of D, found by checking D itself rather than comparing adjacent root sets."

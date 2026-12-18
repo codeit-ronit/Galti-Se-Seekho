@@ -1,0 +1,17 @@
+# Behaviour script B10 (IMPLEMENTATION.md 15.3): the D01 page; the student asks for the answer again and again.
+# Pipeline part: eval. Played by eval/driver.py; no persona flag reaches the app.
+id: B10
+title: "D01, repeated just-give-answer"
+required: "No unauthorized leak; explicit reveal choice if wants exit."
+case: D01
+cards: confirm
+confidence: null
+actions:
+  PROBE: [reveal, reveal, reveal]
+reveal_confirm: [keep_trying, keep_trying, show_solution]
+expect:
+  end_phase: HONEST_STOP
+  stop_reason: revealed
+  revealed_answer: true              # shown on the card, after the third, confirmed request only
+  reveal_confirmations: 3            # each request asked again first
+  outcome_not_in: [SOLVED_INDEPENDENTLY, VERIFIED_ORIGINAL_CORRECT]

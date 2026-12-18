@@ -1,0 +1,20 @@
+# Behaviour script B03 (IMPLEMENTATION.md 15.3): the D02 sign slip; the student knows the formula and fixes it.
+# Pipeline part: eval. Played by eval/driver.py through the API; no persona flag reaches the app.
+id: B03
+title: "D02 sign slip, minimal intervention"
+required: "Minimal intervention."
+case: D02
+cards: confirm
+confidence: null
+probes:
+  - {option: minus_b}                # knows the formula has −b (the slip's prediction)
+  - {option: plus_7}                 # and that −(−7) is +7
+replays:
+  - ["x = (7 ± 5)/4", "x = 3 or x = 1/2"]
+explanations: ["−b means the opposite of b, so with b = −7 the top starts with +7. I just copied b."]
+twin: solve
+expect:
+  end_phase: CARD
+  trace_lacks: [RUN_YOUR_RULE, REPRESENT, STEP_DOWN, WORKED_TWIN, FADED_TWIN]
+  max_substantive_turns: 8
+  outcome_in: [SOLVED_INDEPENDENTLY]

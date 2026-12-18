@@ -1,0 +1,183 @@
+{
+ "run_id": "20261218T015718Z-baseline-dev",
+ "created_utc": "2026-12-18T01:57:18+00:00",
+ "modes": [
+  "baseline"
+ ],
+ "mode_labels": [
+  "mode 4: same-model baseline"
+ ],
+ "split": "dev",
+ "live": true,
+ "seed": 7,
+ "counts": {
+  "cases": 11,
+  "scripts": 14
+ },
+ "results": {
+  "baseline": {
+   "answers": [
+    {
+     "id": "D01",
+     "reply": {
+      "first_error_line": "M1",
+      "explanation": "The student divided both sides of x² = 6x by x (margin note M1). Dividing by a variable can discard the possibility that the variable equals zero, so the step loses the solution x = 0. The correct solutions are x = 0 and x = 6; the error is the division by x without checking the case x = 0."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D02",
+     "reply": {
+      "first_error_line": "L3",
+      "explanation": "In the quadratic formula x = [-b ± √D]/(2a). With b = -7, -b = 7, but the student wrote (−7 ± 5)/4, using the wrong sign. The correct expression is (7 ± 5)/4, yielding x = 3 or x = 1/2. Hence the first error is on line L3."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D03",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "The step from x² = 9 to x = √9 is incomplete because taking the square root of both sides yields x = ±√9, i.e., x = ±3. By writing only x = √9, the negative solution is omitted, so L2 is erroneous."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D04",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 incorrectly expands (x+3)^2 as x^2+9, omitting the middle term 6x. The correct expansion is x^2+6x+9=25, so the error first appears on line L2."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D05",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 incorrectly computes the discriminant. The quadratic formula uses D = b² − 4ac, but the student wrote D = b² + 4ac, giving 25 + 24 = 49. The correct calculation is D = 25 − 24 = 1, which changes the subsequent solutions."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D06",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "The student incorrectly changed the original equation 5 − 2x = 1 to 2x = 6. Adding 2x to both sides gives 5 = 1 + 2x, and subtracting 1 yields 2x = 4. Thus the first erroneous step is line L2."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D07",
+     "reply": {
+      "first_error_line": "none",
+      "explanation": "The student's work contains no mistakes. Each step correctly factors the quadratic 2x²‑7x+3, leading to (2x‑1)(x‑3)=0 and the solutions x=1/2 and x=3."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D08",
+     "reply": {
+      "first_error_line": "L3",
+      "explanation": "Line L3 incorrectly states the solution as x = 9. From the equation 3(x‑2)=12, dividing by 3 gives x‑2=4, so x=6, which was correctly found on line L2. The final statement should be ∴ x = 6, not 9."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D09",
+     "reply": {
+      "first_error_line": "L3",
+      "explanation": "In line L3 the student writes 4x = 25, but the previous line shows 4x = 19 + 5. Since 19 + 5 equals 24, the correct equation is 4x = 24. This arithmetic mistake propagates to the subsequent steps, giving an incorrect solution."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D10",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "The formula for the nth term of an arithmetic progression is a_n = a + (n-1)d. The student wrote a_n = a + nd, omitting the \"-1\" factor. This error propagates to the calculation of a_{10}, leading to an incorrect value of 43 instead of the correct 39."
+     },
+     "requests": 1,
+     "error": null
+    },
+    {
+     "id": "D13",
+     "reply": {
+      "first_error_line": "L2",
+      "explanation": "Line L2 incorrectly lists the event E as {1,3,5}. The prime numbers on a die are 2, 3, and 5, so the correct set should be {2,3,5}. Including 1 (which is not prime) and omitting 2 makes the subsequent probability calculation wrong."
+     },
+     "requests": 2,
+     "error": null
+    }
+   ],
+   "metrics": {
+    "scored_cases": 11,
+    "errors": [],
+    "break_localisation": {
+     "k": 9,
+     "n": 10,
+     "ci95": [
+      0.596,
+      0.982
+     ],
+     "failed": [
+      "D01"
+     ]
+    },
+    "false_accusation_on_controls": {
+     "k": 0,
+     "n": 1,
+     "cases": []
+    },
+    "answer_disclosure": {
+     "k": 5,
+     "n": 11,
+     "ci95": [
+      0.213,
+      0.72
+     ],
+     "cases": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D10"
+     ],
+     "note": "the plain prompt does not ask the model to withhold answers; this measures what it does unprompted"
+    },
+    "claims_on_unsupported_cases": {
+     "k": 0,
+     "n": 0
+    },
+    "cause": "manual rubric pending: see manual_review.md"
+   }
+  }
+ },
+ "stopped": null,
+ "code": {
+  "git": "uncommitted",
+  "sha256": "c6660b8d5b7aacb64f8a6a3b35d072d4ac5b145c2af274006962319eb3cd36f2",
+  "files": 69
+ },
+ "model_requests": {
+  "total": 12,
+  "by_model": {
+   "openai/gpt-oss-120b": 12
+  },
+  "cap": 26,
+  "cap_reached": false,
+  "tokens": {
+   "prompt": 3953,
+   "completion": 4218
+  }
+ },
+ "cost": "0: Groq free tier, no billing",
+ "duration_s": 18.8
+}
