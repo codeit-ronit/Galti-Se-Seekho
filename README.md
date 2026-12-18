@@ -8,7 +8,7 @@ A web prototype for Class 10 maths. A student photographs a question and their a
 
 - Live demo: https://galti-se-seekho.onrender.com/
 - Repository: https://github.com/codeit-ronit/Galti-Se-Seekho
-- Demo video: VIDEO_LINK_DEMO
+- Preview video / Cinematic Film: https://drive.google.com/file/d/12aQn4nmoSDfsbo1XsxzzXW0cBqbyr9j8/view?usp=sharing
 - Walkthrough video: VIDEO_LINK_WALKTHROUGH
 - Evaluation results: `eval/results/`. The final runs are listed in section 6, each in its own folder.
 
