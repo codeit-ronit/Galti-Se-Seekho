@@ -1,0 +1,388 @@
+/*
+ * Design tokens and shared component classes for the whole UI. With Tailwind v4 this file is the Tailwind config.
+ * Part of: UI. Imported once by main.tsx. Components use only these tokens and classes, never raw colours or sizes.
+ * Palette (UI redesign A, from notes/design/upload_reference.jpeg): a warm off-white page, deep navy text, deep
+ * indigo-violet for actions and accents, soft lavender tints for selected states and drop zones, amber for tips and
+ * the turning point, a clear green for verified or correct work, a soft coral red for a wrong line, grey for
+ * carried-forward or unverified work. White cards with large rounded corners and a soft shadow. Colour never carries
+ * meaning alone: an icon, a word or a line style always goes with it. No score colours.
+ * Type: Source Serif 4 (display headings) and Inter (everything else), self-hosted from @fontsource packages loaded
+ * by main.tsx; no font CDN.
+ */
+@import "tailwindcss";
+
+/* static: every token is emitted, so the component classes below can always use var(--...). */
+@theme static {
+  /* Colours. Only these exist: Tailwind's default palette is dropped. */
+  --color-*: initial;
+  --color-paper: #f8f6f1; /* page background: warm off-white */
+  --color-paper-deep: #f2efe8; /* sunken areas: the notebook strip, previews, crossed-out work */
+  --color-surface: #ffffff; /* cards, fields and sheets: white on the page */
+  --color-line: #e6e2da; /* hairlines and quiet borders (decorative) */
+  --color-edge: #8a8579; /* field borders: at least 3:1 against white, as controls need */
+  --color-ink: #1d2440; /* deep navy text */
+  --color-ink-muted: #565c70; /* secondary text, at least 4.5:1 on the page and on white */
+  --color-action: #463d8c; /* deep indigo-violet: actions, accents and focus (9:1 with white text) */
+  --color-action-strong: #362e72; /* indigo-violet when pressed or hovered */
+  --color-action-soft: #eeebfa; /* soft lavender: selected segments and options, drop zones */
+  --color-on-action: #ffffff; /* text on indigo-violet */
+  --color-turn: #a16207; /* amber: tips and the turning point (4.9:1 on white) */
+  --color-turn-soft: #fbf1da; /* amber tint: the photo tip, turning-point backgrounds */
+  --color-turn-wash: #f5e3b8; /* deeper amber wash: the card where it slipped, once caught */
+  --color-turn-ink: #6e4d0f; /* text on amber tints */
+  --color-repair: #157f3c; /* clear green: verified or correct (5:1 on white) */
+  --color-repair-soft: #e8f5ec;
+  --color-wrong: #b8403a; /* soft coral red: a wrong line, always with an icon and words (5.4:1 on white) */
+  --color-wrong-soft: #fdeeec;
+  --color-carried: #6b7280; /* grey: carried forward or not checked */
+
+  /* Spacing: Tailwind's 4px scale (--spacing) plus a few named sizes. */
+  --spacing: 0.25rem;
+  --spacing-touch: 2.75rem; /* 44px: the smallest touch target */
+  --spacing-gutter: 1.25rem; /* page edge on phones */
+  --spacing-card: 1.25rem; /* inside a card */
+  --spacing-stack: 2rem; /* between the main blocks of a screen */
+  --spacing-rail: 18rem; /* the question rail on desktop */
+  --spacing-drawer: 26rem; /* the inspector drawer on desktop */
+
+  /* Page widths. */
+  --container-narrow: 36rem; /* one-column screens: upload, messages */
+  --container-wide: 68rem; /* two-column screens: confirm, Thinking Map */
+
+  /* Corner radii. */
+  --radius-*: initial;
+  --radius-chip: 0.375rem;
+  --radius-control: 0.625rem; /* buttons and segments */
+  --radius-field: 0.75rem;
+  --radius-card: 1.25rem; /* large rounded cards */
+  --radius-sheet: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Shadows: soft; the main panel of a screen floats a little more. */
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgb(29 36 64 / 0.04), 0 6px 18px -10px rgb(29 36 64 / 0.12);
+  --shadow-panel: 0 1px 3px rgb(29 36 64 / 0.05), 0 24px 48px -24px rgb(29 36 64 / 0.24);
+  --shadow-raised: 0 -8px 32px -12px rgb(30 41 59 / 0.28);
+
+  /* Type: Inter for reading and controls, Source Serif 4 for display headings (both self-hosted), and a short scale. */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-display: "Source Serif 4 Variable", ui-serif, Georgia, "Times New Roman", serif; /* big headings only */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --text-*: initial;
+  --text-tiny: 0.8125rem; /* chips and fine print; never smaller */
+  --text-tiny--line-height: 1.125rem;
+  --text-small: 0.875rem; /* buttons, labels, notes */
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem; /* reading text and fields (16px, so phones do not zoom into a field) */
+  --text-body--line-height: 1.5rem;
+  --text-heading: 1.0625rem; /* card titles */
+  --text-heading--line-height: 1.5rem;
+  --text-math: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* the student's maths */
+  --text-math--line-height: 1.75;
+  --text-title: clamp(1.5rem, 1.15rem + 1.6vw, 2.125rem); /* one screen title */
+  --text-title--line-height: 1.2;
+  --text-subtitle: 1.375rem; /* a panel's title, such as "Add your work" */
+  --text-subtitle--line-height: 1.875rem;
+  --text-display: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem); /* the upload headline, in the display serif */
+  --text-display--line-height: 1.04;
+
+  /* Motion: short and calm; switched off by the reduced-motion rule below. */
+  --animate-rise: rise 180ms ease-out both;
+  --animate-sheet: sheet 220ms ease-out both;
+  --animate-spin: spin 1s linear infinite;
+  --animate-caught: caught 520ms ease-out both; /* the turning-point card, once caught: a short settle and glow */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  /* No 100% frame: the card settles back into its own shadow and size. */
+  @keyframes caught {
+    from {
+      transform: scale(0.97);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-turn) 45%, transparent);
+    }
+    60% {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--color-turn) 0%, transparent);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One focus ring for everything focusable; :where keeps it overridable (headings focused by script opt out). */
+  :where(:focus-visible) {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+
+  /* Honour the reduced-motion preference everywhere, including future components. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important; /* staggered entrances (hops in Visuals.tsx) appear at once */
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Buttons. Each is at least 44px tall and labelled by words; an icon may sit beside the words. */
+  .btn-primary,
+  .btn-secondary,
+  .btn-quiet,
+  .btn-ghost,
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+    min-height: var(--spacing-touch);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    padding-inline: calc(var(--spacing) * 5);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+
+    /* A label styled as a button holds a hidden file input: show the ring when the input has focus. */
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-action);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+    &[aria-disabled="true"] {
+      cursor: wait;
+    }
+  }
+
+  /* The one main action on a screen. */
+  .btn-primary {
+    background-color: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: var(--font-weight-semibold);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-action-strong);
+    }
+    &:disabled {
+      background-color: var(--color-line);
+      color: var(--color-ink-muted);
+    }
+  }
+
+  /* Choices and replies: indigo outline, equal weight, so no answer is nudged. */
+  .btn-secondary {
+    border-color: color-mix(in srgb, var(--color-action) 40%, transparent);
+    background-color: var(--color-surface);
+    color: var(--color-action);
+
+    &:hover {
+      border-color: var(--color-action);
+      background-color: var(--color-action-soft);
+    }
+  }
+
+  /* Back, cancel, change: neutral. */
+  .btn-quiet {
+    border-color: var(--color-line);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+
+    &:hover {
+      border-color: var(--color-edge);
+    }
+  }
+
+  /* A link-like action (Replace, Remove, Take a photo) that still has a 44px target: indigo words, underlined on hover. */
+  .btn-ghost {
+    padding-inline: calc(var(--spacing) * 3);
+    color: var(--color-action);
+    font-weight: var(--font-weight-semibold);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* A square button holding one icon; it always has an aria-label. */
+  .btn-icon {
+    width: var(--spacing-touch);
+    flex-shrink: 0;
+    padding-inline: 0;
+    border-color: var(--color-line);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+
+    &:hover {
+      border-color: var(--color-edge);
+    }
+  }
+
+  /* Text fields. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: var(--spacing-touch);
+    border: 1px solid var(--color-edge);
+    border-radius: var(--radius-field);
+    background-color: var(--color-surface);
+    padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: var(--color-ink);
+  }
+  textarea.field {
+    resize: vertical;
+  }
+
+  /* A card on the paper. */
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A small label, such as "Margin" or "Crossed out". */
+  .chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-chip);
+    padding: 0.0625rem 0.375rem;
+    font-size: var(--text-tiny);
+    line-height: var(--text-tiny--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-muted);
+  }
+
+  /* A segmented switch (language, photos or typing, sample): a visually hidden radio, then a .segment label. The
+     chosen segment is a lavender tile with indigo words and a tick, so it never rests on colour alone. */
+  .segmented {
+    display: inline-flex;
+    gap: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-field);
+    background-color: var(--color-surface);
+    padding: 0.25rem;
+  }
+  .segment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: var(--spacing-touch);
+    border-radius: var(--radius-control);
+    padding-inline: calc(var(--spacing) * 4);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-duration: 150ms;
+
+    &:hover {
+      color: var(--color-ink);
+    }
+    :checked + & {
+      background-color: var(--color-action-soft);
+      color: var(--color-action-strong);
+      font-weight: var(--font-weight-semibold);
+    }
+    :focus-visible + & {
+      outline: 2px solid var(--color-action);
+      outline-offset: 2px;
+    }
+  }
+
+  /* A choice among several (kind of line, which question): a visually hidden radio, then a .choice label. */
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    min-height: var(--spacing-touch);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    padding-inline: calc(var(--spacing) * 4);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    :checked + & {
+      border-color: var(--color-action);
+      background-color: var(--color-action-soft);
+      color: var(--color-action-strong);
+    }
+    :focus-visible + & {
+      outline: 2px solid var(--color-action);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/*
+ * UI redesign B: the Thinking Map page. The coach panel's width, a wider page for steps beside the coach, and the
+ * tick drawn on a step or line that holds (pathLength 1, so one dash covers any tick). The reduced-motion rule above
+ * switches the drawing off: the tick then appears at once.
+ * Pre-freeze fix: the coach grows with the page column (cqi: a share of the @container's width, within bounds), so its
+ * equations fit on wide screens; the page itself may grow wider beside it.
+ */
+@theme static {
+  --spacing-coach: clamp(20rem, 40cqi, 26rem); /* the sticky coach panel beside the steps (two columns) */
+  --spacing-coach-wide: clamp(24rem, 32cqi, 30rem); /* the same with the question rail too (three columns) */
+  --container-session: 92rem; /* the map page on wide screens: question rail, steps and coach side by side */
+  --animate-tick: tick 420ms ease-out 120ms both;
+
+  @keyframes tick {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

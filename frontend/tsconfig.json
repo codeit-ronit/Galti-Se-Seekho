@@ -1,0 +1,16 @@
+{
+  // TypeScript settings for the UI: type checking only (Vite does the build). Part of: UI tooling.
+  // skipLibCheck lets vite.config.ts be checked without @types/node, which would leak Node globals into browser code.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src", "vite.config.ts"]
+}
