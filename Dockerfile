@@ -30,6 +30,6 @@ USER app
 WORKDIR /srv/backend
 EXPOSE 8000
 # Shell form so ${PORT:-8000} expands; exec makes uvicorn the main process, so it receives the stop signal.
-# --proxy-headers and --forwarded-allow-ips: behind the host's proxy, the rate limits see the client's address from
-# X-Forwarded-For instead of the proxy's.
+# --proxy-headers and --forwarded-allow-ips: behind the host's proxy, uvicorn takes the scheme and client address from
+# the forwarded headers. The rate limits read X-Forwarded-For themselves and count its last entry (main.py).
 CMD exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --proxy-headers --forwarded-allow-ips="*"

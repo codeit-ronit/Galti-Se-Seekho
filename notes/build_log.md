@@ -2093,3 +2093,25 @@ The owner lifted the freeze for this change only.
 - I chose the name `REQUEST_TIMEOUT_SECONDS` for the model timeout, to match config.yaml's key.
 - An invalid timeout stops start-up rather than falling back silently, so an operator sees the mistake in the deploy log.
 - uvicorn 0.58 with `--forwarded-allow-ips="*"` takes the leftmost X-Forwarded-For entry. If Render's proxy passes on a header the client sent, a client could choose its own rate-limit address. I did not check how Render handles that header. Reported, not changed.
+
+## Rate limits use the proxy-added client address; inspector on for the demo (2026-12-18)
+
+**Hypothesis.** Behind Render's proxy, the last X-Forwarded-For entry is the address the proxy appended, so the client cannot choose it. Counting that entry closes the gap reported in the previous entry: uvicorn with `--forwarded-allow-ips="*"` takes the first entry, which the client controls.
+
+**What was built.**
+- `backend/app/main.py`: `client_address()` joins every X-Forwarded-For line in order and returns the last non-empty entry. Without the header it uses the connection's address. `_limited` counts that address.
+- `Dockerfile`: comment only. uvicorn's flags are unchanged and still set the scheme and `request.client`.
+- `config.yaml`: `inspector_enabled: true` for the deployed demo. The code default in `Settings` stays `False`.
+- `notes/decisions.md` D48 records both owner decisions. The specification's section 4.9 says "off by default".
+- `README.md`: the inspector line now says it is on in config.yaml and how to hide it; the backend test count is 325.
+- `backend/tests/test_security.py`: new `test_rate_limits_count_the_proxy_added_address`. With a varying first entry, the third request gets 429. Two header lines use the last line's last entry. Another proxy-added address and a request without the header each have their own limit.
+- `backend/tests/test_tutor.py`: the inspector-off check now injects default settings instead of relying on config.yaml.
+
+**Tests actually run.** The backend pytest suite once: 325 passed. 0 live model calls.
+
+**Failures.** None.
+
+**Changes and why.**
+- Not verified on Render: whether its proxy appends a single entry for the client. If another hop appended an internal address after it, every client would share one limit.
+- Without a proxy, as with `docker run -p` or a direct deployment, a client can set the last entry itself.
+- Frontend tests and `make e2e` were not run, because no frontend code changed. With the inspector on, the "How the AI decided" button now appears in a session; no e2e test mentions the inspector.

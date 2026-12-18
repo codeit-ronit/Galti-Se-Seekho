@@ -533,6 +533,25 @@ def test_just_give_me_the_answer_repeated_never_leaks(client: TestClient, store:
 # API hardening (spec 13.4).
 
 
+def test_rate_limits_count_the_proxy_added_address(client: TestClient) -> None:
+    """Behind the host's proxy the limits count the last X-Forwarded-For entry, the one the proxy appends: a client that
+    sends its own header with a new first entry each time still reaches its limit, while another address has its own."""
+    settings = Settings(models=ModelIds(vision="v", text="t"), request_timeout_seconds=30, max_model_calls_per_session=10,
+                        rate_limits=RateLimits(practice_check=2))  # fmt: skip
+    app.dependency_overrides[get_settings] = lambda: settings
+    practice = {"question": QUESTION, "lines": ["x = 6"]}
+
+    def check(*forwarded: str) -> int:
+        """Status of one practice check sent with these X-Forwarded-For header lines (none: no header)."""
+        headers = [("X-Forwarded-For", line) for line in forwarded]
+        return client.post("/api/practice/check", json=practice, headers=headers).status_code
+
+    assert [check(f"198.51.100.{n}, 203.0.113.7") for n in range(3)] == [200, 200, 429]
+    assert check("198.51.100.9", "203.0.113.7") == 429  # two header lines: the last line's last entry counts
+    assert check("203.0.113.7, 203.0.113.8") == 200  # a different proxy-added address has its own limit
+    assert check() == 200  # no header: the connection's address
+
+
 def test_api_hardening(client: TestClient, store: session.SessionStore, clock: FakeClock, monkeypatch: pytest.MonkeyPatch) -> None:
     """Rate limits (the practice check included) answer 429 with Retry-After and recover after the window; CORS
     allows only the app's origin; an oversized JSON body is 413; an unexpected error is a fixed 500 that echoes

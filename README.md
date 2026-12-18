@@ -345,9 +345,9 @@ make smoke                   # optional: exactly two live Groq calls, one per mo
 ```
 
 - **Environment variables:** `GROQ_API_KEY`. Without it, the UI and the typed-work path still work, but photo reading and model wording don't. Optional, for a slower or hosted server: `WORKER_TIMEOUT_SECONDS` (time limit per maths operation, default 2), `REQUEST_TIMEOUT_SECONDS` (replaces the model request timeout in `config.yaml`) and `ALLOWED_ORIGINS` (comma-separated, added to the CORS origins in `config.yaml`). Set them in the server's environment; an invalid timeout stops start-up. Everything else is in `config.yaml`: model IDs, the timeout, the per-session call budget, rate limits, session TTL and the eval cap.
-- **Inspector ("How the AI decided"):** set `inspector_enabled: true` in `config.yaml` and restart the API. The button appears in a session. It is off by default, and its output is redacted.
+- **Inspector ("How the AI decided"):** on in `config.yaml` (`inspector_enabled: true`) for the deployed demo, so its button appears in a session. Set it to `false` and restart the API to hide it (the route then answers 404). Its output is redacted.
 - **Tests (last runs):**
-  - backend: 324 `pytest` tests, all offline (an autouse fixture gives every test "no model");
+  - backend: 325 `pytest` tests, all offline (an autouse fixture gives every test "no model");
   - frontend: the type check plus 66 Vitest component tests in 11 files;
   - browser: 16 Playwright tests (8 flows at two sizes), with model replies from fixtures.
 - **Single port without Docker:** `cd frontend && npm run build`, then `make dev-backend`. When `frontend/dist` exists, the API also serves the built UI at http://127.0.0.1:8000.

@@ -22,6 +22,8 @@ repeats the request or the exception; the session TTL comes from config.yaml. Th
 reply (guards.py), and session.apply_guarded_event runs the distress and injection checks before any event.
 M8 (packaging): when the built UI exists (frontend/dist, as in the Docker image), this process also serves it on the
 same port: index.html at "/" and its files at "/assets", added after every API route, so /api/* is unchanged.
+Deployment (Render): the rate limits count the last X-Forwarded-For entry, the address the host's proxy appends, so a
+client cannot pick its own limit by sending the header; without the header they count the connection's address.
 """
 
 from typing import Annotated
@@ -167,13 +169,25 @@ app.add_middleware(
 )
 
 
+def client_address(request: Request) -> str:
+    """The client address the rate limits count: the last X-Forwarded-For entry when the header is present, else the
+    connection's address."""
+    # A proxy appends the address it saw to the end of the header, so only the last entry is the proxy's own; anything
+    # before it came from the client and could be chosen freely. Several header lines read as one list, in order.
+    forwarded = ",".join(request.headers.getlist("x-forwarded-for"))
+    entries = [entry.strip() for entry in forwarded.split(",") if entry.strip()]
+    if entries:
+        return entries[-1]
+    return request.client.host if request.client is not None else "unknown"
+
+
 def _limited(*buckets: str) -> Any:
     """A route dependency for the rate limits (spec 13.4): every limited route counts towards "api", and the costlier
     routes towards their own bucket too. Over a limit: 429 with Retry-After. The counters live with the session store."""
 
     def check(request: Request, store: Store, settings: Annotated[Settings, Depends(get_settings)]) -> None:
         """Count this request for the client address in each bucket."""
-        client = request.client.host if request.client is not None else "unknown"
+        client = client_address(request)
         for bucket in ("api", *buckets):
             wait = store.rate.hit(f"{bucket}:{client}", getattr(settings.rate_limits, bucket))
             if wait is not None:

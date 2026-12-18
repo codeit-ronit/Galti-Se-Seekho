@@ -7,7 +7,7 @@ models:
 
 request_timeout_seconds: 30       # limit for each model request
 max_model_calls_per_session: 10   # decision D3
-inspector_enabled: false          # GET /api/sessions/{id}/inspector (spec 4.9); off by default
+inspector_enabled: true           # GET /api/sessions/{id}/inspector (spec 4.9): on for the deployed demo (D48; output is sanitized); false hides it (404)
 
 # API hardening (spec 13.4 and 14, M7).
 allowed_origins:                  # CORS: only the app's own origin (the Vite dev server proxies /api)
