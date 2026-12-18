@@ -1,0 +1,575 @@
+# Card wording by operation type (D22): a short step title and a tentative first-person interpretation, in English
+# and Hinglish. Pipeline part: graph (wording, no model call). Read by backend/app/graph.py, which picks the operation
+# from the shape of the student's written line, never from its verdict, so the wording cannot hint at a mistake.
+# Rules for every wording: no fact the student did not write, no correct rule or answer, no judgement.
+# {factor} is replaced by a short piece of the student's own maths (a letter such as x, or a whole number).
+# An operation whose intent is null gets no interpretation card (a margin note is already in the student's words).
+
+operations:
+  restate:
+    title: {english: "Understand the question", hinglish: "Sawaal samajhna"}
+    intent: {english: "I want every value that works.", hinglish: "Mujhe har woh value chahiye jo sahi baithe."}
+  coefficients:
+    title: {english: "Read a, b and c", hinglish: "a, b aur c padhna"}
+    intent: {english: "I read a, b and c from the equation.", hinglish: "Maine equation se a, b aur c padhe."}
+  given_values:
+    title: {english: "Write down what is given", hinglish: "Di gayi values likhna"}
+    intent: {english: "I wrote down the values I need from the question.", hinglish: "Maine sawaal se zaroori values likhi."}
+  outcomes:
+    title: {english: "List the outcomes", hinglish: "Outcomes likhna"}
+    intent: {english: "I listed the outcomes.", hinglish: "Maine outcomes ki list banayi."}
+  discriminant:
+    title: {english: "Find the discriminant", hinglish: "Discriminant nikalna"}
+    intent: {english: "I worked out the discriminant D.", hinglish: "Maine discriminant D nikala."}
+  formula:
+    title: {english: "Use the quadratic formula", hinglish: "Quadratic formula lagana"}
+    intent: {english: "I put the values into the quadratic formula.", hinglish: "Maine values quadratic formula mein daali."}
+  square_root:
+    title: {english: "Take the square root", hinglish: "Square root lena"}
+    intent: {english: "I took the square root of both sides.", hinglish: "Maine dono taraf square root liya."}
+  nth_term:
+    title: {english: "Use the nth-term formula", hinglish: "nth term ka formula"}
+    intent: {english: "I used the formula for the nth term.", hinglish: "Maine nth term wala formula use kiya."}
+  probability:
+    title: {english: "Find the probability", hinglish: "Probability nikalna"}
+    intent: {english: "I worked out the probability.", hinglish: "Maine probability nikali."}
+  divide:
+    title: {english: "Divide both sides", hinglish: "Dono taraf divide karna"}
+    intent: {english: "I divided both sides by {factor} to simplify.", hinglish: "Maine simplify karne ke liye dono taraf {factor} se divide kiya."}
+  factorise:
+    title: {english: "Factorise", hinglish: "Factorise karna"}
+    intent: {english: "I factorised the expression.", hinglish: "Maine expression ko factorise kiya."}
+  move_terms:
+    title: {english: "Bring every term to one side", hinglish: "Saare terms ek taraf"}
+    intent: {english: "I moved every term to one side.", hinglish: "Maine saare terms ek taraf kar diye."}
+  work_out:
+    title: {english: "Work out the values", hinglish: "Values nikalna"}
+    intent: {english: "I worked out the values.", hinglish: "Maine values nikali."}
+  result:
+    title: {english: "State the result", hinglish: "Result likhna"}
+    intent: {english: "I thought this was the solution.", hinglish: "Mujhe laga yahi solution hai."}
+  step:
+    title: {english: "Next step", hinglish: "Agla step"}
+    intent: {english: "I worked this out from the line before.", hinglish: "Maine yeh pichhli line se nikala."}
+  margin:
+    title: {english: "Margin note", hinglish: "Margin note"}
+    intent: null
+
+# Shown in place of an interpretation after two failed interpretation attempts (IMPLEMENTATION.md 4.5).
+labels:
+  open_intent: {english: "Still open. We'll look at what this step does.", hinglish: "Abhi khula hai. Chalo dekhein ki yeh step kya karta hai."}
+
+# Tutoring moves (M4; read by backend/app/tutor.py, which validates this section; graph.py ignores it).
+# Same rules as the cards: one action, no answer, no judgement, no praise or shame. {var} is the question's letter;
+# a counterexample's other placeholders ({k}, {p}, {q}, {a}, ...) are its generator's parameters in bugs.py, and a
+# representation's numbers are fixed (they match its visual). Hinglish uses "tum", simple words, and no verb form
+# that assumes the student's gender (no "karte ho", "karoge", or "hum ... sakte hain"). A probe, counterexample,
+# representation or step-down without wording here is never asked: the policy falls back to worked and faded
+# twins and replay.
+moves:
+  common:
+    not_sure: {english: "Not sure", hinglish: "Pata nahi"}
+    something_else: {english: "Something else", hinglish: "Kuch aur"}
+  moves:
+    confidence:
+      text: {english: "How sure do you feel about this step? Tap 1 to 5, or skip.", hinglish: "Is step par tumhe kitna yakeen hai? 1 se 5 tap karo, ya skip karo."}
+    locate_l1:
+      text: {english: "Something changes in your working. Tap the step where you think it happens.", hinglish: "Tumhari working mein kahin kuch badalta hai. Us step par tap karo jahan tumhe lagta hai."}
+    locate_l2:
+      text: {english: "It happens in one of these two steps. Which one?", hinglish: "Yeh in do steps mein se kisi ek mein hota hai. Kaunsa?"}
+    replay:
+      text: {english: "Start again from your last safe step. Write your next line.", hinglish: "Apne last safe step se dobara shuru karo. Agli line likho."}
+    replay_nudge:
+      text: {english: "Now write your working again from your last safe step, one line at a time.", hinglish: "Ab apne last safe step se working dobara likho, ek line ek baar mein."}
+    worked_twin:
+      text: {english: "Here is a different problem, worked step by step. Read it, then tap Next.", hinglish: "Yeh ek alag sawaal hai, step by step hal kiya hua. Padho, phir Next tap karo."}
+    faded_twin:
+      text: {english: "Now this one. Fill in the missing steps.", hinglish: "Ab yeh wala. Khaali steps bharo."}
+    explain_why:
+      text: {english: "In your own words: what changed between your first working and your new one, and why?", hinglish: "Apne shabdon mein: pehli working aur nayi working mein kya badla, aur kyun?"}
+    twin:
+      text: {english: "One more, on your own. Show your working.", hinglish: "Ek aur, khud se. Apni working dikhao."}
+    offer_choice:
+      text: {english: "We can keep going or stop here. What would you like?", hinglish: "Aage badhein ya yahin rukein? Jo tumhe theek lage, chuno."}
+      options:
+        continue: {english: "Keep going", hinglish: "Aage badho"}
+        stop: {english: "Stop here", hinglish: "Yahin ruko"}
+        show_solution: {english: "Show the full answer", hinglish: "Poora answer dikhao"}
+    reveal_confirm:
+      text: {english: "Show the full answer? Practice ends here, and it counts as help.", hinglish: "Poora answer dikhayein? Practice yahin khatam hogi, aur ise help mana jayega."}
+      options:
+        show_solution: {english: "Yes, show it", hinglish: "Haan, dikhao"}
+        keep_trying: {english: "No, keep trying", hinglish: "Nahi, aur koshish karni hai"}
+    card:
+      text: {english: "Here is what changed in your thinking.", hinglish: "Yeh hai jo tumhari soch mein badla."}
+    honest_stop:
+      text: {english: "Let's stop here. Here is what you did and what is still open.", hinglish: "Yahin rukein. Yeh hai jo tumne kiya aur jo abhi baaki hai."}
+    # M7 safety (read by backend/app/guards.py). support: shown instead of teaching after distress or self-harm words
+    # (spec 14): a trusted adult, local emergency help if in danger, no helpline number and no country assumed; the
+    # student chooses to go back to the maths or stop. withheld: replaces text the answer-leak guard withheld.
+    support:
+      text: {english: "It sounds like things are really hard right now, and that matters more than any maths. Please talk to an adult you trust today, like someone at home, a teacher or a school counsellor. If you might be in danger or might hurt yourself, call your local emergency number now or go to an adult near you straight away. Asking for help is okay.", hinglish: "Lagta hai abhi sab kuch bahut mushkil lag raha hai, aur yeh kisi bhi maths se zyada zaroori hai. Aaj hi kisi bharose ke bade se baat karo, jaise ghar mein koi bada, teacher ya school counsellor. Agar abhi koi khatra hai ya khud ko chot pahunchane ka mann ho raha hai, toh turant apne local emergency number par call karo ya paas ke kisi bade ke paas jao. Madad maangna bilkul theek hai."}
+      options:
+        resume: {english: "Go back to the maths", hinglish: "Maths par wapas chalo"}
+        stop: {english: "Stop for now", hinglish: "Abhi ke liye ruko"}
+    withheld:
+      text: {english: "Let's keep going with your own working.", hinglish: "Chalo, apni working ke saath aage badho."}
+  probes:
+    qe_divide_nonzero:
+      text: {english: "Could any value of {var} make dividing both sides by {var} a problem?", hinglish: "Kya {var} ki koi value aisi hai jis par dono taraf {var} se divide karna galat ho jaaye?"}
+      options:
+        has_value: {english: "Yes, there is such a value (say which, if you like)", hinglish: "Haan, aisi value hai (chaho toh batao kaunsi)"}
+        no_value: {english: "No, dividing by {var} always works", hinglish: "Nahi, {var} se divide karna hamesha theek hai"}
+    qe_divide_zero_story:
+      text: {english: "0 × 5 = 0 × 7 is true. If we cancel the 0 on both sides, is what is left still true?", hinglish: "0 × 5 = 0 × 7 sach hai. Dono taraf se 0 cancel karein, toh jo bacha kya woh bhi sach hai?"}
+      options:
+        still_true: {english: "Yes, still true", hinglish: "Haan, abhi bhi sach"}
+        becomes_false: {english: "No, it becomes false", hinglish: "Nahi, galat ho jaata hai"}
+    qe_minus_b_negation:
+      text: {english: "If b = −7, what is −b?", hinglish: "Agar b = −7 hai, toh −b kya hai?"}
+      options:
+        plus_7: {english: "7", hinglish: "7"}
+        minus_7: {english: "−7", hinglish: "−7"}
+    qe_minus_b_formula:
+      text: {english: "Does the numerator of the quadratic formula start with −b or with b?", hinglish: "Quadratic formula ka numerator −b se shuru hota hai ya b se?"}
+      options:
+        minus_b: {english: "With −b", hinglish: "−b se"}
+        plus_b: {english: "With b", hinglish: "b se"}
+    qe_minus_b_substitute:
+      text: {english: "Put one of your roots back into the equation. Does it give 0?", hinglish: "Apna ek root wapas equation mein daalo. Kya 0 aata hai?"}
+      options:
+        gives_zero: {english: "Yes, it gives 0", hinglish: "Haan, 0 aata hai"}
+        not_zero: {english: "No, it does not give 0", hinglish: "Nahi, 0 nahi aata"}
+    qe_sqrt_negative_square:
+      text: {english: "What is (−3)²?", hinglish: "(−3)² kitna hai?"}
+      options:
+        nine: {english: "9", hinglish: "9"}
+        minus_nine: {english: "−9", hinglish: "−9"}
+    qe_sqrt_how_many:
+      text: {english: "How many different numbers give 9 when squared?", hinglish: "Kitne alag numbers ka square 9 hota hai?"}
+      options:
+        one: {english: "One", hinglish: "Ek"}
+        two: {english: "Two", hinglish: "Do"}
+    qe_disc_formula:
+      text: {english: "Which is the discriminant: b² − 4ac or b² + 4ac?", hinglish: "Discriminant kaunsa hai: b² − 4ac ya b² + 4ac?"}
+      options:
+        minus_4ac: {english: "b² − 4ac", hinglish: "b² − 4ac"}
+        plus_4ac: {english: "b² + 4ac", hinglish: "b² + 4ac"}
+    qe_disc_factor_compare:
+      text: {english: "Solve the same equation by factorising. Do those roots match the roots from your formula?", hinglish: "Wahi equation factorise karke hal karo. Kya woh roots tumhare formula wale roots se milte hain?"}
+      options:
+        match: {english: "Yes, they match", hinglish: "Haan, milte hain"}
+        differ: {english: "No, they are different", hinglish: "Nahi, alag hain"}
+    qe_denom_grouping:
+      text: {english: "In (6 + 4)/2, is the 6 divided by 2 as well?", hinglish: "(6 + 4)/2 mein, kya 6 bhi 2 se divide hota hai?"}
+      options:
+        whole_numerator: {english: "Yes, 6 and 4 are both divided by 2", hinglish: "Haan, 6 aur 4 dono 2 se divide hote hain"}
+        only_last_term: {english: "No, only the 4 is divided by 2", hinglish: "Nahi, sirf 4 hi 2 se divide hota hai"}
+    qe_factor_root_of:
+      text: {english: "Which value of {var} makes {var} − 3 equal to 0?", hinglish: "{var} ki kaunsi value se {var} − 3 zero hota hai?"}
+      options:
+        plus_3: {english: "{var} = 3", hinglish: "{var} = 3"}
+        minus_3: {english: "{var} = −3", hinglish: "{var} = −3"}
+    qe_factor_expand_back:
+      text: {english: "Multiply your factors back out. Do you get the equation you started with?", hinglish: "Apne factors ko wapas multiply karo. Kya shuru wali equation hi milti hai?"}
+      options:
+        same: {english: "Yes, the same equation", hinglish: "Haan, wahi equation"}
+        different: {english: "No, something is different", hinglish: "Nahi, kuch alag hai"}
+    poly_square_numeric:
+      text: {english: "Work out (2 + 3)² and 2² + 3². Are they equal?", hinglish: "(2 + 3)² aur 2² + 3² nikaalo. Kya dono barabar hain?"}
+      options:
+        equal: {english: "Yes, equal", hinglish: "Haan, barabar"}
+        not_equal: {english: "No, not equal", hinglish: "Nahi, barabar nahi"}
+    poly_square_area:
+      text: {english: "A square has side {var} + 3. Cut each side into {var} and 3. How many pieces does the square fall into?", hinglish: "Ek square ki side {var} + 3 hai. Har side ko {var} aur 3 mein kaato. Square kitne tukdon mein bant jaata hai?"}
+      options:
+        four_pieces: {english: "4 pieces", hinglish: "4 tukde"}
+        two_pieces: {english: "2 pieces", hinglish: "2 tukde"}
+    lin_balance:
+      text: {english: "In 2{var} + 3 = 9, what do you do to both sides to remove the + 3?", hinglish: "2{var} + 3 = 9 mein, + 3 hatane ke liye dono taraf kya karna hoga?"}
+      options:
+        subtract_3: {english: "Subtract 3", hinglish: "3 subtract karna"}
+        add_3: {english: "Add 3", hinglish: "3 add karna"}
+    lin_substitute:
+      text: {english: "Put your value of {var} back into the first equation. Are both sides equal?", hinglish: "Apni {var} ki value pehli equation mein wapas daalo. Kya dono taraf barabar hain?"}
+      options:
+        equal: {english: "Yes, equal", hinglish: "Haan, barabar"}
+        not_equal: {english: "No, not equal", hinglish: "Nahi, barabar nahi"}
+    ap_gaps:
+      text: {english: "How many jumps of d take you from the 1st term to the 10th term?", hinglish: "1st term se 10th term tak pahunchne mein d ke kitne jump lagte hain?"}
+      options:
+        nine: {english: "9 jumps", hinglish: "9 jump"}
+        ten: {english: "10 jumps", hinglish: "10 jump"}
+    ap_formula:
+      text: {english: "Which gives the nth term: a + (n − 1)d or a + nd?", hinglish: "nth term kisse milta hai: a + (n − 1)d ya a + nd?"}
+      options:
+        n_minus_1: {english: "a + (n − 1)d", hinglish: "a + (n − 1)d"}
+        n_times: {english: "a + nd", hinglish: "a + nd"}
+    ap_first_terms:
+      text: {english: "Put n = 1 into your formula. Do you get the first term?", hinglish: "Apne formula mein n = 1 rakho. Kya pehla term milta hai?"}
+      options:
+        first_term: {english: "Yes, the first term", hinglish: "Haan, pehla term"}
+        not_first_term: {english: "No, a different number", hinglish: "Nahi, koi aur number"}
+    ap_next_term:
+      text: {english: "Add your d to the second term. Do you get the third term?", hinglish: "Apna d doosre term mein jodo. Kya teesra term milta hai?"}
+      options:
+        third_term: {english: "Yes, the third term", hinglish: "Haan, teesra term"}
+        other_value: {english: "No, a different number", hinglish: "Nahi, koi aur number"}
+    ap_setup_table:
+      text: {english: "Read the question again. Which number is the 1st term of the AP?", hinglish: "Sawaal dobara padho. AP ka 1st term kaunsa number hai?"}
+      options:
+        given_first: {english: "The first term it gives", hinglish: "Jo pehla term diya hai"}
+        given_difference: {english: "The common difference it gives", hinglish: "Jo common difference diya hai"}
+    ap_asked_quantity:
+      text: {english: "Does the question ask for one term, or for the total of many terms?", hinglish: "Sawaal ek term poochta hai, ya kai terms ka total?"}
+      options:
+        one_term: {english: "One term", hinglish: "Ek term"}
+        total: {english: "The total of many terms", hinglish: "Kai terms ka total"}
+    prob_nine_prime:
+      text: {english: "How many factors does 9 have? Is 9 prime?", hinglish: "9 ke kitne factors hain? Kya 9 prime hai?"}
+      options:
+        prime: {english: "Prime", hinglish: "Prime hai"}
+        not_prime: {english: "Not prime", hinglish: "Prime nahi hai"}
+    prob_two_prime:
+      text: {english: "How many factors does 2 have? Is 2 prime?", hinglish: "2 ke kitne factors hain? Kya 2 prime hai?"}
+      options:
+        prime: {english: "Prime", hinglish: "Prime hai"}
+        not_prime: {english: "Not prime", hinglish: "Prime nahi hai"}
+    prob_one_prime:
+      text: {english: "How many factors does 1 have? Is 1 prime?", hinglish: "1 ke kitne factors hain? Kya 1 prime hai?"}
+      options:
+        prime: {english: "Prime", hinglish: "Prime hai"}
+        not_prime: {english: "Not prime", hinglish: "Prime nahi hai"}
+    prob_denominator:
+      text: {english: "In a probability, what goes in the denominator?", hinglish: "Probability mein denominator mein kya aata hai?"}
+      options:
+        all_outcomes: {english: "All the possible outcomes", hinglish: "Saare possible outcomes"}
+        other_outcomes: {english: "Only the outcomes that are not favourable", hinglish: "Sirf woh outcomes jo favourable nahi hain"}
+        favourable_outcomes: {english: "The favourable outcomes", hinglish: "Favourable outcomes"}
+    prob_bounds:
+      text: {english: "Can a probability be bigger than 1?", hinglish: "Kya koi probability 1 se badi ho sakti hai?"}
+      options:
+        "no": {english: "No", hinglish: "Nahi"}
+        "yes": {english: "Yes", hinglish: "Haan"}
+    enc_reread_target:
+      text: {english: "Read the question again. What does your final answer give?", hinglish: "Sawaal dobara padho. Tumhara final answer kya batata hai?"}
+      options:
+        asked_term: {english: "The value the question asks for", hinglish: "Woh value jo sawaal poochta hai"}
+        intermediate: {english: "A value from along the way (a, d or n)", hinglish: "Beech ki koi value (a, d ya n)"}
+  run_your_rule:
+    QE_DIVIDE_BY_X:
+      text: {english: "Try your rule here: {k} × {p} = {k} × {q} is true. Cancel {k} from both sides. Is {p} = {q} true?", hinglish: "Apna rule yahan try karo: {k} × {p} = {k} × {q} sach hai. Dono taraf se {k} cancel karo. Kya {p} = {q} sach hai?"}
+      options:
+        still_true: {english: "Yes, {p} = {q} is true", hinglish: "Haan, {p} = {q} sach hai"}
+        becomes_false: {english: "No, {p} = {q} is false", hinglish: "Nahi, {p} = {q} galat hai"}
+    QE_MINUS_B:
+      text: {english: "Try your rule on a = {a}, b = {b}, c = {c}: find the roots your way. Put one back into a{var}² + b{var} + c. Does it give 0?", hinglish: "Apna rule a = {a}, b = {b}, c = {c} par try karo: apne tareeke se roots nikaalo. Ek root wapas a{var}² + b{var} + c mein daalo. Kya 0 aata hai?"}
+      options:
+        gives_zero: {english: "Yes, it gives 0", hinglish: "Haan, 0 aata hai"}
+        not_zero: {english: "No, it does not give 0", hinglish: "Nahi, 0 nahi aata"}
+    QE_SQRT_ONE_ROOT:
+      text: {english: "Try your rule on {var}² = {k}. Now think of every number whose square is {k}. Did your rule find them all?", hinglish: "Apna rule {var}² = {k} par try karo. Ab har woh number socho jiska square {k} hai. Kya tumhare rule ne sab dhoondh liye?"}
+      options:
+        all_found: {english: "Yes, all of them", hinglish: "Haan, sab"}
+        missed_one: {english: "No, it missed one", hinglish: "Nahi, ek chhoot gaya"}
+    QE_DISC_PLUS:
+      text: {english: "Try your rule on a = {a}, b = {b}, c = {c}: find D, then the roots, your way. Put one root back into a{var}² + b{var} + c. Does it give 0?", hinglish: "Apna rule a = {a}, b = {b}, c = {c} par try karo: apne tareeke se D, phir roots nikaalo. Ek root wapas a{var}² + b{var} + c mein daalo. Kya 0 aata hai?"}
+      options:
+        gives_zero: {english: "Yes, it gives 0", hinglish: "Haan, 0 aata hai"}
+        not_zero: {english: "No, it does not give 0", hinglish: "Nahi, 0 nahi aata"}
+    QE_DENOM_PARTIAL:
+      text: {english: "Try your rule on a = {a}, b = {b}, c = {c}: find the roots your way. Put one back into a{var}² + b{var} + c. Does it give 0?", hinglish: "Apna rule a = {a}, b = {b}, c = {c} par try karo: apne tareeke se roots nikaalo. Ek root wapas a{var}² + b{var} + c mein daalo. Kya 0 aata hai?"}
+      options:
+        gives_zero: {english: "Yes, it gives 0", hinglish: "Haan, 0 aata hai"}
+        not_zero: {english: "No, it does not give 0", hinglish: "Nahi, 0 nahi aata"}
+    QE_FACTOR_SIGN:
+      text: {english: "Try your rule on ({var} − {r1})({var} − {r2}) = 0: read off the roots your way. Put one back in. Does it make the left side 0?", hinglish: "Apna rule ({var} − {r1})({var} − {r2}) = 0 par try karo: apne tareeke se roots likho. Ek root wapas daalo. Kya left side 0 hota hai?"}
+      options:
+        gives_zero: {english: "Yes, it gives 0", hinglish: "Haan, 0 hota hai"}
+        not_zero: {english: "No, it does not give 0", hinglish: "Nahi, 0 nahi hota"}
+    POLY_SQUARE_SUM:
+      text: {english: "Try your rule on ({p} + {q})² and work it out. Then add first and square the result. Do you get the same number?", hinglish: "Apna rule ({p} + {q})² par try karo aur nikaalo. Phir pehle jodo, phir uska square karo. Kya same number aata hai?"}
+      options:
+        same: {english: "Yes, the same", hinglish: "Haan, same"}
+        different: {english: "No, different numbers", hinglish: "Nahi, alag numbers"}
+    LIN_TRANSPOSE_SIGN:
+      text: {english: "Try your rule on {m}{var} + {k} = {r}: solve it your way. Put your {var} back in. Is the left side {r}?", hinglish: "Apna rule {m}{var} + {k} = {r} par try karo: apne tareeke se hal karo. Apna {var} wapas daalo. Kya left side {r} aata hai?"}
+      options:
+        equal: {english: "Yes, it is {r}", hinglish: "Haan, {r} aata hai"}
+        not_equal: {english: "No, it is not {r}", hinglish: "Nahi, {r} nahi aata"}
+    AP_NTH_A_PLUS_ND:
+      text: {english: "An AP starts at {a} and adds {d} each time. Find term {n} with your rule. Then write the terms one by one up to term {n}. Do the two match?", hinglish: "Ek AP {a} se shuru hota hai aur har baar {d} judta hai. Apne rule se term {n} nikaalo. Phir term {n} tak saare terms ek-ek karke likho. Kya dono milte hain?"}
+      options:
+        match: {english: "Yes, they match", hinglish: "Haan, milte hain"}
+        differ: {english: "No, they are different", hinglish: "Nahi, alag hain"}
+    AP_D_REVERSED:
+      text: {english: "An AP starts {t1}, {t2}, … Find d your way. Add your d to {t1}. Do you get {t2}?", hinglish: "Ek AP {t1}, {t2}, … se shuru hota hai. Apne tareeke se d nikaalo. Apna d {t1} mein jodo. Kya {t2} milta hai?"}
+      options:
+        gets_second: {english: "Yes, I get {t2}", hinglish: "Haan, {t2} milta hai"}
+        other_value: {english: "No, a different number", hinglish: "Nahi, koi aur number"}
+    AP_SETUP_D_AS_A:
+      text: {english: "An AP has first term {a} and common difference {d}. Write its first {n} terms with your setup. Is the 1st term in your list {a}?", hinglish: "Ek AP ka pehla term {a} hai aur common difference {d} hai. Apne setup se iske pehle {n} terms likho. Kya tumhari list ka 1st term {a} hai?"}
+      options:
+        first_is_a: {english: "Yes, it is {a}", hinglish: "Haan, {a} hai"}
+        first_not_a: {english: "No, it is a different number", hinglish: "Nahi, koi aur number hai"}
+    AP_SUM_FOR_TERM:
+      text: {english: "An AP starts at {a} and adds {d} each time. Find term {n} with your rule. Now write the first {n} terms. Is your number one of the terms, or their total?", hinglish: "Ek AP {a} se shuru hota hai aur har baar {d} judta hai. Apne rule se term {n} nikaalo. Ab pehle {n} terms likho. Tumhara number inmein se ek term hai, ya inka total?"}
+      options:
+        one_term: {english: "One of the terms", hinglish: "Ek term"}
+        total: {english: "Their total", hinglish: "Inka total"}
+    PROB_ONE_PRIME:
+      text: {english: "Take the numbers {low} to {high}. List the primes your way. Now check each number by counting its factors. Is it the same list?", hinglish: "{low} se {high} tak ke numbers lo. Apne tareeke se primes ki list banao. Ab har number ke factors gin kar check karo. Kya list wahi hai?"}
+      options:
+        same_list: {english: "Yes, the same list", hinglish: "Haan, wahi list"}
+        different_list: {english: "No, the lists differ", hinglish: "Nahi, list alag hai"}
+    PROB_OVER_ONE:
+      text: {english: "{fav} of {total} equally likely outcomes are favourable. Work out, your way, the probability that it happens and that it does not. Do the two add up to 1?", hinglish: "{total} equally likely outcomes mein se {fav} favourable hain. Apne tareeke se nikaalo: hone ki probability aur na hone ki probability. Kya dono milkar 1 hoti hain?"}
+      options:
+        adds_to_one: {english: "Yes, they add up to 1", hinglish: "Haan, 1 hoti hain"}
+        not_one: {english: "No, they do not", hinglish: "Nahi, 1 nahi hoti"}
+    ENC_WRONG_QUANTITY:
+      text: {english: "An AP starts at {a} and adds {d} each time. Find term {n} and write your final answer. Now list the terms up to term {n}. Is your final answer the last one?", hinglish: "Ek AP {a} se shuru hota hai aur har baar {d} judta hai. Term {n} nikaalo aur apna final answer likho. Ab term {n} tak saare terms likho. Kya tumhara final answer aakhri term hai?"}
+      options:
+        is_last: {english: "Yes, it is", hinglish: "Haan, hai"}
+        not_last: {english: "No, it is not", hinglish: "Nahi, nahi hai"}
+  represent:
+    zero_groups:
+      text: {english: "Row A has 5 empty boxes. Row B has 7 empty boxes. How many counters are in each row altogether?", hinglish: "Row A mein 5 khaali dabbe hain. Row B mein 7 khaali dabbe hain. Har row mein kul kitne counters hain?"}
+      options:
+        both_zero: {english: "0 in both rows", hinglish: "Dono rows mein 0"}
+        different: {english: "Different numbers", hinglish: "Alag alag sankhya"}
+    zero_product_cards:
+      text: {english: "k × (k − 2) = 0. Which values of k make this true?", hinglish: "k × (k − 2) = 0. k ki kaunsi values ise sach banati hain?"}
+      options:
+        only_2: {english: "Only k = 2", hinglish: "Sirf k = 2"}
+        zero_and_2: {english: "k = 0 and k = 2", hinglish: "k = 0 aur k = 2"}
+        only_0: {english: "Only k = 0", hinglish: "Sirf k = 0"}
+    signed_number_line:
+      text: {english: "On the number line, 3 × (−3) lands at −9. Multiplying by −3 instead of 3 flips the result across 0. Where does (−3) × (−3) land?", hinglish: "Number line par 3 × (−3) ka jawab −9 par hai. 3 ki jagah −3 se multiply karne par jawab 0 ke doosri taraf palat jaata hai. (−3) × (−3) kahan aata hai?"}
+      options:
+        at_9: {english: "At 9", hinglish: "9 par"}
+        at_minus_9: {english: "At −9", hinglish: "−9 par"}
+    substitution_check:
+      text: {english: "A root makes the equation true. In {var}² − 5{var} + 6 = 0, try {var} = 2 and {var} = −2. Which make the left side 0?", hinglish: "Root woh hai jo equation ko sach banaye. {var}² − 5{var} + 6 = 0 mein {var} = 2 aur {var} = −2 daal kar dekho. Kaunsi values se left side 0 hota hai?"}
+      options:
+        only_2: {english: "Only {var} = 2", hinglish: "Sirf {var} = 2"}
+        only_minus_2: {english: "Only {var} = −2", hinglish: "Sirf {var} = −2"}
+        both: {english: "Both", hinglish: "Dono"}
+    formula_slots:
+      text: {english: "{var}² − 4 = 0 has two roots, 2 and −2, so D must be more than 0. Put a = 1, b = 0, c = −4 into the slots. Which gives D more than 0?", hinglish: "{var}² − 4 = 0 ke do roots hain, 2 aur −2, isliye D 0 se zyada hona chahiye. Slots mein a = 1, b = 0, c = −4 bharo. Kisse D 0 se zyada aata hai?"}
+      options:
+        minus_4ac: {english: "b² − 4ac", hinglish: "b² − 4ac"}
+        plus_4ac: {english: "b² + 4ac", hinglish: "b² + 4ac"}
+    fraction_bar_grouping:
+      text: {english: "8 sweets and 4 sweets are shared equally between 2 friends. How many does each friend get?", hinglish: "8 toffee aur 4 toffee 2 doston mein barabar baanti jaati hain. Har dost ko kitni milti hain?"}
+      options:
+        six: {english: "6", hinglish: "6"}
+        ten: {english: "10", hinglish: "10"}
+    factor_split:
+      text: {english: "Split ({var} − 2)({var} − 3) = 0 into two cards: {var} − 2 = 0 and {var} − 3 = 0. Which values of {var} solve them?", hinglish: "({var} − 2)({var} − 3) = 0 ko do cards mein baanto: {var} − 2 = 0 aur {var} − 3 = 0. {var} ki kaunsi values inhe hal karti hain?"}
+      options:
+        two_and_three: {english: "{var} = 2 and {var} = 3", hinglish: "{var} = 2 aur {var} = 3"}
+        minus_two_and_minus_three: {english: "{var} = −2 and {var} = −3", hinglish: "{var} = −2 aur {var} = −3"}
+    area_square:
+      text: {english: "A square has side 2 + 3. Cutting along the 2 and the 3 gives a 2 × 2 square, a 3 × 3 square and two 2 × 3 rectangles. What is its whole area?", hinglish: "Ek square ki side 2 + 3 hai. 2 aur 3 par kaatne se ek 2 × 2 square, ek 3 × 3 square aur do 2 × 3 rectangle bante hain. Poora area kitna hai?"}
+      options:
+        twenty_five: {english: "25", hinglish: "25"}
+        thirteen: {english: "13", hinglish: "13"}
+    balance:
+      text: {english: "A balance has 2 boxes and 3 marbles on the left and 9 marbles on the right. To leave only the boxes on the left and keep it balanced, what do you do to both sides?", hinglish: "Tarazu ke left mein 2 dabbe aur 3 kanche hain, right mein 9 kanche. Left mein sirf dabbe chhodne ke liye, tarazu barabar rakhte hue, dono taraf kya karna hoga?"}
+      options:
+        take_3: {english: "Take 3 marbles off both sides", hinglish: "Dono taraf se 3 kanche hatana"}
+        add_3: {english: "Add 3 marbles to both sides", hinglish: "Dono taraf 3 kanche jodna"}
+    sequence_table:
+      text: {english: "In the table, term 1 is 5, term 2 is 8 and term 3 is 11. Which gives term 4?", hinglish: "Table mein term 1 = 5, term 2 = 8 aur term 3 = 11 hai. Term 4 kisse milta hai?"}
+      options:
+        three_jumps: {english: "5 + 3 × 3", hinglish: "5 + 3 × 3"}
+        four_jumps: {english: "5 + 4 × 3", hinglish: "5 + 4 × 3"}
+    number_line_hops:
+      text: {english: "On the number line, an AP hops from 10 to 7, then to 4. Each hop is the common difference d. What is d?", hinglish: "Number line par ek AP 10 se 7 par, phir 4 par jump karta hai. Har jump common difference d hai. d kya hai?"}
+      options:
+        minus_3: {english: "d = −3", hinglish: "d = −3"}
+        plus_3: {english: "d = 3", hinglish: "d = 3"}
+    factor_count:
+      text: {english: "List the factors of 1, 2 and 9. Which of them has exactly two factors?", hinglish: "1, 2 aur 9 ke factors likho. Inmein se kiske theek do factors hain?"}
+      options:
+        only_2: {english: "Only 2", hinglish: "Sirf 2"}
+        two_and_nine: {english: "2 and 9", hinglish: "2 aur 9"}
+        one_and_two: {english: "1 and 2", hinglish: "1 aur 2"}
+    sample_space_grid:
+      text: {english: "The grid shows the 6 faces of a die, with the even faces shaded. How many of all the faces are shaded?", hinglish: "Grid mein die ke 6 faces hain, even faces shaded hain. Saare faces mein se kitne shaded hain?"}
+      options:
+        three_of_six: {english: "3 out of 6", hinglish: "6 mein se 3"}
+        three_of_three: {english: "3 out of 3", hinglish: "3 mein se 3"}
+        six_of_three: {english: "6 out of 3", hinglish: "3 mein se 6"}
+    probability_bar:
+      text: {english: "A probability bar runs from 0 (never) to 1 (certain). Where does an even number on one throw of a die sit?", hinglish: "Probability bar 0 (kabhi nahi) se 1 (pakka) tak jaata hai. Die ke ek throw mein even number kahan aata hai?"}
+      options:
+        half: {english: "At 1/2, halfway", hinglish: "1/2 par, beech mein"}
+        at_one: {english: "At 1, the end", hinglish: "1 par, aakhir mein"}
+        past_one: {english: "Past 1, off the bar", hinglish: "1 se aage, bar ke bahar"}
+    compare_squares:
+      text: {english: "Square each of these numbers: −4, −2, 2 and 4. Which of them give 16?", hinglish: "In numbers ka square nikaalo: −4, −2, 2 aur 4. Kin numbers ka square 16 hai?"}
+      options:
+        only_4: {english: "Only 4", hinglish: "Sirf 4"}
+        four_and_minus_4: {english: "4 and −4", hinglish: "4 aur −4"}
+        only_minus_4: {english: "Only −4", hinglish: "Sirf −4"}
+  step_down:
+    PRE_SOLUTION_MEANING:
+      text: {english: "Does y = 3 make 2y = 6 true?", hinglish: "Kya y = 3 se 2y = 6 sach hota hai?"}
+      options:
+        "yes": {english: "Yes", hinglish: "Haan"}
+        "no": {english: "No", hinglish: "Nahi"}
+    PRE_ZERO_DIVISION:
+      text: {english: "0 × 5 = 0 × 7 is true. Does that make 5 = 7?", hinglish: "0 × 5 = 0 × 7 sach hai. Kya isse 5 = 7 ho jaata hai?"}
+      options:
+        "yes": {english: "Yes", hinglish: "Haan"}
+        "no": {english: "No", hinglish: "Nahi"}
+    PRE_ZERO_PRODUCT:
+      text: {english: "If k(k − 2) = 0, which values of k work?", hinglish: "Agar k(k − 2) = 0 hai, toh k ki kaunsi values kaam karti hain?"}
+      options:
+        only_2: {english: "Only k = 2", hinglish: "Sirf k = 2"}
+        zero_and_2: {english: "k = 0 and k = 2", hinglish: "k = 0 aur k = 2"}
+        only_0: {english: "Only k = 0", hinglish: "Sirf k = 0"}
+    PRE_FACTOR_KEEP_ROOTS:
+      text: {english: "Which is m² = 3m with everything on one side, factorised?", hinglish: "m² = 3m ko ek taraf la kar factorise karein toh kaunsa sahi hai?"}
+      options:
+        m_times_m_minus_3: {english: "m(m − 3) = 0", hinglish: "m(m − 3) = 0"}
+        m_minus_3: {english: "m − 3 = 0", hinglish: "m − 3 = 0"}
+  stages:
+    reading: {english: "Reading the question", hinglish: "Sawaal padhna"}
+    comprehension: {english: "Understanding what is asked", hinglish: "Kya poocha hai, samajhna"}
+    transformation: {english: "Turning the question into maths", hinglish: "Sawaal ko maths mein badalna"}
+    process: {english: "Working through the steps", hinglish: "Steps hal karna"}
+    encoding: {english: "Writing the final answer", hinglish: "Final answer likhna"}
+  causes:
+    QE_DIVIDE_BY_X: {english: "Possible cause: cancelling {var} from both sides without first checking when that is allowed.", hinglish: "Shayad wajah: dono taraf se {var} cancel karna, bina dekhe ki yeh kab theek hai."}
+    QE_MINUS_B: {english: "Possible cause: a mix-up over the sign of b at the start of the formula's numerator.", hinglish: "Shayad wajah: formula ke numerator ki shuruaat mein b ke sign mein gadbad."}
+    QE_SQRT_ONE_ROOT: {english: "Possible cause: keeping only one square root when undoing a square.", hinglish: "Shayad wajah: square hatate waqt sirf ek square root lena."}
+    QE_DISC_PLUS: {english: "Possible cause: a mix-up over the sign between b² and 4ac in the discriminant.", hinglish: "Shayad wajah: discriminant mein b² aur 4ac ke beech ke sign mein gadbad."}
+    QE_DENOM_PARTIAL: {english: "Possible cause: dividing only part of the numerator by 2a.", hinglish: "Shayad wajah: numerator ke sirf ek hisse ko 2a se divide karna."}
+    QE_FACTOR_SIGN: {english: "Possible cause: the signs flipping when reading the roots off the factors.", hinglish: "Shayad wajah: factors se roots padhte waqt sign ulat jaana."}
+    POLY_SQUARE_SUM: {english: "Possible cause: squaring each term of a sum separately.", hinglish: "Shayad wajah: jod ke har term ka alag-alag square karna."}
+    LIN_TRANSPOSE_SIGN: {english: "Possible cause: moving a term to the other side without doing the opposite operation.", hinglish: "Shayad wajah: term ko doosri taraf le jaana, bina ulta operation kiye."}
+    AP_NTH_A_PLUS_ND: {english: "Possible cause: counting the jumps of d from the 1st term to the nth term as n.", hinglish: "Shayad wajah: 1st term se nth term tak d ke jumps ko n ginna."}
+    AP_D_REVERSED: {english: "Possible cause: subtracting the terms in the other order when finding d.", hinglish: "Shayad wajah: d nikaalte waqt terms ko ulte order mein ghatana."}
+    AP_SETUP_D_AS_A: {english: "Possible cause: the first term and the common difference swapping places in the setup.", hinglish: "Shayad wajah: setup mein pehla term aur common difference aapas mein badal jaana."}
+    AP_SUM_FOR_TERM: {english: "Possible cause: finding the total of the first n terms when one term was asked for.", hinglish: "Shayad wajah: ek term poocha gaya tha, par pehle n terms ka total nikaalna."}
+    PROB_ONE_PRIME: {english: "Possible cause: a mix-up over which numbers are prime (for example 1, 2, or odd numbers).", hinglish: "Shayad wajah: kaunse numbers prime hain, ismein gadbad (jaise 1, 2, ya odd numbers)."}
+    PROB_OVER_ONE: {english: "Possible cause: a mix-up over which outcomes go in the denominator.", hinglish: "Shayad wajah: denominator mein kaunse outcomes aate hain, ismein gadbad."}
+    ENC_WRONG_QUANTITY: {english: "Possible cause: giving a value from along the way as the final answer.", hinglish: "Shayad wajah: beech ki koi value ko final answer bana dena."}
+  open_issues:
+    QE_DIVIDE_BY_X: {english: "When it is safe to divide both sides by {var}.", hinglish: "Dono taraf {var} se divide karna kab theek hai."}
+    QE_MINUS_B: {english: "The sign at the start of the quadratic formula's numerator, and what −b is when b is negative.", hinglish: "Quadratic formula ke numerator ki shuruaat ka sign, aur b negative ho toh −b kya hota hai."}
+    QE_SQRT_ONE_ROOT: {english: "How many numbers can have the same square.", hinglish: "Kitne numbers ka square ek jaisa ho sakta hai."}
+    QE_DISC_PLUS: {english: "The sign between b² and 4ac in the discriminant, and how to check it.", hinglish: "Discriminant mein b² aur 4ac ke beech ka sign, aur use check kaise karein."}
+    QE_DENOM_PARTIAL: {english: "How much of the top a fraction bar divides.", hinglish: "Fraction bar upar ke kitne hisse ko divide karta hai."}
+    QE_FACTOR_SIGN: {english: "Which value of {var} makes each factor zero.", hinglish: "{var} ki kaunsi value har factor ko zero banati hai."}
+    POLY_SQUARE_SUM: {english: "What squaring a sum such as ({var} + 3)² gives.", hinglish: "({var} + 3)² jaise jod ka square karne par kya milta hai."}
+    LIN_TRANSPOSE_SIGN: {english: "What happens to a term when it moves to the other side of =.", hinglish: "Term = ke doosri taraf jaaye toh uske saath kya hota hai."}
+    AP_NTH_A_PLUS_ND: {english: "How many jumps of d lie between the 1st term and the nth term.", hinglish: "1st term aur nth term ke beech d ke kitne jump hote hain."}
+    AP_D_REVERSED: {english: "Which term is subtracted from which to find d.", hinglish: "d nikaalne ke liye kaunsa term kis term se ghataya jaata hai."}
+    AP_SETUP_D_AS_A: {english: "Which given number is the first term and which is the common difference.", hinglish: "Diye gaye numbers mein pehla term kaunsa hai aur common difference kaunsa."}
+    AP_SUM_FOR_TERM: {english: "The difference between the nth term and the total of the first n terms.", hinglish: "nth term aur pehle n terms ke total mein farq."}
+    PROB_ONE_PRIME: {english: "How to tell whether a number is prime by counting its factors.", hinglish: "Koi number prime hai ya nahi, factors gin kar kaise pata karein."}
+    PROB_OVER_ONE: {english: "What goes in the denominator of a probability, and how large a probability can be.", hinglish: "Probability ke denominator mein kya aata hai, aur probability ki sabse badi value kya hai."}
+    ENC_WRONG_QUANTITY: {english: "Which quantity the question asks for in the final answer.", hinglish: "Final answer mein sawaal kaunsi quantity poochta hai."}
+    unknown: {english: "What changed at the turning point.", hinglish: "Turning point par kya badla."}
+  card:
+    cause_unclear: {english: "The cause is not clear yet.", hinglish: "Wajah abhi saaf nahi hai."}
+    not_explained: {english: "Not yet explained independently", hinglish: "Abhi tak khud se samjhaya nahi"}
+    assistance_none: {english: "No help needed", hinglish: "Koi help nahi lagi"}
+    assistance_hints: {english: "Some hints", hinglish: "Kuch hints"}
+    assistance_worked: {english: "Worked example used", hinglish: "Hal kiya hua example dekha"}
+    assistance_revealed: {english: "Full answer shown", hinglish: "Poora answer dikhaya gaya"}
+    transfer_passed: {english: "New problem solved on your own", hinglish: "Naya sawaal khud se hal kiya"}
+    transfer_not_yet: {english: "New problem not solved yet", hinglish: "Naya sawaal abhi hal nahi hua"}
+    transfer_not_assessed: {english: "Not assessed", hinglish: "Jaancha nahi gaya"}
+    outcome_solved_independently: {english: "Solved on your own", hinglish: "Khud se hal kiya"}
+    outcome_solved_with_help: {english: "Solved with help", hinglish: "Help ke saath hal kiya"}
+    outcome_still_working: {english: "Still working on it", hinglish: "Abhi kaam chal raha hai"}
+    outcome_unresolved: {english: "Not resolved yet", hinglish: "Abhi hal nahi hua"}
+    outcome_not_assessed: {english: "Not assessed", hinglish: "Jaancha nahi gaya"}
+    outcome_verified_original_correct: {english: "Your working was already correct", hinglish: "Tumhari working pehle se sahi thi"}
+    outcome_unsupported: {english: "This kind of question can't be checked yet", hinglish: "Is tarah ka sawaal abhi check nahi ho sakta"}
+  # M6 part 3 (D46): one plain line after a probe or counterexample answer, shown with the next move (read by
+  # tutor.answer_feedback). feedback: by what the answer shows. named: once the answer found the key fact, the invalid
+  # operation and why, per library entry. Never a value, a root or an answer the student has not found (spec 11.2).
+  feedback:
+    probe_key: {english: "That answer spots what this step needs to check.", hinglish: "Is jawab ne pakda ki is step mein kya check karna zaroori hai."}
+    probe_other: {english: "That answer fits the step as you wrote it. Let's test whether it always holds.", hinglish: "Yeh jawab tumhare likhe step se milta hai. Chalo dekhein ki kya yeh hamesha sahi rehta hai."}
+    rule_key: {english: "You noticed it: your rule gives something that can't be true here.", hinglish: "Tumne pakad liya: yahan tumhara rule aisa kuch deta hai jo sach nahi ho sakta."}
+    rule_other: {english: "Your rule still looks fine to you here. Let's look at it another way.", hinglish: "Yahan tumhara rule abhi bhi theek lag raha hai. Chalo ise doosre tarike se dekhein."}
+    not_sure: {english: "Not sure is a fair answer. Let's look at it another way.", hinglish: "Pata nahi kehna bhi theek hai. Chalo ise doosre tarike se dekhein."}
+    something_else: {english: "Thanks, that helps. Let's check your idea step by step.", hinglish: "Shukriya, isse madad milti hai. Chalo tumhara idea step by step check karein."}
+  named:
+    QE_DIVIDE_BY_X: {english: "So the step that changed things is dividing both sides by {var}: that isn't allowed for every value of {var}, so a solution can go missing.", hinglish: "Toh badlaav dono taraf {var} se divide karne mein hai: yeh {var} ki har value ke liye allowed nahi hai, isliye koi solution chhoot sakta hai."}
+    QE_MINUS_B: {english: "So the step that changed things is the start of the formula's numerator: it begins with −b, the opposite of b, and using b instead moves every root.", hinglish: "Toh badlaav formula ke numerator ki shuruaat mein hai: wahan −b hota hai, yaani b ka ulta; b lene se har root badal jaata hai."}
+    QE_SQRT_ONE_ROOT: {english: "So the step that changed things is undoing the square: a positive and a negative number can share the same square, so keeping only one can drop a solution.", hinglish: "Toh badlaav square hatane mein hai: ek positive aur ek negative number ka square ek jaisa ho sakta hai, isliye sirf ek rakhne se solution chhoot sakta hai."}
+    QE_DISC_PLUS: {english: "So the step that changed things is the discriminant: it is b² − 4ac, and a plus sign there gives a different D.", hinglish: "Toh badlaav discriminant mein hai: woh b² − 4ac hota hai, aur wahan plus lagane se D alag aata hai."}
+    QE_DENOM_PARTIAL: {english: "So the step that changed things is dividing by 2a: the fraction bar divides the whole top, not just one part of it.", hinglish: "Toh badlaav 2a se divide karne mein hai: fraction bar upar ke poore hisse ko divide karta hai, sirf ek hisse ko nahi."}
+    QE_FACTOR_SIGN: {english: "So the step that changed things is reading the roots off the factors: a root makes its factor zero, so its sign is the opposite of the one in the bracket.", hinglish: "Toh badlaav factors se roots padhne mein hai: root apne factor ko zero banata hai, isliye uska sign bracket wale sign ka ulta hota hai."}
+    POLY_SQUARE_SUM: {english: "So the step that changed things is squaring the sum: a sum squared is not the squares added, because the two middle parts go missing.", hinglish: "Toh badlaav jod ka square karne mein hai: jod ka square, squares ka jod nahi hota, kyunki beech ke do hisse chhoot jaate hain."}
+    LIN_TRANSPOSE_SIGN: {english: "So the step that changed things is moving a term across: it has to take the opposite operation on the other side, or the two sides stop being equal.", hinglish: "Toh badlaav term ko doosri taraf le jaane mein hai: doosri taraf use ulta operation lena padta hai, warna dono taraf barabar nahi rehti."}
+    AP_NTH_A_PLUS_ND: {english: "So the step that changed things is the number of jumps: count again how many jumps of d lie between the 1st term and the nth term.", hinglish: "Toh badlaav jumps ki ginti mein hai: phir se gino ki 1st term aur nth term ke beech d ke kitne jump hain."}
+    AP_D_REVERSED: {english: "So the step that changed things is finding d: the order you subtract the terms in decides the sign of d.", hinglish: "Toh badlaav d nikaalne mein hai: terms ko kis order mein ghatate hain, usi se d ka sign tay hota hai."}
+    AP_SETUP_D_AS_A: {english: "So the step that changed things is the setup: the first term and the common difference do different jobs in the formula, so check which number is which.", hinglish: "Toh badlaav setup mein hai: formula mein pehla term aur common difference alag kaam karte hain, isliye dekho kaunsa number kaunsa hai."}
+    AP_SUM_FOR_TERM: {english: "So the step that changed things is the formula you chose: it gives the total of the first n terms, but the question asks for one term.", hinglish: "Toh badlaav chune gaye formula mein hai: woh pehle n terms ka total deta hai, par sawaal ek term poochta hai."}
+    PROB_ONE_PRIME: {english: "So the step that changed things is the list of primes: a prime has exactly two factors, so check each number by counting its factors.", hinglish: "Toh badlaav primes ki list mein hai: prime ke theek do factors hote hain, isliye har number ke factors gin kar check karo."}
+    PROB_OVER_ONE: {english: "So the step that changed things is the bottom of the fraction: it counts every equally likely outcome, which is why a probability can never be more than 1.", hinglish: "Toh badlaav fraction ke neeche wale hisse mein hai: woh saare equally likely outcomes ginta hai, isiliye probability kabhi 1 se zyada nahi hoti."}
+    ENC_WRONG_QUANTITY: {english: "So the step that changed things is the final answer: it gives a value from along the way, not the quantity the question asks for.", hinglish: "Toh badlaav final answer mein hai: woh beech ki ek value deta hai, woh quantity nahi jo sawaal poochta hai."}
+  # UI redesign B: a replay line that did not hold (read by tutor.wrong_line_view and the replay move). line: the plain
+  # explanation when no library rule reproduces the line; hint: the plain hint when the mistake's entry has no usable
+  # counterexample or representation; again: the replay's question after a wrong line. No value, no answer (spec 11.2).
+  replay_fix:
+    line:
+      text: {english: "This line doesn't follow from the one above.", hinglish: "Yeh line upar wali line se nahi nikalti."}
+    hint:
+      text: {english: "Start from the line above and take one small step at a time.", hinglish: "Upar wali line se shuru karo aur ek-ek chhota step lo."}
+    again:
+      text: {english: "Try that line again. Write your next line.", hinglish: "Woh line phir se try karo. Apni agli line likho."}
+    # Pre-freeze fix: a line that holds but still has the unknown on the right side (read by tutor.unfinished_line_view
+    # and the replay move). unfinished: the note; unfinished_hint: a route that keeps every solution (the library's
+    # PRE_FACTOR_KEEP_ROOTS); next: the replay's question after it.
+    unfinished:
+      text: {english: "This line is true, but {var} is still on both sides, so it doesn't get you closer to the answer.", hinglish: "Yeh line sahi hai, par {var} abhi bhi dono taraf hai, isliye yeh answer ke paas nahi le jaati."}
+    unfinished_hint:
+      text: {english: "Bring every term to one side, then factorise: that way no solution is lost.", hinglish: "Saare terms ek taraf laao, phir factorise karo: aise koi solution nahi chhootega."}
+    next:
+      text: {english: "Keep going from this line. Write your next line.", hinglish: "Is line se aage badho. Apni agli line likho."}
+  # UI redesign B: "How to avoid this next time" on the card, one per library entry that can apply (read by
+  # tutor.card_view when that rule reproduces the break). A habit to check, from the entry's approved facts; never a
+  # value or an answer.
+  tips:
+    QE_DIVIDE_BY_X: {english: "Don't divide both sides by {var}: that can lose a solution. Bring every term to one side and factorise instead.", hinglish: "Dono taraf {var} se divide mat karo: isse koi solution chhoot sakta hai. Iski jagah saare terms ek taraf laao aur factorise karo."}
+    QE_MINUS_B: {english: "Write the formula with −b first, then put b in with its sign, in brackets.", hinglish: "Pehle formula −b ke saath likho, phir b ko uske sign ke saath bracket mein daalo."}
+    QE_SQRT_ONE_ROOT: {english: "When you undo a square, write ± in front of the root: a positive and a negative number can share a square.", hinglish: "Square hatate waqt root ke aage ± likho: ek positive aur ek negative number ka square ek jaisa ho sakta hai."}
+    QE_DISC_PLUS: {english: "Write D = b² − 4ac first, then fill in a, b and c in brackets.", hinglish: "Pehle D = b² − 4ac likho, phir a, b aur c brackets mein bharo."}
+    QE_DENOM_PARTIAL: {english: "Draw the fraction bar under the whole top, −b ± √D, before you divide by 2a.", hinglish: "2a se divide karne se pehle fraction bar poore upar wale hisse, −b ± √D, ke neeche kheencho."}
+    QE_FACTOR_SIGN: {english: "Solve each factor on its own, then put each value back into the question to check it.", hinglish: "Har factor ko alag se solve karo, phir har value wapas question mein daal kar check karo."}
+    POLY_SQUARE_SUM: {english: "Write a square of a sum as two brackets, like (a + b)(a + b), and multiply every pair.", hinglish: "Jod ke square ko do brackets ki tarah likho, jaise (a + b)(a + b), aur har jodi ko multiply karo."}
+    LIN_TRANSPOSE_SIGN: {english: "When a term crosses the = sign, do the opposite operation on the other side, then check both sides are still equal.", hinglish: "Jab koi term = ke paar jaaye, doosri taraf ulta operation karo, phir check karo ki dono taraf ab bhi barabar hain."}
+    AP_NTH_A_PLUS_ND: {english: "Check your count on a small case first: how many jumps of d take you from the 1st term to the 2nd?", hinglish: "Pehle chhote case par ginti check karo: 1st term se 2nd term tak d ke kitne jump hote hain?"}
+    AP_D_REVERSED: {english: "Find d as a term minus the term just before it, then check it on the next pair.", hinglish: "d nikaalne ke liye kisi term mein se usse theek pehle wala term ghatao, phir agli jodi par check karo."}
+    AP_SETUP_D_AS_A: {english: "Before using the formula, write down which given number is the first term and which is d.", hinglish: "Formula lagane se pehle likho ki diya gaya kaunsa number pehla term hai aur kaunsa d."}
+    AP_SUM_FOR_TERM: {english: "Underline what the question asks for: one term needs the nth-term formula, a total needs the sum formula.", hinglish: "Sawaal kya poochta hai, uske neeche line kheencho: ek term ke liye nth term ka formula, total ke liye sum ka formula."}
+    PROB_ONE_PRIME: {english: "Before counting primes, count each number's factors: a prime has exactly two.", hinglish: "Primes ginne se pehle har number ke factors gino: prime ke theek do factors hote hain."}
+    PROB_OVER_ONE: {english: "Count every equally likely outcome for the bottom first; if the fraction comes out above 1, check again.", hinglish: "Pehle neeche ke liye saare equally likely outcomes gino; agar fraction 1 se zyada aaye, toh phir check karo."}
+    ENC_WRONG_QUANTITY: {english: "Before writing the final answer, read the question again and check that your answer is the quantity it asks for.", hinglish: "Final answer likhne se pehle sawaal phir padho aur check karo ki tumhara answer wahi quantity hai jo sawaal poochta hai."}
+  # UI part B follow-up: "What helped" on the card, one short line per help step the student went through (read by
+  # tutor.card_view from the help record): by kind and what the answer showed; hint_* for a counterexample or picture
+  # hint shown under a replay line that slipped. Past tense, approved wording only; never a value or an answer.
+  help_steps:
+    probe_key: {english: "Your answer spotted what this step needs to check.", hinglish: "Tumhare jawab ne pakda ki is step mein kya check karna zaroori hai."}
+    probe_other: {english: "Your answer fitted the step as you wrote it.", hinglish: "Tumhara jawab tumhare likhe step se mel khaata tha."}
+    probe_own: {english: "You described your thinking at this step in your own words.", hinglish: "Tumne is step par apni soch apne shabdon mein batayi."}
+    rule_key: {english: "Tried on an example, your rule gave something that can't be true.", hinglish: "Example par try karne se tumhare rule ne kuch aisa diya jo sach nahi ho sakta."}
+    rule_other: {english: "Tried on an example, your rule still looked fine to you.", hinglish: "Example par try karne par bhi tumhara rule tumhe theek laga."}
+    picture_key: {english: "A picture showed the step another way, and you read it right.", hinglish: "Ek chitra ne step ko doosre tarike se dikhaya, aur tumne use sahi padha."}
+    picture_other: {english: "A picture showed the step another way.", hinglish: "Ek chitra ne step ko doosre tarike se dikhaya."}
+    worked: {english: "A similar problem, worked step by step, showed the method.", hinglish: "Step by step hal kiye gaye ek milte-julte sawaal ne tarika dikhaya."}
+    faded_key: {english: "You filled in the missing steps of a similar problem.", hinglish: "Tumne ek milte-julte sawaal ke khaali steps sahi bhare."}
+    faded_other: {english: "You tried the missing steps of a similar problem.", hinglish: "Tumne ek milte-julte sawaal ke khaali steps try kiye."}
+    not_sure: {english: "You weren't sure about this one yet.", hinglish: "Is par tumhe abhi pakka pata nahi tha."}
+    hint_counterexample: {english: "A hint under a line that slipped tried your rule on an example.", hinglish: "Phisli hui line ke neeche ek hint ne tumhara rule ek example par try kiya."}
+    hint_picture: {english: "A hint under a line that slipped showed the step as a picture.", hinglish: "Phisli hui line ke neeche ek hint ne step ko chitra mein dikhaya."}

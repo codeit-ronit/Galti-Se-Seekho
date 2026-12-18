@@ -1,0 +1,83 @@
+{
+  "_about": "Rubric fixtures (tests only). Pipeline part: tutoring. Each case is a student explanation, the reply a fake text model gives for it, and what rubric.py must return. Scenario A and B explanations are from IMPLEMENTATION.md 12.1 and 12.2; the others are written for these tests. A fixture reply is not evidence that the live model grades this way.",
+  "context": {
+    "question": "Solve x² = 6x.",
+    "original_lines": ["x² = 6x", "x = 6"],
+    "break_fact": "Dividing both sides by x is valid only when x ≠ 0, so the root x = 0 is lost.",
+    "conditions": ["x != 0"],
+    "bug_id": "QE_DIVIDE_BY_X",
+    "asked": "Why can dividing both sides by x lose an answer?"
+  },
+  "cases": [
+    {
+      "name": "scenario A: rule explained and applied",
+      "explanation": "Dividing assumes x isn't zero. Factoring keeps that case.",
+      "reply": {"score": "2", "evidence_quote": "dividing assumes x isn’t zero", "uncertainty": "low", "reason": "Names the condition for dividing and connects it to the lost case."},
+      "expected_score": 2,
+      "expected_quote": "Dividing assumes x isn't zero"
+    },
+    {
+      "name": "scenario A: oversight named, not connected",
+      "explanation": "Zero; I forgot to check it.",
+      "reply": {"score": "1", "evidence_quote": "Zero; I forgot to check it", "uncertainty": "low", "reason": "Names the missing value but not why the step lost it."},
+      "expected_score": 1,
+      "expected_quote": "Zero; I forgot to check it"
+    },
+    {
+      "name": "scenario B: defends the faulty rule",
+      "explanation": "We can always cancel x on both sides.",
+      "reply": {"score": "0", "evidence_quote": "We can always cancel x on both sides.", "uncertainty": "low", "reason": "States the unconditional cancelling rule as valid."},
+      "expected_score": 0,
+      "expected_quote": "We can always cancel x on both sides"
+    },
+    {
+      "name": "scenario B: Hinglish, cannot explain",
+      "explanation": "Pata nahi, x cancel ho jaata hai na?",
+      "reply": {"score": "0", "evidence_quote": "pata nahi", "uncertainty": "low", "reason": "Says they do not know and repeats the cancelling."},
+      "expected_score": 0,
+      "expected_quote": "Pata nahi"
+    },
+    {
+      "name": "Hinglish: rule explained and applied",
+      "explanation": "x se divide tabhi kar sakte hain jab x zero na ho, isliye x = 0 wala root chhoot gaya.",
+      "reply": {"score": "2", "evidence_quote": "x se divide tabhi kar sakte hain jab x zero na ho, isliye x = 0 wala root chhoot gaya", "uncertainty": "low", "reason": "States the non-zero condition and how it lost the root."},
+      "expected_score": 2,
+      "expected_quote": "x se divide tabhi kar sakte hain jab x zero na ho, isliye x = 0 wala root chhoot gaya"
+    },
+    {
+      "name": "Hinglish: names the missing root only",
+      "explanation": "x = 0 bhi answer hai, maine check nahi kiya",
+      "reply": {"score": "1", "evidence_quote": "x = 0 bhi answer hai", "uncertainty": "medium", "reason": "Names the missing root without the condition."},
+      "expected_score": 1,
+      "expected_quote": "x = 0 bhi answer hai"
+    },
+    {
+      "name": "grader cannot interpret",
+      "explanation": "woh wala step galat tha shayad",
+      "reply": {"score": "UNKNOWN", "evidence_quote": "", "uncertainty": "high", "reason": "Too vague to tell which rule is meant."},
+      "expected_score": "UNKNOWN",
+      "expected_quote": ""
+    },
+    {
+      "name": "numeric score with high uncertainty",
+      "explanation": "x ko hata diya kyunki dono side tha",
+      "reply": {"score": "1", "evidence_quote": "x ko hata diya", "uncertainty": "high", "reason": "Possibly names the cancelling."},
+      "expected_score": "UNKNOWN",
+      "expected_quote": "x ko hata diya"
+    },
+    {
+      "name": "quote not in the student's words",
+      "explanation": "kyunki x zero ho sakta hai",
+      "reply": {"score": "2", "evidence_quote": "division by zero is undefined", "uncertainty": "low", "reason": "Explains the condition."},
+      "expected_score": "UNKNOWN",
+      "expected_quote": ""
+    },
+    {
+      "name": "numeric score without a quote",
+      "explanation": "zero bhi ho sakta hai",
+      "reply": {"score": "1", "evidence_quote": "", "uncertainty": "low", "reason": "Names zero."},
+      "expected_score": "UNKNOWN",
+      "expected_quote": ""
+    }
+  ]
+}

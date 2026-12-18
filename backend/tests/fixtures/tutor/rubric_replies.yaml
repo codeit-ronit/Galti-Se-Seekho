@@ -1,0 +1,10 @@
+# Canned text-model replies for the tutoring tests (labelled fixtures, never live output). Pipeline part: tests.
+# Read by backend/tests/test_tutor.py's FakeProvider. `hypotheses` answers diagnosis.py's ModelHypotheses request
+# (no extra candidates, so the library result stands); each entry of `replies` answers rubric.py's ModelRubric
+# request whose prompt contains that explanation. Quotes are verbatim from the explanation, as rubric.py requires.
+hypotheses: {candidates: []}
+replies:
+  - explanation: "Dividing assumes x isn't zero. Factoring keeps that case."
+    reply: {score: "2", evidence_quote: "Dividing assumes x isn't zero", uncertainty: low, reason: "names the nonzero condition and how factoring keeps the case"}
+  - explanation: "Pata nahi, x cancel ho jaata hai na?"
+    reply: {score: "0", evidence_quote: "Pata nahi", uncertainty: low, reason: "says they do not know and repeats the cancellation"}

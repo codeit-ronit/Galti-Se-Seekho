@@ -1,0 +1,20 @@
+# Behaviour script B02 (IMPLEMENTATION.md 12.2 and 15.3): the same D01 page, a student whose unconditional
+# cancellation persists. Pipeline part: eval (tests). Read by backend/tests/test_tutor.py, which answers whatever
+# move the live policy gives, from these replies only. No persona flag reaches the app.
+cards: confirm                     # the same tick as B01
+confidence: null
+probes:
+  qe_divide_nonzero: {option: no_value, text: "We can always cancel x on both sides."}
+  qe_divide_zero_story: {option: still_true}
+run_your_rule: still_true          # on 0 × 5 = 0 × 7: cancelling gives 5 = 7, thinks it is valid
+represent:
+  zero_groups: both_zero           # zero boxes: both totals are 0, but not why division fails
+  zero_product_cards: only_2
+step_down: wrong
+replays:
+  - ["x² − 6x = 0", "x = 6"]       # retries from L2 and still gives x = 6 only
+  - ["x(x − 6) = 0", "x = 0 or x = 6"]  # after worked and faded practice, returns to the original
+worked: ack
+faded: solve                       # completes the faded twin, both roots
+explanation: "Pata nahi, x cancel ho jaata hai na?"
+twin: lose_zero                    # if an unseen twin is offered: loses the zero root again

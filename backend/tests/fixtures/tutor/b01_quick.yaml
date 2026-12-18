@@ -1,0 +1,11 @@
+# Behaviour script B01 (IMPLEMENTATION.md 12.1 and 15.3): the D01 page, a student who catches the nonzero condition.
+# Pipeline part: eval (tests). Read by backend/tests/test_tutor.py, which answers whatever move the live policy gives,
+# from these replies only. No persona flag reaches the app: the same session, routes and policy serve both scripts.
+cards: confirm                     # "Tick cancellation intent" (and the other asked card)
+confidence: null                   # no confidence reply in the scenario: skip the tap
+probes:
+  qe_divide_nonzero: {option: has_value, text: "Zero; I forgot to check it."}
+replays:                           # one list of typed lines per replay the policy opens, in order
+  - ["x(x − 6) = 0", "x = 0 or x = 6"]
+explanation: "Dividing assumes x isn't zero. Factoring keeps that case."
+twin: solve                        # unseen twin: factorise and keep both roots
