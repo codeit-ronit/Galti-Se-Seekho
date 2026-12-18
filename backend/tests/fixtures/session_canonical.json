@@ -1,0 +1,37 @@
+{
+  "session_id": "opaque",
+  "version": 12,
+  "phase": "PROBE",
+  "attempt_route": "DIAGNOSE",
+  "question": {"text": "Solve x² = 6x", "domain": "real", "asked_for": "all roots"},
+  "graph": {
+    "revision": 1,
+    "nodes": [
+      {
+        "id": "n2",
+        "source_ids": ["L1", "M1", "L3"],
+        "written_text": "x² = 6x → x = 6",
+        "intent": {"proposed": "I divided both sides by x", "confirmed": null, "status": "pending", "revision": 1},
+        "math": {
+          "local_status": "INVALID_LOSS",
+          "global_status": "FIRST_BREAK",
+          "relation": "LOST",
+          "conditions": ["x != 0"],
+          "provenance": "symbolic",
+          "evidence_ids": ["v2"]
+        },
+        "depends_on": ["n1"],
+        "branch": "original"
+      }
+    ]
+  },
+  "active_break": {
+    "edge_id": "e1",
+    "stage": "process",
+    "cause_status": "tentative",
+    "last_safe_context_id": "c1",
+    "hypothesis_ids": ["h1", "h2"]
+  },
+  "learner": {"grip": 0, "regime": "WORKING", "rung": 2, "substantive_turns": 1},
+  "pending_move": {"id": "m3", "type": "PROBE", "target_node": "n2"}
+}
