@@ -5,6 +5,9 @@ bounded worker process), app.parser for building values, and the text-only label
 eval/cases/*/label.yaml. No model calls.
 """
 
+import os
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -218,6 +221,25 @@ def test_worker_timeout_is_undecided_and_restarts() -> None:
         assert worker.starts == 2
     finally:
         worker.close()
+
+
+def worker_timeout_in_fresh_process(value: str | None) -> str:
+    """Import worker.py in a new interpreter with WORKER_TIMEOUT_SECONDS set to value (None: unset); return its limit."""
+    env = {name: text for name, text in os.environ.items() if name != worker.WORKER_TIMEOUT_ENV}
+    if value is not None:
+        env[worker.WORKER_TIMEOUT_ENV] = value
+    code = "from app import worker; print(worker.OPERATION_TIMEOUT_SECONDS, worker._WORKER._timeout)"
+    backend = Path(__file__).resolve().parents[1]
+    result = subprocess.run([sys.executable, "-c", code], cwd=backend, env=env, capture_output=True, text=True, timeout=120)
+    assert result.returncode == 0, result.stderr
+    return result.stdout.strip()
+
+
+def test_worker_time_limit_comes_from_the_environment() -> None:
+    """Unset: the spec's 2 s. WORKER_TIMEOUT_SECONDS raises it for the shared worker. Read at import, so fresh processes."""
+    assert worker.DEFAULT_OPERATION_TIMEOUT_SECONDS == 2.0
+    assert worker_timeout_in_fresh_process(None) == "2.0 2.0"
+    assert worker_timeout_in_fresh_process("5") == "5.0 5.0"
 
 
 def test_undecided_maths_is_unknown(monkeypatch: pytest.MonkeyPatch) -> None:

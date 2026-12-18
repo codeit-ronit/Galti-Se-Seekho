@@ -2067,3 +2067,29 @@ The owner lifted the freeze for this change only.
 **Changes and why.**
 - The eval code changes were needed to run what the owner asked: scripts from a photo, a per-run cap, and no live security sessions.
 - The baseline budget change was approved before any baseline call, so the baseline is not cut off by a budget the app no longer uses.
+
+## Render deployment preparation: start command, environment overrides, README (2026-12-18)
+
+**Hypothesis.** One Docker web service on Render can run the image as it is, given four changes: listen on Render's `PORT`; trust the proxy's forwarded client address so the per-address rate limits work; let a slower host raise the time limits; and allow extra CORS origins without editing config.yaml.
+
+**What was built.**
+- `Dockerfile`: the shell-form CMD `exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --proxy-headers --forwarded-allow-ips="*"`. The two stages, the lock file and the non-root user are unchanged. Docker Hub (checked with curl) lists both base tags as active, including amd64: `node:24.14.1-slim` and `python:3.14.7-slim`.
+- `backend/app/config.py`: `env_seconds()` accepts only a positive, finite number of seconds and raises on anything else. `REQUEST_TIMEOUT_SECONDS` replaces config.yaml's model request timeout. `ALLOWED_ORIGINS` (comma-separated, trimmed) adds origins after config.yaml's, with duplicates dropped.
+- `backend/app/worker.py`: `OPERATION_TIMEOUT_SECONDS` comes from `WORKER_TIMEOUT_SECONDS`, with the default unchanged at 2 s. It is read once, at import, from the process environment. The worker is one long-lived spawned child, reused for every check and replaced only after a timeout, a failed reply or close().
+- `README.md`: a "Deploy on Render" section, the optional variables in the environment-variables line, and the backend test count (324).
+
+**Tests actually run.** The backend pytest suite once: 324 passed. The 9 new tests cover:
+- config.yaml values used when the variables are unset;
+- the timeout replaced and origins added;
+- 5 invalid timeouts that raise;
+- the fixture switch off unless the value is exactly "1" (in fresh interpreters);
+- the worker limit at 2.0 by default and 5.0 with the variable (in fresh interpreters).
+
+0 live model calls. The Docker image was not built: the CLI's current context `colima-recap` points to a missing context, and no engine is running.
+
+**Failures.** None in the tests.
+
+**Changes and why.**
+- I chose the name `REQUEST_TIMEOUT_SECONDS` for the model timeout, to match config.yaml's key.
+- An invalid timeout stops start-up rather than falling back silently, so an operator sees the mistake in the deploy log.
+- uvicorn 0.58 with `--forwarded-allow-ips="*"` takes the leftmost X-Forwarded-For entry. If Render's proxy passes on a header the client sent, a client could choose its own rate-limit address. I did not check how Render handles that header. Reported, not changed.

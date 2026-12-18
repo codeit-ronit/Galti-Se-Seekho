@@ -1,7 +1,8 @@
-# One image for Galti Se Seekho: builds the React UI, then serves it and the FastAPI API on a single port (8000).
+# One image for Galti Se Seekho: builds the React UI, then serves it and the FastAPI API on a single port
+# ($PORT when the host sets it, as Render does; 8000 otherwise).
 # Part of: packaging (M8). Talks to frontend/ (npm build), backend/ (FastAPI app, data, prompts) and config.yaml.
 # The Groq key is never baked in: pass it at run time, e.g. `docker run -p 8000:8000 -e GROQ_API_KEY galti-se-seekho`.
-# Build with `make docker`.
+# Build with `make docker`, or let Render build it from the repository (README, "Deploy on Render").
 
 # Stage 1: build the UI with the locked npm packages (same Node major as development).
 FROM node:24.14.1-slim AS ui
@@ -28,4 +29,7 @@ RUN useradd --create-home --uid 10001 app
 USER app
 WORKDIR /srv/backend
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Shell form so ${PORT:-8000} expands; exec makes uvicorn the main process, so it receives the stop signal.
+# --proxy-headers and --forwarded-allow-ips: behind the host's proxy, the rate limits see the client's address from
+# X-Forwarded-For instead of the proxy's.
+CMD exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}" --proxy-headers --forwarded-allow-ips="*"

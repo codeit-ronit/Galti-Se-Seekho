@@ -6,9 +6,13 @@ The key is held as a SecretStr, so it never shows up in logs, reprs or API respo
 M7: main.py also reads the API hardening settings here (allowed origins, rate limits, body size cap, session TTL).
 M7 part 2b: the test-only switch for the browser smoke tests (GSS_E2E_FIXTURE_REPLIES, off by default; see the end of
 this file). llm.py asks e2e_fixture_replies() whether model calls answer from eval/fixtures instead of Groq.
+Deployment (Render): two environment variables adjust config.yaml without editing it. REQUEST_TIMEOUT_SECONDS replaces
+the model request limit; ALLOWED_ORIGINS (comma-separated) adds CORS origins to the config.yaml list. worker.py reads
+WORKER_TIMEOUT_SECONDS through env_seconds below.
 """
 
 import logging
+import math
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -20,6 +24,8 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = REPO_ROOT / "config.yaml"
 ENV_PATH = REPO_ROOT / ".env"
+REQUEST_TIMEOUT_ENV = "REQUEST_TIMEOUT_SECONDS"  # optional: replaces config.yaml request_timeout_seconds
+ALLOWED_ORIGINS_ENV = "ALLOWED_ORIGINS"  # optional, comma-separated: added to config.yaml allowed_origins
 
 
 class ModelIds(BaseModel):
@@ -73,7 +79,36 @@ def load_settings(config_path: Path = CONFIG_PATH, env_path: Path = ENV_PATH) ->
         values = yaml.safe_load(handle) or {}  # safe_load: configuration is data, never code
     key = os.environ.get("GROQ_API_KEY", "").strip()
     # Passing the key as its own argument means a key written into config.yaml is rejected.
-    return _apply_e2e_switch(Settings(**values, groq_api_key=SecretStr(key) if key else None))
+    return _apply_e2e_switch(Settings(**_env_overrides(values), groq_api_key=SecretStr(key) if key else None))
+
+
+def env_seconds(name: str) -> float | None:
+    """A positive, finite number of seconds from environment variable `name`, or None when it is unset or blank.
+    Any other value raises, so a mistyped setting stops the server at start-up instead of being silently ignored."""
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError(f"{name} must be a number of seconds") from None
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a positive number of seconds")
+    return value
+
+
+def _env_overrides(values: dict[str, object]) -> dict[str, object]:
+    """config.yaml values with the deployment's environment applied: REQUEST_TIMEOUT_SECONDS replaces the model request
+    limit, and ALLOWED_ORIGINS adds origins after config.yaml's (duplicates dropped). Unset variables change nothing."""
+    values = dict(values)
+    timeout = env_seconds(REQUEST_TIMEOUT_ENV)
+    if timeout is not None:
+        values["request_timeout_seconds"] = timeout
+    extra = [origin.strip() for origin in os.environ.get(ALLOWED_ORIGINS_ENV, "").split(",") if origin.strip()]
+    if extra:
+        base = values.get("allowed_origins", Settings.model_fields["allowed_origins"].default)
+        values["allowed_origins"] = list(dict.fromkeys([*base, *extra]))  # type: ignore[misc]  # config.yaml gives a list
+    return values
 
 
 @lru_cache(maxsize=1)

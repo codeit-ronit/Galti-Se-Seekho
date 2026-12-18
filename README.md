@@ -344,10 +344,10 @@ make e2e                     # browser tests (once: cd frontend && npx playwrigh
 make smoke                   # optional: exactly two live Groq calls, one per model
 ```
 
-- **Environment variables:** only `GROQ_API_KEY`. Without it, the UI and the typed-work path still work, but photo reading and model wording don't. Everything else is in `config.yaml`: model IDs, the timeout, the per-session call budget, rate limits, session TTL and the eval cap.
+- **Environment variables:** `GROQ_API_KEY`. Without it, the UI and the typed-work path still work, but photo reading and model wording don't. Optional, for a slower or hosted server: `WORKER_TIMEOUT_SECONDS` (time limit per maths operation, default 2), `REQUEST_TIMEOUT_SECONDS` (replaces the model request timeout in `config.yaml`) and `ALLOWED_ORIGINS` (comma-separated, added to the CORS origins in `config.yaml`). Set them in the server's environment; an invalid timeout stops start-up. Everything else is in `config.yaml`: model IDs, the timeout, the per-session call budget, rate limits, session TTL and the eval cap.
 - **Inspector ("How the AI decided"):** set `inspector_enabled: true` in `config.yaml` and restart the API. The button appears in a session. It is off by default, and its output is redacted.
 - **Tests (last runs):**
-  - backend: 315 `pytest` tests, all offline (an autouse fixture gives every test "no model");
+  - backend: 324 `pytest` tests, all offline (an autouse fixture gives every test "no model");
   - frontend: the type check plus 66 Vitest component tests in 11 files;
   - browser: 16 Playwright tests (8 flows at two sizes), with model replies from fixtures.
 - **Single port without Docker:** `cd frontend && npm run build`, then `make dev-backend`. When `frontend/dist` exists, the API also serves the built UI at http://127.0.0.1:8000.
@@ -360,6 +360,14 @@ docker run --rm -p 8000:8000 --env-file .env galti-se-seekho  # open http://loca
 ```
 
 The image builds the UI with the locked npm packages, installs the fully pinned Python lock (`backend/requirements-lock.txt`, D10) and runs as a non-root user. The key is passed at run time and never baked in. `.dockerignore` keeps `.env`, eval results, the holdout and the demo photos out of the image.
+
+**Deploy on Render** (one Docker web service built from this repository; untested here)
+
+1. **New → Web Service**, pick this repository, and choose **Docker** (Render uses the `Dockerfile` at the root).
+2. Environment variables: `GROQ_API_KEY` (required) and `WORKER_TIMEOUT_SECONDS` (optional; raise it if maths checks time out on a small instance).
+3. Health check path: `/api/health`.
+
+Render sets `PORT`, and the image listens on it, serving the UI at `/` and the API under `/api` from the same address. The free tier sleeps when idle, so the first request after that takes about a minute.
 
 **Privacy**
 - Photos are kept in memory only, re-encoded without metadata, and purged with the session after 30 idle minutes.

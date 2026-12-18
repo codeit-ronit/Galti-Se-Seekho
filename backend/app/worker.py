@@ -6,6 +6,9 @@ time limit (about 2 s, spec 7.2). On timeout the child is killed, the caller get
 verifier reports as UNKNOWN (never a guess), and a fresh child starts on the next call. Only the
 handwritten operations listed here ever run in the child; nothing a student or a model writes is executed.
 The identity operation may disprove equality at a sample point but never proves equality that way.
+How the child is used: one long-lived child serves every check in this server process (started on first use, then
+reused); it is replaced only after a timeout, a failure to reply, or close(). The time limit can be raised on a slower
+host with the environment variable WORKER_TIMEOUT_SECONDS (read once at start-up through config.env_seconds).
 """
 
 from __future__ import annotations
@@ -19,7 +22,12 @@ from multiprocessing.process import BaseProcess
 from sympy import Basic, CRootOf, Expr, FiniteSet, Poly, Rational, S, Symbol, cancel, expand, simplify, solveset, sstr
 from sympy.polys.polyerrors import PolynomialError
 
-OPERATION_TIMEOUT_SECONDS = 2.0  # per maths operation (spec 7.2: "~2 s")
+from app.config import env_seconds
+
+WORKER_TIMEOUT_ENV = "WORKER_TIMEOUT_SECONDS"
+DEFAULT_OPERATION_TIMEOUT_SECONDS = 2.0  # per maths operation (spec 7.2: "~2 s")
+# A slower host can raise the limit; unset or blank keeps the default, and an invalid value stops start-up.
+OPERATION_TIMEOUT_SECONDS = env_seconds(WORKER_TIMEOUT_ENV) or DEFAULT_OPERATION_TIMEOUT_SECONDS
 WORKER_START_TIMEOUT_SECONDS = 60.0  # a fresh worker imports SymPy, which can take a few seconds
 SAMPLE_POINTS = (Rational(13, 7), Rational(-11, 5), Rational(17, 3), Rational(5, 11), Rational(-7, 9))
 ZERO_TOLERANCE = 1e-20  # a sampled value above this (evaluated to 50 digits) shows a nonzero expression
