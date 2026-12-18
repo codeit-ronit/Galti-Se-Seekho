@@ -16,20 +16,20 @@ The live demo runs on free model quotas, so a step may need a retry after a minu
 
 > **About the numbers in this README.** Every number comes from a run folder in `eval/results/`, named next to it, and is given as a raw count with its denominator. Offline runs use labelled transcriptions and scripted model replies (0 model calls). Live runs call Groq. Every student in these runs is a script I wrote. Nothing here is a measurement on real students.
 
-## What this submission covers
+## 📋 What this submission covers
 
 | The brief asks for | Where it is answered |
 | --- | --- |
-| How I approached the problem from first principles, the obvious approach, why I chose this one instead, and the deliberate choices | [1. The problem](#1-the-problem) and [2. Design chain](#2-design-chain-from-first-principles) |
-| A working prototype, and how to run it locally | [Live demo](https://galti-se-seekho.onrender.com/), [repository](https://github.com/codeit-ronit/Galti-Se-Seekho), [the screens](#what-the-student-sees) and [8. Setup and running](#8-setup-and-running) |
-| One student who gets it quickly and one who stays confused, how the AI handles each, and how it tells them apart without a label | [5. Two students, same photo](#5-two-students-same-photo) |
-| The test cases tried (by failure type), the frozen results, the holdout and the same-model baseline, including where the baseline did better | [6. Evaluation](#6-evaluation): cases by failure type, 6.1 dev, 6.2 holdout, 6.3 live, [6.4 baseline](#64-same-model-baseline-vs-the-app) |
-| Where the AI still fails, the limits, and what I'd do next | [7. What still fails, and next steps](#7-what-still-fails-and-next-steps), plus the measured failures in 6.2 and 6.3 |
-| Every assumption I made where the brief was unclear | [3. Assumptions and non-goals](#3-assumptions-and-non-goals), each with its decision number in `notes/decisions.md` |
+| ✅ How I approached the problem from first principles, the obvious approach, why I chose this one instead, and the deliberate choices | [1. The problem](#-1-the-problem) and [2. Design chain](#-2-design-chain-from-first-principles) |
+| ✅ A working prototype, and how to run it locally | [Live demo](https://galti-se-seekho.onrender.com/), [repository](https://github.com/codeit-ronit/Galti-Se-Seekho), [the screens](#-what-the-student-sees) and [8. Setup and running](#-8-setup-and-running) |
+| ✅ One student who gets it quickly and one who stays confused, how the AI handles each, and how it tells them apart without a label | [5. Two students, same photo](#-5-two-students-same-photo) |
+| ✅ The test cases tried (by failure type), the frozen results, the holdout and the same-model baseline, including where the baseline did better | [6. Evaluation](#-6-evaluation): cases by failure type, 6.1 dev, 6.2 holdout, 6.3 live, [6.4 baseline](#64-same-model-baseline-vs-the-app) |
+| ✅ Where the AI still fails, the limits, and what I'd do next | [7. What still fails, and next steps](#-7-what-still-fails-and-next-steps), plus the measured failures in 6.2 and 6.3 |
+| ✅ Every assumption I made where the brief was unclear | [3. Assumptions and non-goals](#-3-assumptions-and-non-goals), each with its decision number in `notes/decisions.md` |
 
 ---
 
-## 1. The problem
+## 🎯 1. The problem
 
 The brief: a Class 10 student uploads a photo of a question and their attempted solution, and the AI should help them understand where their thinking broke down and reach the correct solution. It must handle a student who gets it quickly and one who stays confused.
 
@@ -39,7 +39,7 @@ The obvious build is a photo solver or a chat tutor: read the image, compare wit
 2. **It guesses the cause once.** The same wrong line (`x² = 6x → x = 6`) can come from a forgotten case, a belief that you can always cancel, or a slip. Each needs different teaching.
 3. **It treats "I get it" as success.** A student can repeat the right words and still hold the wrong rule.
 
-## 2. Design chain: from first principles
+## 🧠 2. Design chain: from first principles
 
 | Question | Obvious answer | What I built instead |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The obvious build is a photo solver or a chat tutor: read the image, compare wit
 
 **Does this beat the obvious approach?** Only partly, on what I could measure. The same-model baseline (one "find the first error and explain it" prompt) found the broken line about as well as the app on the cases it was given. It did better on the holdout (6/6 against the app's 4/6), and slightly worse on the original dev cases (9/10 against 10/10). What it did not do is withhold the answer: it stated an answer value in 5 of 11 dev explanations and 3 of 5 holdout explanations. It also has no tutoring path to compare: no probes, help ladder, replay, twin or honest stop. The numbers are in section 6.4.
 
-## 3. Assumptions and non-goals
+## 🧭 3. Assumptions and non-goals
 
 The brief is open, so I had to decide these myself. Each item names its decision in `notes/decisions.md` (D-numbers) where there is one.
 
@@ -89,7 +89,7 @@ The brief is open, so I had to decide these myself. Each item names its decision
 
 **Non-goals.** This is not a homework answer engine, a chat platform, a grading service, a student profiler or a teacher replacement. There is no login and no stored profile. It makes no claim to read minds or to cover every Class 10 chapter.
 
-## 4. Architecture
+## 🔧 4. Architecture
 
 ```
 photo ─► reader.py (qwen vision) ─► Confirm screen: the student fixes the reading
@@ -114,7 +114,7 @@ photo ─► reader.py (qwen vision) ─► Confirm screen: the student fixes th
 - **A failed model call falls back, and says why.** If a model reply is unusable, diagnosis uses the mistake library alone and records the error class, Groq's short error code and the reply's stop reason (never the reply itself).
 - Stack: FastAPI + Pydantic + SymPy; React 19 + Vite + TypeScript + Tailwind; KaTeX with trust disabled. All model access goes through `backend/app/llm.py`, and the model IDs are in `config.yaml`.
 
-### What the student sees
+### 📸 What the student sees
 
 The screenshots show the real UI at a desktop size, in English. **The student's replies in them are scripted**: demo scenario A, plus one slipped line in the fix. Model replies come from the offline fixtures, so no model was called. `frontend/e2e/screenshots.capture.ts` captures them.
 
@@ -155,7 +155,7 @@ The screenshots show the real UI at a desktop size, in English. **The student's 
 
 *The card for the quick student (scenario A): "Solved on your own", with where it slipped, the original and the repair side by side, their own words and practice questions.*
 
-## 5. Two students, same photo
+## 👥 5. Two students, same photo
 
 The same photo, `Solve x² = 6x`, with the attempt `x² − 6x = 0` crossed out, a margin note `÷x both sides`, and then `x = 6`. The maths and the first map are identical for both students. No persona flag exists: a scan of `backend/app` for persona or scenario routing found 0 hits (`20261218T000341Z-fixture-dev`).
 
@@ -187,7 +187,7 @@ The same photo, `Solve x² = 6x`, with the attempt `x² − 6x = 0` crossed out,
 
 **Cross revision.** In B05, the page uses completing the square, a valid but less common method. The student taps *Not quite* and explains their method. The interpretation is revised, no maths status changes, and Grip gets no penalty. B07 is the opposite case: the student rejects the suggested cause of a real error, so the cause is revised but the maths fact stays. (Both pass offline; neither was run live.)
 
-## 6. Evaluation
+## 🧪 6. Evaluation
 
 **Protocol.** There are four modes (spec 15.1):
 1. E2E: real photo plus live models.
@@ -370,7 +370,7 @@ make e2e                                               # browser tests, fixture 
 
 Live commands print the expected request count first and send nothing without `ACK=yes`. Each run writes a new folder with `summary.md`, `results.json`, transcripts, the config, model IDs and prompt hashes. A live run stops at `eval_max_model_requests` (60) in `config.yaml`, or at a lower `--cap`.
 
-## 7. What still fails, and next steps
+## 🚧 7. What still fails, and next steps
 
 **Known limits**
 - **The live fast-student scenario fails from the real photo** (section 5). With the live model's hypothesis and the live reading, the app skips the probe for B01 and goes straight to a counterexample. The cause is not isolated yet.
@@ -398,7 +398,7 @@ Live commands print the expected request count first and send nothing without `A
 - Measure retention with the next-day practice; study Hindi voice and comprehension.
 - For Seekho: a confirmed misconception could open a short, targeted vernacular lesson, followed by an independent check.
 
-## 8. Setup and running
+## 🚀 8. Setup and running
 
 **Needs:** Python 3.11+ (built and locked on 3.14.7), Node 20.19+ or 22.12+, and a free Groq API key for live use.
 
@@ -444,7 +444,7 @@ Render sets `PORT`, and the image listens on it, serving the UI at `/` and the A
 - Next-day practice is opt-in and stored only in the browser.
 - The demo photos are my own handwriting; no real student data is used.
 
-## Credits
+## 🙏 Credits
 
 - **AI tools:**
   - Claude helped me draft and refine the specification.
