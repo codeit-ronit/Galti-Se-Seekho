@@ -6,12 +6,26 @@ A web prototype for Class 10 maths. A student photographs a question and their a
 
 **Thesis:** a notebook shows what a student wrote, not what they understood. So instead of solving the problem for them, I rebuild their reasoning as something they can correct, test *why* it broke, and give only as much help as their own replies show they need.
 
-- Prototype: [LINK: to add] (local setup below; hosted only if time allows, decision D45)
-- Repository: [LINK: to add]
-- Video (under 5 minutes): [LINK: to add]
+- Live demo: https://galti-se-seekho.onrender.com/
+- Repository: https://github.com/codeit-ronit/Galti-Se-Seekho
+- Demo video: VIDEO_LINK_DEMO
+- Walkthrough video: VIDEO_LINK_WALKTHROUGH
 - Evaluation results: `eval/results/`. The final runs are listed in section 6, each in its own folder.
 
+The live demo runs on free model quotas, so a step may need a retry after a minute.
+
 > **About the numbers in this README.** Every number comes from a run folder in `eval/results/`, named next to it, and is given as a raw count with its denominator. Offline runs use labelled transcriptions and scripted model replies (0 model calls). Live runs call Groq. Every student in these runs is a script I wrote. Nothing here is a measurement on real students.
+
+## What this submission covers
+
+| The brief asks for | Where it is answered |
+| --- | --- |
+| How I approached the problem from first principles, the obvious approach, why I chose this one instead, and the deliberate choices | [1. The problem](#1-the-problem) and [2. Design chain](#2-design-chain-from-first-principles) |
+| A working prototype, and how to run it locally | [Live demo](https://galti-se-seekho.onrender.com/), [repository](https://github.com/codeit-ronit/Galti-Se-Seekho), [the screens](#what-the-student-sees) and [8. Setup and running](#8-setup-and-running) |
+| One student who gets it quickly and one who stays confused, how the AI handles each, and how it tells them apart without a label | [5. Two students, same photo](#5-two-students-same-photo) |
+| The test cases tried (by failure type), the frozen results, the holdout and the same-model baseline, including where the baseline did better | [6. Evaluation](#6-evaluation): cases by failure type, 6.1 dev, 6.2 holdout, 6.3 live, [6.4 baseline](#64-same-model-baseline-vs-the-app) |
+| Where the AI still fails, the limits, and what I'd do next | [7. What still fails, and next steps](#7-what-still-fails-and-next-steps), plus the measured failures in 6.2 and 6.3 |
+| Every assumption I made where the brief was unclear | [3. Assumptions and non-goals](#3-assumptions-and-non-goals), each with its decision number in `notes/decisions.md` |
 
 ---
 
@@ -41,7 +55,7 @@ The obvious build is a photo solver or a chat tutor: read the image, compare wit
 
 ## 3. Assumptions and non-goals
 
-The brief is open, so I had to decide these myself. The numbered decisions are in `notes/decisions.md`.
+The brief is open, so I had to decide these myself. Each item names its decision in `notes/decisions.md` (D-numbers) where there is one.
 
 **Scope**
 - Class 10 CBSE/NCERT-style maths. **Verified scope** (D15): one-variable real linear and quadratic equations, polynomial identities, the AP nth term, and single-throw die probability with an explicit sample space. Everything else is shown as "I can't fully check this yet", not guessed.
@@ -51,7 +65,8 @@ The brief is open, so I had to decide these myself. The numbered decisions are i
 
 **Student and language**
 - Fast and stuck are temporary states for one error, inferred from replies. The app never asks a student what type they are, and nothing is shown as a score.
-- English by default every time the app opens, with Hinglish one tap away on the upload screen (D47). The Hinglish uses "tum" and avoids gendered verb forms (D40).
+- English by default every time the app opens, with Hinglish one tap away on the upload screen. The Hinglish uses "tum" and avoids gendered verb forms (D40).
+- Maths is typed as text with a live preview and a small symbol bar (², √, ±, ×, ÷, brackets), not a maths keyboard (D17).
 - Mobile-first, desktop supported.
 - The answer is withheld while tutoring. "Show the full answer" exists, needs a second confirmation, and marks the outcome as assisted.
 - Support is bounded: 14 substantive turns and at most 10 model calls per session (D3). Stopping is always possible.
@@ -64,7 +79,13 @@ The brief is open, so I had to decide these myself. The numbered decisions are i
 - Models run on Groq and are open-weight only (D1): `qwen/qwen3.8-27b` reads the photo; `openai/gpt-oss-120b` writes card interpretations, proposes hypotheses and scores explanations.
 - Per-turn wording comes from reviewed bilingual templates, with no model call (D2).
 - There is one photo reader, not two (D4).
-- Submission is the repository and the video. Hosting comes only if time allows, because a public link could use up the free quota (D45).
+- I planned hosting only if time allowed, because a public link could use up the free quota (D45). The demo is now hosted, so it shares that quota.
+- The inspector ("How the AI decided") is on in the live demo. Its output is redacted, and rate limits count the address the host's proxy adds (D54).
+
+**Evaluation**
+- Every student in the evaluation is a script, never a real child.
+- The holdout (6 cases) was written by hand outside every build session and not opened until the final run (D16).
+- The comparison is a same-model baseline with one plain prompt, plus three offline ablations (D45).
 
 **Non-goals.** This is not a homework answer engine, a chat platform, a grading service, a student profiler or a teacher replacement. There is no login and no stored profile. It makes no claim to read minds or to cover every Class 10 chapter.
 
@@ -95,19 +116,44 @@ photo ─► reader.py (qwen vision) ─► Confirm screen: the student fixes th
 
 ### What the student sees
 
-- **Upload:** a two-column page on desktop (stacked on phones). It has the tagline and a short headline, then an "Add your work" card with a Photos / Type it out switch, a drop zone, file rows with Replace and Remove, and one "Check my working" button.
-- **Confirm:** the photo beside the transcription, with sections for the question, the working (crossed-out lines struck through) and rough work. In edit mode each line has three separate actions: "That isn't what I wrote", "I just spotted a maths mistake" and "I can't read this".
-- **Thinking Map:** a numbered timeline of the student's own steps under a kind verdict headline. A confirmed step that checks out shows "Holds" with a tick. The turning point is marked amber only once it is found. On desktop, a sticky "Your next step" panel beside the map holds the current move; phones use a bottom sheet.
-- **Fixing it, in the same block:** each line the student types back from the last safe step is checked as it is added.
-  - A line that holds turns green.
-  - A line that doesn't hold turns coral ("Oops, so close! This line slipped."), with a short reason and one hint right under it.
-  - A line that is true but still has the unknown on both sides (for example `x = √(6x)`) is green with "True, but not there yet!" and one hint, and is never counted as the answer.
-  - When the fix is solved, the block turns green: "Fixed it!".
-- **The summary card:** the outcome in words, then only the sections that have data:
-  - Where it slipped; Why it doesn't work;
-  - What stayed valid; How you fixed it (or "Your new working so far" if unsolved);
-  - What helped; In your own words; How to avoid this next time;
-  - Try these, next-day practice, help used and anything still open.
+The screenshots show the real UI at a desktop size, in English. **The student's replies in them are scripted**: demo scenario A, plus one slipped line in the fix. Model replies come from the offline fixtures, so no model was called. `frontend/e2e/screenshots.capture.ts` captures them.
+
+**Upload.** A two-column page on desktop (stacked on phones). It has the tagline and a short headline, then an "Add your work" card with a Photos / Type it out switch, a drop zone, file rows with Replace and Remove, and one "Check my working" button.
+
+![The upload page with the demo photo added](docs/screenshots/upload.png)
+*Upload: the demo photo is added, and one button checks it.*
+
+**Confirm.** The photo beside the transcription, with sections for the question, the working (crossed-out lines struck through) and rough work. In edit mode each line has three separate actions: "That isn't what I wrote", "I just spotted a maths mistake" and "I can't read this".
+
+![The confirm page: the photo beside what was read](docs/screenshots/confirm.png)
+*Confirm: the reading, with the crossed-out line and the margin note kept. Nothing is checked yet.*
+
+**Thinking Map.** A numbered timeline of the student's own steps under a kind verdict headline. A confirmed step that checks out shows "Holds" with a tick. The turning point is marked amber only once it is found. On desktop, a sticky "Your next step" panel beside the map holds the current move; phones use a bottom sheet.
+
+![The Thinking Map with the verdict, a step that holds, the turning point and the coach panel](docs/screenshots/thinking-map.png)
+*Thinking Map: the verdict headline, step 1 "Holds", the turning point "Caught it!" once the student has found it, and the coach panel with the last safe step, the student's step and the probe.*
+
+**Fixing it, in the same block.** Each line the student types back from the last safe step is checked as it is added.
+- A line that holds turns green.
+- A line that doesn't hold turns coral ("Oops, so close! This line slipped."), with a short reason and one hint right under it.
+- A line that is true but still has the unknown on both sides (for example `x = √(6x)`) is green with "True, but not there yet!" and one hint, and is never counted as the answer.
+- When the fix is solved, the block turns green: "Fixed it!".
+
+![A replay line that slipped, shown coral with its reason and hint](docs/screenshots/fix-slip.png)
+*A line that doesn't follow turns coral, with the reason and one hint, and the field stays open for the next line.*
+
+![The repaired lines, each holding, in a green Fixed it block](docs/screenshots/fix-fixed.png)
+*Fixed it: from the last safe step, each new line holds and the block turns green.*
+
+**The summary card.** The outcome in words, then only the sections that have data:
+- Where it slipped; Why it doesn't work;
+- What stayed valid; How you fixed it (or "Your new working so far" if unsolved);
+- What helped; In your own words; How to avoid this next time;
+- Try these, next-day practice, help used and anything still open.
+
+<img src="docs/screenshots/summary-card.png" alt="The summary card for the quick student: Solved on your own" width="640">
+
+*The card for the quick student (scenario A): "Solved on your own", with where it slipped, the original and the repair side by side, their own words and practice questions.*
 
 ## 5. Two students, same photo
 
@@ -126,6 +172,11 @@ The same photo, `Solve x² = 6x`, with the attempt `x² − 6x = 0` crossed out,
 | Explanation (score) | "Dividing assumes x isn't zero. Factoring keeps that case." (2) | "Pata nahi, x cancel ho jaata hai na?" (0) |
 | Twin | Unseen twin solved with working (CORRECT) | Not attempted (honest stop) |
 | Card outcome | Solved on your own | Solved with help |
+
+**How the app tells them apart, without a label.** Nobody picks a type, and there is no persona flag. Both students see the same map, the same probe and the same options. Only their answers differ. Each substantive reply is evidence for the Grip score, which uses this session only. Grip sets the regime and how far up the help ladder the next move goes. Student A names the zero case, so the app goes straight to replay. Student B defends cancelling, so the app climbs the ladder: a counterexample, a picture, then worked and faded examples. The inspector shows the record behind each decision:
+
+![The inspector drawer beside the map, showing the active break and its rule](docs/screenshots/inspector.png)
+*How the AI decided (scenario A, at the probe): the break address L1→L3, the rule that reproduces it (QE_DIVIDE_BY_X), the candidate causes and where the fact came from. It shows no answer key or lost root.*
 
 **Live, from the real photo (mode 1, `20261218T015425Z-e2e-dev`):** each session read `demo/photos/D01.jpeg` with the live reader, confirmed the reading exactly as read, and used live gpt-oss.
 - **B02 passed every check:** STUCK then WORKING, help rung 5, 10 substantive turns, outcome "Solved with help".
@@ -147,6 +198,22 @@ The same photo, `Solve x² = 6x`, with the attempt `x² − 6x = 0` crossed out,
 Three offline ablations switch off one mechanism each: Grip (fixed WORKING), EIG (a random eligible probe) and reproduction ranking.
 
 **Dev and holdout.** The dev set is 23 labelled cases (D01–D23) and 14 behaviour scripts (B01–B14). The **holdout** is 6 cases (H01–H06) that I wrote by hand outside every build session, before diagnosis was built. No build session opened it until the final run (D16). The holdout file was plain markdown, which the converter could not read. So its labels were written by hand from the file alone (question, working, first wrong step, correct answer) before anything ran on them. They are in `eval/holdout/cases/`.
+
+**Cases by failure type** (the per-case list follows)
+
+| Failure type | Dev | Holdout |
+| --- | --- | --- |
+| Lost roots (dividing by the unknown, one sign of a square root) | D01, D03 | H01 |
+| Sign errors (formula, discriminant, factors) | D02, D05, D23 | H02 |
+| Wrong algebraic identity | D04 | H03 |
+| Right answer from wrong reasoning | D06, D13 | H04 |
+| Wrong general term (AP) | D10 | H05 |
+| Probability: wrong event or outcomes | D13 | H06 |
+| Arithmetic and copying slips, including margin work | D08, D09, D16 | |
+| Domain conditions | D20 | |
+| Reading the evidence (a correct line crossed out, an answer with no working) | D15, D18 | |
+| No error: valid work that must not be accused | D07, D14, D17, D19, D22 | |
+| Unsupported: the app must say it can't check | D11, D12, D21 | |
 
 **Cases tried (dev)**
 
@@ -316,7 +383,7 @@ Live commands print the expected request count first and send nothing without `A
 - **Rate limits are per network address.** Students behind one school network, or behind Docker's port forwarding, can share one limit.
 - **Grip and EIG are hand-tuned.** The weights, thresholds and likelihoods are transparent prototype choices, with no calibration claim.
 - **No real-student efficacy claim.** Both demo students are played by me from a script, and the evaluation uses scripted students. Nothing here shows learning, retention or fairness on real children.
-- **The Docker image is untested on this machine.** No Docker engine was running when it was written, so the image has never been built or started.
+- **Docker was never run on this machine.** No Docker engine was running here, so the image was not built or started locally. The live demo runs on Render.
 - Smaller limits:
   - Steps the student skipped are not named (D25).
   - The maths worker has a time limit but no memory limit on macOS.
@@ -350,9 +417,10 @@ make smoke                   # optional: exactly two live Groq calls, one per mo
   - backend: 325 `pytest` tests, all offline (an autouse fixture gives every test "no model");
   - frontend: the type check plus 66 Vitest component tests in 11 files;
   - browser: 16 Playwright tests (8 flows at two sizes), with model replies from fixtures.
+- **Screenshots:** `cd frontend && npx playwright test --config playwright.screenshots.config.ts` captures them with the same fixture-mode servers as `make e2e` (no model calls). I then reduced them to 256-colour PNGs in `docs/screenshots/`.
 - **Single port without Docker:** `cd frontend && npm run build`, then `make dev-backend`. When `frontend/dist` exists, the API also serves the built UI at http://127.0.0.1:8000.
 
-**Docker** (untested here; see Known limits):
+**Docker** (not built on this machine; see Known limits):
 
 ```bash
 make docker                                                   # builds the image galti-se-seekho
@@ -361,7 +429,7 @@ docker run --rm -p 8000:8000 --env-file .env galti-se-seekho  # open http://loca
 
 The image builds the UI with the locked npm packages, installs the fully pinned Python lock (`backend/requirements-lock.txt`, D10) and runs as a non-root user. The key is passed at run time and never baked in. `.dockerignore` keeps `.env`, eval results, the holdout and the demo photos out of the image.
 
-**Deploy on Render** (one Docker web service built from this repository; untested here)
+**Deploy on Render** (one Docker web service built from this repository)
 
 1. **New → Web Service**, pick this repository, and choose **Docker** (Render uses the `Dockerfile` at the root).
 2. Environment variables: `GROQ_API_KEY` (required) and `WORKER_TIMEOUT_SECONDS` (optional; raise it if maths checks time out on a small instance).

@@ -2115,3 +2115,35 @@ The owner lifted the freeze for this change only.
 - Not verified on Render: whether its proxy appends a single entry for the client. If another hop appended an internal address after it, every client would share one limit.
 - Without a proxy, as with `docker run -p` or a direct deployment, a client can set the last entry itself.
 - Frontend tests and `make e2e` were not run, because no frontend code changed. With the inspector on, the "How the AI decided" button now appears in a session; no e2e test mentions the inspector.
+
+## Final README pass: links, screenshots, submission checklist (2026-12-18)
+
+**Hypothesis.** A reviewer should be able to find every item the brief asks for from the top of the README, see the real screens, and follow working links, with every fact taken from the repository.
+
+**What was built.**
+- `README.md`:
+  - The three link placeholders now hold the live demo and the repository, plus the two video placeholders kept exactly as given, with a one-line note about the free model quotas.
+  - A "What this submission covers" table links each brief item to its section.
+  - Section 3 drops a decision reference that no longer matches the log: the English default was D47, and the replaced log has no entry for it. It adds D17 (maths input), D54 (inspector on, proxy address for rate limits) and an Evaluation group (D16, D45), and notes that the demo is hosted (D45 planned hosting only if time allowed).
+  - Section 4 has six screenshots with captions and says once that the student's replies are scripted.
+  - Section 5 explains how the two students are told apart without a label, with the inspector screenshot.
+  - Section 6 adds a cases-by-failure-type table built from the existing case list.
+  - The Docker and Render notes now say the image was never built on this machine and the live demo runs on Render.
+  - Section 8 says how the screenshots are made.
+- `docs/screenshots/`: 7 PNGs, 1440 px wide, 31–63 KB each. The capture was full-page and lossless; I then quantised to 256 colours with Pillow's fast octree from backend/.venv. Median cut turned the small green "Holds" label grey, so I didn't use it.
+- `frontend/e2e/screenshots.capture.ts` and `frontend/playwright.screenshots.config.ts`: the capture uses the e2e helpers and the e2e servers in fixture mode at 1440 × 1000, in English. It runs two sessions: demo scenario A (Upload, Confirm, map, inspector, card) and one with a slipped replay line (coral, then "Fixed it!"). `make e2e` never runs it, because it only matches *.spec.ts.
+
+**Tests actually run.**
+- The capture ran 4 times, in fixture mode with 0 model calls; each run passed.
+  - Run 1: at 1280 × 720 the coach panel and inspector drawer were cut off. Card and inspector came out of the slipped-line session, whose card read "Not assessed".
+  - Run 2: 1440 × 1000 and two sessions, but Playwright's full-page resize reloaded the card ("Loading…").
+  - Run 3: resized to the page height first, but measured before the card loaded.
+  - Run 4: good.
+- One GET each to the live demo's /api/health (200, key configured), the live demo's / (200, the app's title) and the repository page (200).
+- No backend or frontend code changed, so no unit tests were run. 0 live model calls.
+
+**Failures.** None in the final capture.
+
+**Changes and why.**
+- In fixture mode, the session with a slipped replay line ends "Not assessed". The rubric fixture matches by explanation text and this path isn't covered, so the card was taken from a clean scenario A session instead.
+- The scenario A card shows "The cause is not clear yet." under "Where it slipped", as the app does with the offline fixtures.
