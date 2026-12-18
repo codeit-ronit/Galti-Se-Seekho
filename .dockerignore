@@ -1,0 +1,22 @@
+# Files kept out of the Docker build context: secrets, local environments, build output, eval results and data,
+# and demo photos. Part of: packaging (M8). Read by `docker build` (make docker) alongside the Dockerfile.
+
+# Secrets: the key is passed at run time, never copied into the image.
+.env
+.env.*
+!.env.example
+
+# Local environments and dependencies (the image installs its own).
+**/.venv
+**/node_modules
+
+# Build output and caches.
+frontend/dist
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+
+# Evaluation results, the holdout set and demo photos never go into the image.
+eval/results
+eval/holdout
+demo/photos
