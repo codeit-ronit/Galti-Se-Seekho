@@ -1,0 +1,687 @@
+# Starter misconception library, P0 (IMPLEMENTATION.md 8.2): the 17 entries of the specification's table.
+# Pipeline part: diagnosis (data). Read and validated by backend/app/diagnosis.py (load_library). Data only:
+# every `function` names a handwritten, reviewed Python function in diagnosis.py's approved registry, which runs
+# in the bounded worker. Nothing here is code, and no model output is ever executed.
+#
+# Fields of each entry:
+#   id, topic (equation | ap_nth_term | probability), stage (reading | comprehension | transformation | process | encoding)
+#   summary          one line for developers and the inspector (not student wording)
+#   trigger          observes: what the faulty rule predicts (solutions, D, a, d, term, event, P);
+#                    signature: verified check kinds and relations of the break that match this entry (x1.5)
+#   bug_transform    structured bug_transform(context, params): approved function ID and default params
+#   applicability    approved constraint IDs that must hold in the verified context before the rule is run
+#   hypotheses       rival explanations this entry supports (key, cause, rule, optional params for the function)
+#   counterexample   approved generator ID and small candidate parameters, tried in order; candidates where the
+#                    faulty rule agrees with correct maths are rejected (spec 8.4)
+#                    options and answer: the "run your rule" question's option IDs (worded in templates.yaml
+#                    run_your_rule) and its private answer, the option that notices the conflict (read by tutor.py)
+#   probes           diagnostic probes: option IDs, private answer, burden (1 low to 3 high), self_discovery,
+#                    kind (discriminate | self_check) and predicted choices per hypothesis key (SLIP = the generic
+#                    slip hypothesis). "Not sure" and "Something else" are added by code to every probe.
+#   prerequisites    IDs from prerequisites.yaml
+#   representations  IDs from the top-level representations: section at the end of this file
+#   repair_templates IDs for later milestones (templates.yaml)
+#   twin             template parameters only; generation is M4
+# Library presence is retrieval convenience, not known prevalence.
+
+entries:
+  - id: QE_MINUS_B
+    topic: equation
+    stage: process
+    summary: "Uses b rather than −b in the numerator of the quadratic formula."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [formula], relations: [VALUE_WRONG]}
+    bug_transform: {function: QE_MINUS_B, params: {}}
+    applicability: [quadratic, formula_values_named, real_discriminant]
+    hypotheses:
+      - {key: formula_recall, cause: wrong_rule, rule: "Remembers the formula as (b ± √D)/2a."}
+      - {key: negation, cause: misconception, rule: "Reads −b as 'a negative number', so writes the negative value when b is already negative."}
+    counterexample:
+      function: QE_MINUS_B
+      candidates: [{a: 1, b: 0, c: -4}, {a: 1, b: -5, c: 6}]
+      options: [gives_zero, not_zero]
+      answer: not_zero  # private
+    probes:
+      - id: qe_minus_b_negation
+        summary: "If b = −7, what is −b?"
+        options: [plus_7, minus_7]
+        answer: plus_7
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {formula_recall: plus_7, negation: minus_7, SLIP: plus_7}
+      - id: qe_minus_b_formula
+        summary: "Does the quadratic formula's numerator start with −b or with b?"
+        options: [minus_b, plus_b]
+        answer: minus_b
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {formula_recall: plus_b, negation: minus_b, SLIP: minus_b}
+      - id: qe_minus_b_substitute
+        summary: "Put one of your roots back into the equation. Does it give 0?"
+        options: [gives_zero, not_zero]
+        answer: not_zero
+        burden: 2
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_SIGNED_NUMBERS, PRE_COEFFICIENT_SIGNS, PRE_FORMULA_SUBSTITUTE]
+    representations: [signed_number_line, substitution_check]
+    repair_templates: [repair.qe_minus_b.check_sign, repair.qe_minus_b.substitute_root]
+    twin: {template: quadratic_formula, params: {a: [1, 4], b: [-9, 9], c: [-9, 9], flip: b_sign, require: [b_nonzero, rational_roots]}}
+
+  - id: QE_DIVIDE_BY_X
+    topic: equation
+    stage: process
+    summary: "Cancels the variable from both sides without checking that it can be zero."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [LOST]}
+    bug_transform: {function: QE_DIVIDE_BY_X, params: {}}
+    applicability: [zero_root_factor]
+    hypotheses:
+      - {key: cancel_rule, cause: wrong_rule, rule: "Believes x can always be cancelled from both sides."}
+    counterexample:
+      function: QE_DIVIDE_BY_X
+      candidates: [{k: 3, p: 4, q: 4}, {k: 0, p: 5, q: 7}]
+      options: [still_true, becomes_false]
+      answer: becomes_false  # private
+    probes:
+      - id: qe_divide_nonzero
+        summary: "What values, if any, might make dividing both sides by x invalid?"
+        options: [has_value, no_value]
+        answer: has_value
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {cancel_rule: no_value, SLIP: has_value}
+      - id: qe_divide_zero_story
+        summary: "0 × 5 = 0 × 7 is true. If we cancel the 0, do we get a true statement?"
+        options: [still_true, becomes_false]
+        answer: becomes_false
+        burden: 2
+        self_discovery: false
+        kind: discriminate
+        predictions: {cancel_rule: still_true, SLIP: becomes_false}
+    prerequisites: [PRE_SOLUTION_MEANING, PRE_ZERO_DIVISION, PRE_ZERO_PRODUCT, PRE_FACTOR_KEEP_ROOTS]
+    representations: [zero_groups, zero_product_cards]
+    repair_templates: [repair.qe_divide.nonzero_condition, repair.qe_divide.zero_counterexample, repair.qe_divide.factorise]
+    twin: {template: monic_no_constant, params: {form: "v² = k·v", variables: [y, z, w], k: [-9, 9], exclude_k: [0, 1]}}
+
+  - id: QE_SQRT_ONE_ROOT
+    topic: equation
+    stage: process
+    summary: "Keeps only the positive square root."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [LOST]}
+    bug_transform: {function: QE_SQRT_ONE_ROOT, params: {}}
+    applicability: [square_equals_constant]
+    hypotheses:
+      - {key: positive_root_only, cause: misconception, rule: "Believes a square root gives only the positive value."}
+    counterexample:
+      function: QE_SQRT_ONE_ROOT
+      candidates: [{k: 0}, {k: 9}]
+      options: [all_found, missed_one]
+      answer: missed_one  # private
+    probes:
+      - id: qe_sqrt_negative_square
+        summary: "What is (−3)²?"
+        options: [nine, minus_nine]
+        answer: nine
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {positive_root_only: nine, SLIP: nine}
+      - id: qe_sqrt_how_many
+        summary: "How many numbers square to 9?"
+        options: [one, two]
+        answer: two
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {positive_root_only: one, SLIP: two}
+    prerequisites: [PRE_SIGNED_NUMBERS, PRE_VERIFY_ROOTS]
+    representations: [signed_number_line, compare_squares]
+    repair_templates: [repair.qe_sqrt.compare_squares]
+    twin: {template: square_equals_constant, params: {k: [4, 81], require: [perfect_square]}}
+
+  - id: QE_DISC_PLUS
+    topic: equation
+    stage: process
+    summary: "Writes the discriminant as b² + 4ac."
+    trigger:
+      observes: [D, solutions]
+      signature: {check_kinds: [assignment], relations: [VALUE_WRONG]}
+    bug_transform: {function: QE_DISC_PLUS, params: {}}
+    applicability: [quadratic, formula_values_named]
+    hypotheses:
+      - {key: formula_recall, cause: wrong_rule, rule: "Remembers the discriminant as b² + 4ac."}
+    counterexample:
+      function: QE_DISC_PLUS
+      candidates: [{a: 1, b: 3, c: 0}, {a: 1, b: 5, c: 6}]
+      options: [gives_zero, not_zero]
+      answer: not_zero  # private
+    probes:
+      - id: qe_disc_formula
+        summary: "Which is the discriminant: b² − 4ac or b² + 4ac?"
+        options: [minus_4ac, plus_4ac]
+        answer: minus_4ac
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {formula_recall: plus_4ac, SLIP: minus_4ac}
+      - id: qe_disc_factor_compare
+        summary: "Factorise the equation instead. Do your formula roots match the factor roots?"
+        options: [match, differ]
+        answer: differ
+        burden: 3
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_FORMULA_SUBSTITUTE, PRE_VERIFY_ROOTS]
+    representations: [formula_slots, substitution_check]
+    repair_templates: [repair.qe_disc.check_formula, repair.qe_disc.compare_factorisation]
+    twin: {template: quadratic_formula, params: {a: [1, 4], b: [-9, 9], c: [-9, 9], require: [ac_nonzero, rational_roots]}}
+
+  - id: QE_DENOM_PARTIAL
+    topic: equation
+    stage: process
+    summary: "Divides only the √D term by 2a, not the whole numerator."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [formula], relations: [VALUE_WRONG]}
+    bug_transform: {function: QE_DENOM_PARTIAL, params: {}}
+    applicability: [quadratic, formula_values_named, real_discriminant]
+    hypotheses:
+      - {key: fraction_bar, cause: misconception, rule: "Reads the fraction bar as dividing only the term next to it."}
+    counterexample:
+      function: QE_DENOM_PARTIAL
+      candidates: [{a: 1, b: 0, c: 0}, {a: 1, b: -5, c: 6}]
+      options: [gives_zero, not_zero]
+      answer: not_zero  # private
+    probes:
+      - id: qe_denom_grouping
+        summary: "In (6 + 4)/2, is 6 divided by 2 as well?"
+        options: [whole_numerator, only_last_term]
+        answer: whole_numerator
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {fraction_bar: only_last_term, SLIP: whole_numerator}
+    prerequisites: [PRE_FORMULA_SUBSTITUTE]
+    representations: [fraction_bar_grouping]
+    repair_templates: [repair.qe_denom.group_numerator]
+    twin: {template: quadratic_formula, params: {a: [2, 4], b: [-9, 9], c: [-9, 9], require: [b_nonzero, rational_roots]}}
+
+  - id: QE_FACTOR_SIGN
+    topic: equation
+    stage: process
+    summary: "Uses the wrong signs in the factor pair, so both roots change sign."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [DIFFERENT]}
+    bug_transform: {function: QE_FACTOR_SIGN, params: {}}
+    applicability: [quadratic, factoring_step]
+    hypotheses:
+      - {key: sign_pair, cause: wrong_rule, rule: "Takes the roots of (x + p)(x + q) = 0 as p and q."}
+    counterexample:
+      function: QE_FACTOR_SIGN
+      candidates: [{r1: 2, r2: -2}, {r1: 2, r2: 3}]
+      options: [gives_zero, not_zero]
+      answer: not_zero  # private
+    probes:
+      - id: qe_factor_root_of
+        summary: "Which value makes x − 3 equal to zero?"
+        options: [plus_3, minus_3]
+        answer: plus_3
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {sign_pair: minus_3, SLIP: plus_3}
+      - id: qe_factor_expand_back
+        summary: "Multiply your factors back out. Do you get the original equation?"
+        options: [same, different]
+        answer: different
+        burden: 2
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_SIGNED_NUMBERS, PRE_ZERO_PRODUCT]
+    representations: [factor_split, substitution_check]
+    repair_templates: [repair.qe_factor.expand_back]
+    twin: {template: monic_factorable, params: {roots: [-9, 9], require: [roots_nonzero, roots_not_opposite]}}
+
+  - id: POLY_SQUARE_SUM
+    topic: equation
+    stage: process
+    summary: "Expands (a + b)² as a² + b²."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [DIFFERENT, LOST, GAINED], sub_checks: ["identity:VERIFIED_DIFFERENT"]}
+    bug_transform: {function: POLY_SQUARE_SUM, params: {}}
+    applicability: [contains_square_of_sum]
+    hypotheses:
+      - {key: power_distributes, cause: misconception, rule: "Believes the square distributes over a sum, like multiplication does."}
+    counterexample:
+      function: POLY_SQUARE_SUM
+      candidates: [{p: 0, q: 3}, {p: 2, q: 3}]
+      options: [same, different]
+      answer: different  # private
+    probes:
+      - id: poly_square_numeric
+        summary: "Is (2 + 3)² equal to 2² + 3²?"
+        options: [equal, not_equal]
+        answer: not_equal
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {power_distributes: equal, SLIP: not_equal}
+      - id: poly_square_area
+        summary: "A square of side (x + 3) is split into pieces. How many pieces?"
+        options: [four_pieces, two_pieces]
+        answer: four_pieces
+        burden: 2
+        self_discovery: true
+        kind: discriminate
+        predictions: {power_distributes: two_pieces, SLIP: four_pieces}
+    prerequisites: [PRE_DISTRIBUTIVE, PRE_AREA_SQUARE, PRE_SYMBOLIC_EXPANSION]
+    representations: [area_square]
+    repair_templates: [repair.poly_square.numeric_check, repair.poly_square.area_model]
+    twin: {template: square_of_sum_equation, params: {shift: [1, 6], rhs_square: [4, 100], require: [rational_roots]}}
+
+  - id: LIN_TRANSPOSE_SIGN
+    topic: equation
+    stage: process
+    summary: "Moves a term to the other side without the inverse operation (its sign stays the same)."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [DIFFERENT]}
+    bug_transform: {function: LIN_TRANSPOSE_SIGN, params: {}}
+    applicability: [linear_equation]
+    hypotheses:
+      - {key: move_keeps_sign, cause: wrong_rule, rule: "Moves a term across the equals sign without changing its sign."}
+    counterexample:
+      function: LIN_TRANSPOSE_SIGN
+      candidates: [{m: 2, k: 0, r: 6}, {m: 2, k: 3, r: 9}]
+      options: [equal, not_equal]
+      answer: not_equal  # private
+    probes:
+      - id: lin_balance
+        summary: "In 2x + 3 = 9, what do we do to both sides to remove the + 3?"
+        options: [subtract_3, add_3]
+        answer: subtract_3
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {move_keeps_sign: add_3, SLIP: subtract_3}
+      - id: lin_substitute
+        summary: "Put your value of x back into the first equation. Are both sides equal?"
+        options: [equal, not_equal]
+        answer: not_equal
+        burden: 2
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_SIGNED_NUMBERS, PRE_SOLUTION_MEANING]
+    representations: [balance, substitution_check]
+    repair_templates: [repair.lin.balance, repair.lin.substitute]
+    twin: {template: linear_two_sided, params: {m: [2, 9], k: [-9, 9], r: [-20, 20], require: [k_nonzero, integer_root]}}
+
+  - id: AP_NTH_A_PLUS_ND
+    topic: ap_nth_term
+    stage: transformation
+    summary: "Uses a + nd for the nth term: n gaps instead of n − 1."
+    trigger:
+      observes: [term]
+      signature: {check_kinds: [ap], relations: [INVALID]}
+    bug_transform: {function: AP_NTH_A_PLUS_ND, params: {}}
+    applicability: [ap_context]
+    hypotheses:
+      - {key: gap_count, cause: misconception, rule: "Counts n jumps from the first term to the nth term."}
+      - {key: formula_recall, cause: wrong_rule, rule: "Remembers the nth-term formula as a + nd."}
+    counterexample:
+      function: AP_NTH_A_PLUS_ND
+      candidates: [{a: 5, d: 0, n: 4}, {a: 2, d: 3, n: 3}]
+      options: [match, differ]
+      answer: differ  # private
+    probes:
+      - id: ap_gaps
+        summary: "How many jumps of d take you from the 1st term to the 10th term?"
+        options: [nine, ten]
+        answer: nine
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {gap_count: ten, formula_recall: nine, SLIP: nine}
+      - id: ap_formula
+        summary: "Which gives the nth term: a + (n − 1)d or a + nd?"
+        options: [n_minus_1, n_times]
+        answer: n_minus_1
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {gap_count: n_times, formula_recall: n_times, SLIP: n_minus_1}
+      - id: ap_first_terms
+        summary: "Use your formula for n = 1. Do you get the first term?"
+        options: [first_term, not_first_term]
+        answer: not_first_term
+        burden: 2
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_ENUMERATE_TERMS, PRE_COUNT_GAPS]
+    representations: [sequence_table, number_line_hops]
+    repair_templates: [repair.ap_nth.list_terms, repair.ap_nth.count_hops]
+    twin: {template: ap_nth_term, params: {a: [-9, 20], d: [-7, 7], n: [5, 30], exclude_d: [0]}}
+
+  - id: AP_D_REVERSED
+    topic: ap_nth_term
+    stage: process
+    summary: "Takes the common difference with the wrong sign (earlier term minus later term)."
+    trigger:
+      observes: [d, term]
+      signature: {check_kinds: [ap], relations: [INVALID]}
+    bug_transform: {function: AP_D_REVERSED, params: {}}
+    applicability: [ap_context]
+    hypotheses:
+      - {key: subtract_order, cause: wrong_rule, rule: "Finds d as the first term minus the second."}
+    counterexample:
+      function: AP_D_REVERSED
+      candidates: [{t1: 4, t2: 4}, {t1: 3, t2: 7}]
+      options: [gets_second, other_value]
+      answer: other_value  # private
+    probes:
+      - id: ap_next_term
+        summary: "Add your d to the second term. Do you get the third term?"
+        options: [third_term, other_value]
+        answer: third_term
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {subtract_order: other_value, SLIP: third_term}
+    prerequisites: [PRE_ENUMERATE_TERMS]
+    representations: [sequence_table, number_line_hops]
+    repair_templates: [repair.ap_d.generate_next]
+    twin: {template: ap_nth_term, params: {a: [-9, 20], d: [-7, 7], n: [5, 30], exclude_d: [0]}}
+
+  - id: AP_SETUP_D_AS_A
+    topic: ap_nth_term
+    stage: transformation
+    summary: "Maps the words to the wrong symbols: the common difference used as the first term."
+    trigger:
+      observes: [a, d, term]
+      signature: {check_kinds: [ap], relations: [INVALID]}
+    bug_transform: {function: AP_SETUP_D_AS_A, params: {}}
+    applicability: [ap_context]
+    hypotheses:
+      - {key: swapped_roles, cause: misread, rule: "Reads the common difference as the first term (and the first term as the difference)."}
+    counterexample:
+      function: AP_SETUP_D_AS_A
+      candidates: [{a: 3, d: 3, n: 4}, {a: 2, d: 5, n: 2}, {a: 2, d: 5, n: 4}]
+      options: [first_is_a, first_not_a]
+      answer: first_not_a  # private
+    probes:
+      - id: ap_setup_table
+        summary: "In your sequence table, which number is the 1st term?"
+        options: [given_first, given_difference]
+        answer: given_first
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {swapped_roles: given_difference, SLIP: given_first}
+    prerequisites: [PRE_ENUMERATE_TERMS]
+    representations: [sequence_table]
+    repair_templates: [repair.ap_setup.restate_symbols]
+    twin: {template: ap_nth_term, params: {a: [1, 20], d: [1, 9], n: [5, 20]}}
+
+  - id: AP_SUM_FOR_TERM
+    topic: ap_nth_term
+    stage: comprehension
+    summary: "Computes the sum of n terms when the nth term is asked."
+    trigger:
+      observes: [term]
+      signature: {check_kinds: [ap], relations: [INVALID]}
+    bug_transform: {function: AP_SUM_FOR_TERM, params: {}}
+    applicability: [ap_context]
+    hypotheses:
+      - {key: asked_quantity, cause: misread, rule: "Reads 'nth term' as the total of the first n terms."}
+    counterexample:
+      function: AP_SUM_FOR_TERM
+      candidates: [{a: 4, d: 2, n: 1}, {a: 2, d: 3, n: 3}]
+      options: [one_term, total]
+      answer: total  # private
+    probes:
+      - id: ap_asked_quantity
+        summary: "Does the question ask for one term or for the total of many terms?"
+        options: [one_term, total]
+        answer: one_term
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {asked_quantity: total, SLIP: one_term}
+    prerequisites: [PRE_TERM_VS_TOTAL]
+    representations: [sequence_table]
+    repair_templates: [repair.ap_sum.reread_target]
+    twin: {template: ap_nth_term, params: {a: [1, 20], d: [1, 7], n: [5, 20]}}
+
+  - id: PROB_ONE_PRIME
+    topic: probability
+    stage: process
+    summary: "Counts 1 as prime and leaves out 2 (or treats prime as odd)."
+    trigger:
+      observes: [event, P]
+      signature: {check_kinds: [probability], relations: [INVALID]}
+    bug_transform: {function: PROB_ONE_PRIME, params: {variant: one_is_prime}}
+    applicability: [probability_context, prime_event]
+    hypotheses:
+      - {key: one_is_prime, cause: misconception, rule: "Believes 1 is prime and 2 is not.", params: {variant: one_is_prime}}
+      - {key: prime_as_odd, cause: misconception, rule: "Treats 'prime' as 'odd'.", params: {variant: prime_as_odd}}
+    counterexample:
+      function: PROB_ONE_PRIME
+      candidates: [{low: 1, high: 10}, {low: 2, high: 10}]
+      options: [same_list, different_list]
+      answer: different_list  # private
+    probes:
+      - id: prob_nine_prime
+        summary: "How many factors does 9 have, and is it prime?"
+        options: [prime, not_prime]
+        answer: not_prime
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {one_is_prime: not_prime, prime_as_odd: prime, SLIP: not_prime}
+      - id: prob_two_prime
+        summary: "How many factors does 2 have, and is it prime?"
+        options: [prime, not_prime]
+        answer: prime
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {one_is_prime: not_prime, prime_as_odd: not_prime, SLIP: prime}
+      - id: prob_one_prime
+        summary: "How many factors does 1 have, and is it prime?"
+        options: [prime, not_prime]
+        answer: not_prime
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {one_is_prime: prime, prime_as_odd: prime, SLIP: not_prime}
+    prerequisites: [PRE_OUTCOME_SPACE, PRE_MEMBERSHIP]
+    representations: [factor_count, sample_space_grid]
+    repair_templates: [repair.prob_prime.factor_count, repair.prob_prime.enumerate]
+    twin: {template: integer_range_prime, params: {low: [2, 2], high: [9, 20], require: [faulty_differs_from_correct]}}
+
+  - id: PROB_COMPLEMENT
+    topic: probability
+    stage: process
+    summary: "Uses a wrong operation for the complement (P(E) − 1 or 1/P(E) instead of 1 − P(E))."
+    trigger:
+      observes: [P]
+      signature: {check_kinds: [probability], relations: [INVALID]}
+    bug_transform: {function: PROB_COMPLEMENT, params: {}}
+    applicability: [probability_context, complement_asked]
+    hypotheses:
+      - {key: subtract_order, cause: wrong_rule, rule: "Finds P(not E) as P(E) − 1.", params: {variant: minus_one}}
+      - {key: reciprocal, cause: misconception, rule: "Finds P(not E) as 1/P(E).", params: {variant: one_over}}
+    counterexample:
+      function: PROB_COMPLEMENT
+      candidates: [{fav: 6, total: 6, variant: minus_one}, {fav: 2, total: 6, variant: minus_one}]
+    probes:
+      - id: prob_complement_bar
+        summary: "On a bar from 0 to 1, P(E) is one part. What is the rest of the bar?"
+        options: [one_minus_p, p_minus_one, one_over_p]
+        answer: one_minus_p
+        burden: 2
+        self_discovery: true
+        kind: discriminate
+        predictions: {subtract_order: p_minus_one, reciprocal: one_over_p, SLIP: one_minus_p}
+    prerequisites: [PRE_PROBABILITY_BOUNDS]
+    representations: [probability_bar]
+    repair_templates: [repair.prob_complement.total_bar]
+    twin: {template: die_complement, params: {events: [prime, even, odd]}}
+
+  - id: PROB_OVER_ONE
+    topic: probability
+    stage: transformation
+    summary: "Uses a wrong denominator or sample space (odds, or all outcomes over favourable)."
+    trigger:
+      observes: [P]
+      signature: {check_kinds: [probability], relations: [INVALID]}
+    bug_transform: {function: PROB_OVER_ONE, params: {}}
+    applicability: [probability_context]
+    hypotheses:
+      - {key: odds, cause: wrong_rule, rule: "Divides favourable outcomes by unfavourable outcomes.", params: {variant: odds}}
+      - {key: inverted, cause: misconception, rule: "Divides all outcomes by favourable outcomes.", params: {variant: inverted}}
+    counterexample:
+      function: PROB_OVER_ONE
+      candidates: [{fav: 0, total: 6, variant: odds}, {fav: 3, total: 6, variant: odds}]
+      options: [adds_to_one, not_one]
+      answer: not_one  # private
+    probes:
+      - id: prob_denominator
+        summary: "What goes in the denominator: all outcomes, the other outcomes, or the favourable ones?"
+        options: [all_outcomes, other_outcomes, favourable_outcomes]
+        answer: all_outcomes
+        burden: 1
+        self_discovery: false
+        kind: discriminate
+        predictions: {odds: other_outcomes, inverted: favourable_outcomes, SLIP: all_outcomes}
+      - id: prob_bounds
+        summary: "Can a probability be bigger than 1?"
+        options: ["no", "yes"]
+        answer: "no"
+        burden: 1
+        self_discovery: true
+        kind: self_check
+        predictions: {}
+    prerequisites: [PRE_OUTCOME_SPACE, PRE_FAVOURABLE_OVER_TOTAL, PRE_PROBABILITY_BOUNDS]
+    representations: [sample_space_grid, probability_bar]
+    repair_templates: [repair.prob_over_one.count_all, repair.prob_over_one.bounds]
+    twin: {template: integer_range_prime, params: {low: [1, 2], high: [8, 20], require: [faulty_differs_from_correct]}}
+
+  - id: ENC_WRONG_QUANTITY
+    topic: ap_nth_term
+    stage: encoding
+    summary: "States an intermediate value (a, d or n) instead of the asked quantity."
+    trigger:
+      observes: [term]
+      signature: {check_kinds: [ap], relations: [INVALID]}
+    bug_transform: {function: ENC_WRONG_QUANTITY, params: {}}
+    applicability: [ap_context, break_is_final]
+    hypotheses:
+      - {key: intermediate_answer, cause: misread, rule: "Gives an intermediate value as the final answer."}
+    counterexample:
+      function: ENC_WRONG_QUANTITY
+      candidates: [{a: 5, d: 0, n: 3, which: a}, {a: 2, d: 3, n: 4, which: n}]
+      options: [is_last, not_last]
+      answer: not_last  # private
+    probes:
+      - id: enc_reread_target
+        summary: "Read the question again: which quantity does it ask for?"
+        options: [asked_term, intermediate]
+        answer: asked_term
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {intermediate_answer: intermediate, SLIP: asked_term}
+    prerequisites: [PRE_TERM_VS_TOTAL]
+    representations: [sequence_table]
+    repair_templates: [repair.enc.reread_target]
+    twin: {template: ap_nth_term, params: {a: [1, 20], d: [1, 7], n: [5, 20], require: [answer_differs_from_inputs]}}
+
+  - id: ENC_DOMAIN
+    topic: equation
+    stage: encoding
+    summary: "Keeps a root that the stated constraints rule out (a negative length, time or age)."
+    trigger:
+      observes: [solutions]
+      signature: {check_kinds: [equation], relations: [GAINED, EQUIVALENT]}
+    bug_transform: {function: ENC_DOMAIN, params: {}}
+    applicability: [positive_domain]
+    hypotheses:
+      - {key: ignores_constraint, cause: misread, rule: "Reports every root of the equation without checking the stated constraint."}
+    counterexample:
+      function: ENC_DOMAIN
+      candidates: [{roots: [3, 5]}, {roots: [-4, 6]}]
+    probes:
+      - id: enc_domain_constraint
+        summary: "Can a length be negative?"
+        options: ["no", "yes"]
+        answer: "no"
+        burden: 1
+        self_discovery: true
+        kind: discriminate
+        predictions: {ignores_constraint: "yes", SLIP: "no"}
+    prerequisites: []
+    representations: [number_line]
+    repair_templates: [repair.enc.check_constraints]
+    twin: {template: word_problem_positive, params: {note: "word problems need a confirmed problem model (P1); signed velocity must not be rejected"}}
+
+# Concrete representations (spec 9.4 rung R4), by the IDs entries list. Read and checked by backend/app/tutor.py.
+# options: option IDs, worded in templates.yaml represent:; answer: private, never sent to the student; visual: an
+# optional structured payload the frontend draws (frontend/src/components/Visuals.tsx), built only from the fixed
+# numbers in the wording; it never shows the answer. Without a visual the question is text only.
+representations:
+  zero_groups:
+    options: [both_zero, different]
+    answer: both_zero
+    visual: {kind: zero_groups, rows: [{label: A, boxes: 5, each: 0}, {label: B, boxes: 7, each: 0}]}
+  zero_product_cards:
+    options: [only_2, zero_and_2, only_0]
+    answer: zero_and_2
+    visual: {kind: zero_product, factors: [k, "k − 2"], product: 0}
+  signed_number_line:
+    options: [at_9, at_minus_9]
+    answer: at_9
+    # 3 × (−3) as three jumps of −3 from 0, landing at −9; where (−3) × (−3) lands is left to the student.
+    visual: {kind: signed_number_line, min: -12, max: 12, marks: [{at: 0}, {at: -9}], hops: [{from: 0, to: -3}, {from: -3, to: -6}, {from: -6, to: -9}]}
+  substitution_check: {options: [only_2, only_minus_2, both], answer: only_2}
+  formula_slots: {options: [minus_4ac, plus_4ac], answer: minus_4ac}
+  fraction_bar_grouping: {options: [six, ten], answer: six}
+  factor_split: {options: [two_and_three, minus_two_and_minus_three], answer: two_and_three}
+  area_square:
+    options: [twenty_five, thirteen]
+    answer: twenty_five
+    visual: {kind: area_square, side: [2, 3], cells: [["2 × 2", "2 × 3"], ["2 × 3", "3 × 3"]]}
+  balance:
+    options: [take_3, add_3]
+    answer: take_3
+    visual: {kind: balance, left: {boxes: 2, marbles: 3}, right: {marbles: 9}}
+  sequence_table: {options: [three_jumps, four_jumps], answer: three_jumps}
+  number_line_hops:
+    options: [minus_3, plus_3]
+    answer: minus_3
+    visual: {kind: number_line_hops, terms: [10, 7, 4], step: d}  # each jump is labelled d, as in the wording
+  factor_count: {options: [only_2, two_and_nine, one_and_two], answer: only_2}
+  sample_space_grid:
+    options: [three_of_six, three_of_three, six_of_three]
+    answer: three_of_six
+    visual: {kind: sample_space_grid, outcomes: [1, 2, 3, 4, 5, 6], marked: [2, 4, 6], columns: 6}
+  probability_bar: {options: [half, at_one, past_one], answer: half}
+  compare_squares:
+    options: [only_4, four_and_minus_4, only_minus_4]
+    answer: four_and_minus_4
+    visual: {kind: compare_squares, inputs: [-4, -2, 2, 4], target: 16}

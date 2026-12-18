@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    {
+      "rule": "The student is careless.",
+      "cause": "laziness",
+      "stage": "process",
+      "bug_id": null,
+      "supporting_evidence": [],
+      "contradicting_evidence": [],
+      "predictions": [],
+      "confidence": 0.95
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+# Prerequisite chains (IMPLEMENTATION.md 9.5): the five small, explicit chains of ideas below each P0 misconception.
+# Pipeline part: diagnosis (data). Read by backend/app/diagnosis.py (load_prerequisites), which checks that every
+# prerequisite ID used in misconceptions.yaml exists here. Tutoring (M4) decides when to step down a chain.
+# Each step has a tiny checked probe (options are IDs; `answer` is the private key, never sent to the student),
+# a concrete representation, and the chain has a return edge to the original break (`returns_to`: library IDs).
+# `summary` and `concept` are short notes for developers; student-facing wording comes from templates later.
+
+chains:
+  - id: CHAIN_CANCELLING_X
+    name: "Cancelling x"
+    returns_to: [QE_DIVIDE_BY_X]
+    steps:
+      - id: PRE_SOLUTION_MEANING
+        concept: "A solution is a value that makes the equation true."
+        probe: {summary: "Does y = 3 make 2y = 6 true?", options: ["yes", "no"], answer: "yes"}
+        representation: substitution_check
+      - id: PRE_ZERO_DIVISION
+        concept: "Zero times anything is zero, so dividing needs a nonzero divisor."
+        probe: {summary: "0 × 5 = 0 × 7 is true. Does that make 5 = 7?", options: ["yes", "no"], answer: "no"}
+        representation: zero_groups
+      - id: PRE_ZERO_PRODUCT
+        concept: "If p × q = 0, then p = 0 or q = 0."
+        probe: {summary: "If k(k − 2) = 0, which values of k work?", options: [only_2, zero_and_2, only_0], answer: zero_and_2}
+        representation: zero_product_cards
+      - id: PRE_FACTOR_KEEP_ROOTS
+        concept: "Factorising instead of dividing keeps every root."
+        probe: {summary: "Which is m² = 3m rearranged and factorised?", options: [m_times_m_minus_3, m_minus_3], answer: m_times_m_minus_3}
+        representation: factor_split
+
+  - id: CHAIN_QUADRATIC_FORMULA
+    name: "Quadratic formula"
+    returns_to: [QE_MINUS_B, QE_DISC_PLUS, QE_DENOM_PARTIAL, QE_SQRT_ONE_ROOT, QE_FACTOR_SIGN]
+    steps:
+      - id: PRE_SIGNED_NUMBERS
+        concept: "The negative of a negative number is positive."
+        probe: {summary: "What is −(−4)?", options: [plus_4, minus_4], answer: plus_4}
+        representation: signed_number_line
+      - id: PRE_COEFFICIENT_SIGNS
+        concept: "Read a, b and c with their signs from ax² + bx + c = 0."
+        probe: {summary: "In 3x² − 5x + 2 = 0, what is b?", options: [minus_5, plus_5], answer: minus_5}
+        representation: coefficient_table
+      - id: PRE_FORMULA_SUBSTITUTE
+        concept: "Substitute into x = (−b ± √D)/2a, with D = b² − 4ac and the whole numerator over 2a."
+        probe: {summary: "With a = 1, b = −3, c = 2, what is D?", options: [d_1, d_17], answer: d_1}
+        representation: formula_slots
+      - id: PRE_VERIFY_ROOTS
+        concept: "Check each root by putting it back into the equation."
+        probe: {summary: "Does t = 2 satisfy t² − 3t + 2 = 0?", options: ["yes", "no"], answer: "yes"}
+        representation: substitution_check
+
+  - id: CHAIN_BINOMIAL_SQUARE
+    name: "Square of a sum"
+    returns_to: [POLY_SQUARE_SUM]
+    steps:
+      - id: PRE_DISTRIBUTIVE
+        concept: "Multiplying a sum multiplies every term: (p + q)r = pr + qr."
+        probe: {summary: "What is 4 × (2 + 3) using 4 × 2 and 4 × 3?", options: [twenty, eleven], answer: twenty}
+        representation: grouped_dots
+      - id: PRE_AREA_SQUARE
+        concept: "A (p + q) by (p + q) square splits into p², q² and two p × q rectangles."
+        probe: {summary: "A 5 by 5 square split as 2 + 3 on each side: how many small rectangles?", options: [four, two], answer: four}
+        representation: area_square
+      - id: PRE_SYMBOLIC_EXPANSION
+        concept: "(p + q)² = p² + 2pq + q²."
+        probe: {summary: "Which is (m + 1)²?", options: [m2_plus_2m_plus_1, m2_plus_1], answer: m2_plus_2m_plus_1}
+        representation: area_square
+
+  - id: CHAIN_AP
+    name: "Arithmetic progression terms"
+    returns_to: [AP_NTH_A_PLUS_ND, AP_D_REVERSED, AP_SETUP_D_AS_A, AP_SUM_FOR_TERM]
+    steps:
+      - id: PRE_ENUMERATE_TERMS
+        concept: "List terms by adding the common difference each time."
+        probe: {summary: "Next term after 5, 8, 11?", options: [fourteen, thirteen], answer: fourteen}
+        representation: sequence_table
+      - id: PRE_COUNT_GAPS
+        concept: "From term 1 to term n there are n − 1 jumps."
+        probe: {summary: "How many jumps from the 1st term to the 6th term?", options: [five, six], answer: five}
+        representation: number_line_hops
+      - id: PRE_TERM_VS_TOTAL
+        concept: "The nth term is one term; the sum adds the first n terms."
+        probe: {summary: "For 2, 4, 6: is 12 the 3rd term or the sum of 3 terms?", options: [sum, term], answer: sum}
+        representation: sequence_table
+
+  - id: CHAIN_PROBABILITY
+    name: "Finite probability"
+    returns_to: [PROB_ONE_PRIME, PROB_COMPLEMENT, PROB_OVER_ONE]
+    steps:
+      - id: PRE_OUTCOME_SPACE
+        concept: "List every possible outcome once."
+        probe: {summary: "How many outcomes when a coin is tossed once?", options: [two, one], answer: two}
+        representation: sample_space_grid
+      - id: PRE_MEMBERSHIP
+        concept: "A prime has exactly two factors, so 1 is not prime and 2 is."
+        probe: {summary: "How many factors does 9 have?", options: [three, two], answer: three}
+        representation: factor_count
+      - id: PRE_FAVOURABLE_OVER_TOTAL
+        concept: "Probability = favourable outcomes / all outcomes (equally likely)."
+        probe: {summary: "A bag has 2 red and 3 blue balls. Chance of red?", options: [two_fifths, two_thirds], answer: two_fifths}
+        representation: sample_space_grid
+      - id: PRE_PROBABILITY_BOUNDS
+        concept: "A probability is between 0 and 1, and P(not E) = 1 − P(E)."
+        probe: {summary: "Can a probability be 3/2?", options: ["no", "yes"], answer: "no"}
+        representation: probability_bar
