@@ -1,0 +1,49 @@
+# Galti Se Seekho: files git must never track (secrets, local environments, dependencies, build output, test output
+# and caches). Part of: repository tooling. Covers backend/ (Python), frontend/ (Node) and eval/.
+# Kept on purpose (not ignored): eval/results/ (the frozen results), eval/holdout/ and demo/photos/.
+
+# Secrets: real keys live only in .env. .env.example holds placeholders and is tracked.
+.env
+.env.*
+!.env.example
+# Local Claude Code settings (may hold machine-specific permissions).
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node
+node_modules/
+.vite/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+
+# Build output (frontend/dist and any other)
+dist/
+build/
+
+# Test output: Playwright reports, traces and screenshots (playwright.config.ts writes to the system temp folder,
+# but a different reporter or a default run would write here), Vitest and other coverage.
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Other caches and logs
+.cache/
+*.log
+
+# Editor and OS clutter
+.DS_Store
+.idea/
+.vscode/
