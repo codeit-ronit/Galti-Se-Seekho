@@ -41,6 +41,59 @@ The obvious build is a photo solver or a chat tutor: read the image, compare wit
 
 ## 🧠 2. Design chain: from first principles
 
+### Why a graph-based approach?
+
+When I looked at how students solve maths problems, I realised that a
+solution is not just a sequence of lines. Each step depends on a previous
+mathematical state and an assumption about how it can be transformed.
+
+Instead of treating the solution as plain text, I chose a graph-based
+representation of the student's reasoning.
+
+| Graph component | What it represents |
+| --- | --- |
+| Nodes | Mathematical states and intermediate steps in the student's working. |
+| Edges | Mathematical transformations and dependencies between steps. |
+| Node interpretation | A tentative understanding of what the student was thinking, which they can confirm or correct. |
+| Breaking Point | The first verified transition where the mathematical reasoning breaks. |
+| Last Safe Checkpoint | The last verified state from which the student can rebuild their solution. |
+| Repaired Branch | The revised reasoning after the student understands and corrects the mistake. |
+
+This approach allows the system to preserve everything the student got
+right, isolate where the reasoning broke, and repair only the affected
+part of the solution instead of restarting from scratch.
+
+The Thinking Map is the student-facing representation of this graph.
+The mathematical verifier determines whether a transition is valid,
+while the AI investigates why the student made that transition.
+
+The objective is not to reconstruct the ideal solution, but to help
+the student reconstruct their own reasoning.
+
+```mermaid
+graph TD
+    A["x² = 6x — Last safe checkpoint"]
+
+    A -->|"Divide both sides by x"| B["Breaking Point: Assumes x ≠ 0"]
+    B --> C["x = 6 — Incomplete answer"]
+
+    A -->|"Rewind and rearrange"| D["x² − 6x = 0"]
+    D -->|"Factorise"| E["x(x − 6) = 0"]
+    E --> F["x = 0 or x = 6"]
+
+    classDef valid fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef breaking fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef invalid fill:#fee2e2,stroke:#dc2626,color:#991b1b
+
+    class A,D,E,F valid
+    class B breaking
+    class C invalid
+```
+
+*An illustrative reasoning graph showing the original attempt, the
+Breaking Point, and the repaired branch. The original working is
+preserved rather than replaced.*
+
 | Question | Obvious answer | What I built instead |
 | --- | --- | --- |
 | What does the photo show? | The student's thinking | Partial evidence. The student confirms the transcription before anything is checked, and reading fixes are kept apart from maths repairs. |
@@ -391,6 +444,30 @@ Live commands print the expected request count first and send nothing without `A
   - Sessions live in one process's memory.
 
 **Next steps**
+- **Build an evolving student learning profile.** The current system
+  adapts to a student's understanding within a single session. I would
+  extend this to build a continuously evolving learning profile that
+  captures recurring misconceptions, prerequisite gaps, interests,
+  pain points, effective explanation strategies and retention across
+  sessions. Rather than asking students to classify themselves, the
+  system would gradually understand them through their interactions
+  and optional preferences. This would allow explanations and examples
+  to become more relevant to each student over time, without permanently
+  labelling them as fast or slow learners. Any persistent profile would
+  be opt-in, transparent and deletable.
+
+- **Introduce a conversational companion alongside the Thinking Map.**
+  The current prototype relies on structured interactions to investigate
+  the student's reasoning. I would extend this into a natural
+  conversational experience where students can discuss their thought
+  process, ask follow-up questions, challenge interpretations and request
+  simpler explanations. The conversation and the graph would share the
+  same tutoring state: interactions with graph nodes would provide
+  context to the companion, and conversational responses would inform
+  misconception diagnosis and adaptive teaching. The goal is not to
+  build another answer-generating chatbot, but to make the existing
+  reasoning-based tutor feel more like a conversation with a teacher,
+  while retaining mathematical verification and controlled assistance.
 - Fix the two holdout gaps (numbered AP terms; outcome lists in probability), then find out why the live B01 path skips the probe, and rerun mode 2 and the holdout live.
 - Score the baseline's explanations with the human rubric.
 - A teacher review of the mistake library and the wording, then think-aloud sessions with real students (with consent).
