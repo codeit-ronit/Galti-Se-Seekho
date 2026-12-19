@@ -140,7 +140,14 @@ The brief is open, so I had to decide these myself. Each item names its decision
 - The holdout (6 cases) was written by hand outside every build session and not opened until the final run (D16).
 - The comparison is a same-model baseline with one plain prompt, plus three offline ablations (D45).
 
-**Non-goals.** This is not a homework answer engine, a chat platform, a grading service, a student profiler or a teacher replacement. There is no login and no stored profile. It makes no claim to read minds or to cover every Class 10 chapter.
+**Non-goals for the current prototype.**
+- This is not a homework answer engine, a general-purpose chatbot, a grading service or a teacher
+replacement. There is no login or persistent student learning profile
+in this version. Personalisation is limited to evidence gathered
+within the current tutoring session. Long-term learner modelling and
+a graph-connected conversational companion are planned extensions.
+The prototype makes no claim to read minds or to cover every
+Class 10 chapter.
 
 ## 🔧 4. Architecture
 
